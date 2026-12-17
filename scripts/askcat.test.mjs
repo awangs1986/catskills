@@ -240,13 +240,35 @@ test("builder refuses an existing output unless replacement is explicitly reques
 
 // Representative guide copy reviewed against the current SKILL.md contracts.
 // These fixtures exercise rendering and validation, not a model's routing judgment.
-const upstreamCards = [
+const workflowCards = [
+  {
+    name: "to-plan", invoke: "you", beta: false,
+    oneLiner: "Write one technical plan for a change.",
+    when: "You have agreed outcomes and access to the code.",
+    see: "A scoped plan with commitments, checks, a proposed route and open choices.",
+    example: "/to-plan",
+    tip: "Give just the plan to a fresh agent to draft tickets.",
+    working: "The service and its first client have independent checks.",
+    broken: "A suggested library becomes mandatory.",
+    file: "skills/engineering/to-plan/SKILL.md",
+  },
+  {
+    name: "to-tickets", invoke: "you", beta: false,
+    oneLiner: "Draft tickets directly from the plan.",
+    when: "You have a plan and want a reviewable breakdown.",
+    see: "Each commitment has a check and each ticket lists its blockers.",
+    example: "/to-tickets .scratch/search/plan.md",
+    tip: "Tracker setup can wait until publication.",
+    working: "The proposal covers each product before approval.",
+    broken: "A ticket cites a requirement without checking it.",
+    file: "skills/engineering/to-tickets/SKILL.md",
+  },
   {
     name: "implement-spec", invoke: "you", beta: false,
-    oneLiner: "Use the recommended build entry to coordinate a prepared spec's ready tickets.",
-    when: "You have a spec, associated tickets, and the configured issue tracker.",
+    oneLiner: "Coordinate a plan's ready tickets.",
+    when: "You have a plan, approved tickets and a configured issue tracker.",
     see: "Parallel worktrees feed one integration branch, followed by verification, test audit, review, and tracker close-out.",
-    example: "/implement-spec .scratch/search/spec.md",
+    example: "/implement-spec .scratch/search/plan.md",
     tip: "A one-ticket graph is valid. Keep the coordinator running while workers use isolated contexts.",
     working: "Newly unblocked tickets advance, integrated checks have evidence, and tracker close-out records the accepted result.",
     broken: "It closes tickets or readies the PR with an unresolved FAIL or mutation survivor.",
@@ -276,23 +298,23 @@ const upstreamCards = [
   },
 ];
 
-function upstreamFixture() {
+function workflowFixture() {
   const { data, inventory } = fixture();
-  data.chapters[0].skills.push(...structuredClone(upstreamCards));
-  inventory.skills.push(...upstreamCards.map(({ name, invoke, beta }) => ({ name, invoke, beta })));
+  data.chapters[0].skills.push(...structuredClone(workflowCards));
+  inventory.skills.push(...workflowCards.map(({ name, invoke, beta }) => ({ name, invoke, beta })));
   const research = data.picker.questions[0].options.pop();
   data.picker.questions[0].options.push({ label: "Prepared work and session learning", next: "q2" });
   data.picker.questions.push({
     id: "q2", text: "What is ready to do?",
-    options: [research, ...upstreamCards.map((card) => ({ label: card.when, skill: card.name, prompt: card.example }))],
+    options: [research, ...workflowCards.map((card) => ({ label: card.when, skill: card.name, prompt: card.example }))],
   });
   return { data, inventory };
 }
 
-for (const card of upstreamCards) {
+for (const card of workflowCards) {
   const { name } = card;
-  test(`the current upstream route ${name} is selectable and cannot disappear from the picker`, () => {
-    const { data, inventory } = upstreamFixture();
+  test(`the workflow route ${name} is selectable and cannot disappear from the picker`, () => {
+    const { data, inventory } = workflowFixture();
     const source = readFileSync(join(repo, card.file), "utf8");
     const invoke = /disable-model-invocation:\s*true/.test(source) ? "you" : "agent";
     assert.equal(invoke, card.invoke, `${name} fixture must agree with current source invocation`);
@@ -319,10 +341,10 @@ for (const card of upstreamCards) {
   });
 }
 
-for (let mask = 1; mask < 8; mask++) {
-  const available = upstreamCards.filter((_, index) => mask & (1 << index));
+for (let mask = 1; mask < 2 ** workflowCards.length; mask++) {
+  const available = workflowCards.filter((_, index) => mask & (1 << index));
   test(`a partial install of ${available.map((card) => card.name).join(", ")} has only available routes`, () => {
-    const { data, inventory } = upstreamFixture();
+    const { data, inventory } = workflowFixture();
     const names = new Set(["vibe", ...available.map((card) => card.name)]);
     data.chapters[0].skills = data.chapters[0].skills.filter((card) => names.has(card.name));
     inventory.skills = inventory.skills.filter((entry) => names.has(entry.name));
@@ -341,7 +363,7 @@ for (let mask = 1; mask < 8; mask++) {
       assert.equal(document.querySelector(".picker .result .ex").textContent, card.example);
       document.querySelector("#pk [data-restart]").dispatchEvent(new window.Event("click"));
     }
-    for (const card of upstreamCards.filter((card) => !names.has(card.name))) {
+    for (const card of workflowCards.filter((card) => !names.has(card.name))) {
       assert.equal(document.querySelector(`#skill-${card.name}`), null);
       data.firstRun.push({ type: `/${card.name}`, watch: "This command is not installed." });
       assert.ok(validateGuide(data, inventory).some((error) => error.includes(`unavailable command: ${card.name}`)));

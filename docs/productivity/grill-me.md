@@ -66,7 +66,7 @@ When grilling, ask one question at a time.
 Say so. "I don't know" is a real answer, and a question you can't answer is usually a sign to prototype rather than to guess.
 
 **Do I start a fresh session before writing the spec?**
-No. The value of the session is the [context](https://www.aihero.dev/ai-coding-dictionary/context) you just built. Hand the same conversation straight to [to-spec](../engineering/to-spec.md).
+No. The value of the session is the [context](https://www.aihero.dev/ai-coding-dictionary/context) you just built. Hand the same conversation straight to [to-plan](../engineering/to-plan.md).
 
 **Does the model matter?**
 More than for most skills. Grilling depends on the [model](https://www.aihero.dev/ai-coding-dictionary/model)'s own knowledge of how systems break, so use your best one. Implementation mostly follows context, so a cheaper model is fine there.
@@ -77,4 +77,4 @@ More than for most skills. Grilling depends on the [model](https://www.aihero.de
 
 Portability is the only difference from [grill-with-docs](../engineering/grill-with-docs.md). That skill runs the same interview, but reads a codebase to align against and records what it learns as `GLOSSARY.md` and ADRs. Both use the [grilling](./grilling.md) skill underneath. `grill-me` is the user-invoked entry point that keeps no state.
 
-If what you grilled does turn out to be software, you can hand the same conversation to [to-spec](../engineering/to-spec.md) and carry on into the build flow (an option, not the point of the skill). When you're unsure which flow fits, [ask-matt](../engineering/ask-matt.md) routes you.
+If what you grilled does turn out to be software, you can hand the same conversation to [to-plan](../engineering/to-plan.md) and carry on into the build flow (an option, not the point of the skill). When you're unsure which flow fits, [ask-matt](../engineering/ask-matt.md) routes you.

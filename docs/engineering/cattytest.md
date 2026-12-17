@@ -24,7 +24,7 @@ Type `/cattytest`. It is user-invoked; the agent never starts a case-design inte
 
 ## Prerequisites
 
-None hard. A ticket or spec gives it a first draft of the cases; `docs/agents/feedback-loops.md` tells it which cases `verify` can run and which only you can. Without either it still produces the sheet, with more in **Open**.
+None hard. A current plan, ticket or spec gives it a first draft of the cases; `docs/agents/feedback-loops.md` tells it which cases `verify` can run and which only you can. Without either it still produces the sheet, with more in **Open**.
 
 ## Gates and apples
 

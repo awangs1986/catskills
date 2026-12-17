@@ -37,8 +37,11 @@ test("research is not described as excluded by the full router", () => {
   assert.doesNotMatch(router, /deliberately leaves out[^.\n]*`research`/);
 });
 
-test("public build guidance prefers the spec route and keeps old calls as compatibility", () => {
+test("public build guidance maps plans directly to tickets and keeps existing implementation calls", () => {
   const routes = readFileSync(join(repo, "skills/engineering/vibe/ROUTES.md"), "utf8");
+  assert.match(routes, /^\| `to-plan` \| kit \|/m);
+  assert.match(routes, /^\| `to-tickets` \| kit \|/m);
+  assert.match(routes, /^\| `to-spec` \| full-map \|/m);
   assert.match(routes, /^\| `implement-spec` \| kit \|/m);
   assert.match(routes, /^\| `implement` \| full-map \| Compatibility /m);
   const paths = [
@@ -46,11 +49,15 @@ test("public build guidance prefers the spec route and keeps old calls as compat
     "skills/engineering/vibe/SKILL.md", "skills/engineering/vibe/WORKFLOW.md",
     "skills/engineering/ask-matt/SKILL.md", "skills/productivity/askcat/SKILL.md",
     "docs/engineering/poster/build_poster.py", "docs/engineering/poster/build_poster_zh.py",
-    "docs/engineering/to-spec.md", "docs/engineering/to-tickets.md", "docs/engineering/vibe.md",
+    "docs/engineering/to-plan.md", "docs/engineering/to-spec.md", "docs/engineering/to-tickets.md",
+    "docs/engineering/implement-spec.md", "docs/engineering/vibe.md",
     "docs/productivity/askcat.md",
   ];
   for (const path of paths) {
     const content = readFileSync(join(repo, path), "utf8");
+    assert.match(content, /to-plan/, path);
+    assert.match(content, /to-tickets/, path);
+    assert.doesNotMatch(content, /grill-with-docs[` ]*→[` /]*to-spec/, path);
     assert.match(content, /implement-spec/, path);
     for (const line of content.split("\n")) {
       if (!/\/implement(?![a-z0-9-])|`implement`|\[implement\]/.test(line)) continue;

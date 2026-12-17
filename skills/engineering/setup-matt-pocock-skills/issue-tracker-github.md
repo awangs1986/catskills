@@ -2,6 +2,8 @@
 
 Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
 
+A technical execution plan can stay in `plan.md`. Reference the relevant change and IDs from each ticket. Include the necessary context for a reader without that file. A separate spec issue is optional.
+
 ## Conventions
 
 - **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.

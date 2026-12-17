@@ -1,6 +1,6 @@
 ## What it does
 
-`to-tickets` takes a plan, a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the conversation you are in, and breaks it into a set of **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)** on your issue tracker. Each ticket declares its **blocking edges**: the other tickets that have to finish before it can start.
+`to-tickets` turns a technical plan, a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) or a conversation into a proposal for independently verifiable **[tickets](https://www.aihero.dev/ai-coding-dictionary/ticket)**. Each ticket lists only the dependencies that genuinely block it. Publication follows your approval.
 
 Each **tracer bullet** delivers a behavior that a user, caller or operator can check independently. Before you approve the breakdown, the numbered proposal shows which ticket checks each agreed outcome. A ticket should fit in one fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) so an agent in another [session](https://www.aihero.dev/ai-coding-dictionary/session) can pick it up.
 
@@ -14,17 +14,18 @@ You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-c
 
 | Where you are | What to run |
 | --- | --- |
+| Someone sent you a complete plan, with no chat or repository | `/to-tickets plan.md` to draft the breakdown in a fresh session |
 | You have a spec issue and the build spans several sessions | `/to-tickets`, or `/to-tickets #<spec_issue>` |
-| The plan is only in the conversation, never written up | [to-spec](./to-spec.md) first for the recommended build route; standalone `/to-tickets` can still read the thread |
+| The agreement is still in the conversation | Use [to-plan](./to-plan.md) for a portable technical handoff. `/to-tickets` can also read the thread directly |
 | A small planned change fits one context window | Prepare one demoable ticket if sufficient, then [implement-spec](./implement-spec.md) |
-| Nothing is decided yet | [grill-with-docs](./grill-with-docs.md), then [to-spec](./to-spec.md) |
-| A [wayfinder](./wayfinder.md) map has cleared | [to-spec](./to-spec.md) first, to collapse the map, then `/to-tickets` |
+| Nothing is decided yet | [grill-with-docs](./grill-with-docs.md), then [to-plan](./to-plan.md) |
+| A [wayfinder](./wayfinder.md) map has cleared | [to-plan](./to-plan.md) first, to collapse the map, then `/to-tickets` |
 
 Tickets that `to-tickets` produced are agent-ready by construction. Don't run [triage](./triage.md) over them. Triage is for work that arrived from someone else.
 
 ## Prerequisites
 
-`to-tickets` publishes into a tracker, so [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) must have configured one for this repo, along with the triage-label vocabulary. Either kind works: a real tracker like GitHub or Linear, or local markdown files under `.scratch/`, which work with no extra setup.
+For a preview, supply the plan. You can do this before setting up a tracker. To publish, configure local Markdown files or an issue tracker and its labels with [setup-matt-pocock-skills](./setup-matt-pocock-skills.md). A parent issue is optional.
 
 ## Tracer bullets, not layers
 
@@ -32,7 +33,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-The agent reopens the agreed sources, including earlier decisions and any spec behind a shorter task list. It checks each promise against a concrete acceptance criterion before showing you the proposal. You review scope, size and dependencies together. After approval it reads back what reached the tracker and reports any differences.
+The agent checks every commitment in both directions. Each promise needs an observable test on a ticket, and each proposed requirement needs a basis in the agreement. You review size, dependencies, coverage and any unconfirmed test boundaries together. The agent reads back the published tickets and reports gaps.
 
 ## Blocking edges
 
@@ -59,6 +60,10 @@ Where even the batches can't stay green alone, they share an integration branch 
 
 ## Common questions
 
+**Can someone draft the tickets with only my plan?**
+
+Yes. Give them the complete file. They can quote limits, use the recorded baseline and trace each check to a commitment ID without opening the original chat. The implementation route and fallback go in separate notes. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
+
 **Why did I get a whole set of tickets for the app and just one vague line for the service behind it?**
 
 A demo of the app can succeed even if the service works only for that app. When both are deliverables, the breakdown must show how to check the service with another caller. For example, a print app can submit a job successfully while a queue sends duplicate jobs or accepts expired receipts. The queue's own checks expose those failures. The integration check still matters.
@@ -68,7 +73,7 @@ A demo of the app can succeed even if the service works only for that app. When 
 Give it the plan and existing tickets. It compares promises with actual acceptance checks, shows gaps and proposes the smallest changes for approval. Existing ticket references stay intact. It leaves the parent issue alone.
 
 **It produced twelve tickets for a three-line change.**
-Over-decomposition is the most reported problem with this skill, and many users see it. The [model](https://www.aihero.dev/ai-coding-dictionary/model) defaults to atomic units and loses the grouping that would make them meaningful. The quiz step is where you fix this. Ask it to merge tickets, and it will. A small planned change can have one ticket rather than an artificial multi-ticket graph. `/implement-spec` still needs the spec and associated execution work; use [tdd](./tdd.md) directly for a tiny concrete behavior.
+Group checks that tell one coherent story. A small planned change can have one ticket. `/implement-spec` accepts that ticket and its plan. For a tiny concrete behavior you can also use [tdd](./tdd.md) directly.
 
 **The tickets came out one per layer: all the schema in one, all the API in another.**
 This is the failure the vertical-slice rule is written against, and the skill still produces it sometimes. Catch it at the quiz step by asking one question per ticket: what can I demo when this is done? A ticket with no answer is a horizontal slice. Some people add a "demo path" line to each ticket for this reason, and report that it pushes the model toward vertical slices.
@@ -80,7 +85,7 @@ This is a known bug, and it is not fixed. It has been reported across a dozen ru
 This is the same kind of problem, [reported in issue #513](https://github.com/mattpocock/skills/issues/513), where the agent even stated that GitHub has no native blocking relationship at all. It does: `gh issue create --blocked-by 12,15`. Because the skill publishes blockers first, their numbers are always available at creation time. The body text is meant to be the fallback for trackers with no native edge, not the default.
 
 **Where do the local tickets go? The v1.1 notes said a root-level `tickets.md`.**
-They did, and that was a bug. A single shared file also caused race conditions when parallel agents wrote to it. Local mode now writes one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, in dependency order, matching the layout the local tracker template already described. The `NN` prefix identifies each local ticket. Start `/implement-spec .scratch/<feature-slug>/spec.md` with the parent spec; the orchestrator reads those ticket files and their blocking relationships.
+They did, and that was a bug. A single shared file also caused race conditions when parallel agents wrote to it. Local mode now writes one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, in dependency order, matching the layout the local tracker template already described. The `NN` prefix identifies each local ticket. Start `/implement-spec .scratch/<feature-slug>/plan.md` with the ticket location. The orchestrator reads those files and their blocking relationships.
 
 **It kept truncating when it tried to read my spec.**
 The agent looks for the original plan, full spec and relevant comments. If a required section remains unreadable, the proposal identifies the gap and publication waits for that part. A shorter recap can hide whole requirements.
@@ -90,7 +95,7 @@ Ask which check would fail if that promise were broken. A title or dependency ca
 
 **The tickets are published. How do I actually run them?**
 
-Type `/implement-spec <spec reference>`. It reads the prepared graph, dispatches independent ready tickets to isolated worktrees, and advances dependents as blockers integrate. Keep the coordinator running rather than clearing it between tickets. Verification, test audit, and review run on the integrated result before accepted work closes through the configured tracker.
+Type `/implement-spec <plan reference>`. It reads the prepared graph, dispatches independent ready tickets to isolated worktrees, and advances dependents as blockers integrate. Keep the coordinator running rather than clearing it between tickets. Verification, test audit, and review run on the integrated result before accepted work closes through the configured tracker.
 
 ## It's working if
 
@@ -107,7 +112,7 @@ Type `/implement-spec <spec reference>`. It reads the prepared graph, dispatches
 `to-tickets` is a step in the main build chain:
 
 ```txt
-grill-with-docs → to-spec → to-tickets → implement-spec → code-review → retro
+grill-with-docs → to-plan → to-tickets → implement-spec → code-review → retro
 ```
 
-Upstream is [to-spec](./to-spec.md), which supplies the settled destination and decisions. Keep planning in one context window. Downstream is [implement-spec](./implement-spec.md), the recommended build route: it reads blocking edges as a task graph, runs ready tickets in parallel worktrees, and validates the integrated result before close-out. [ask-matt](./ask-matt.md) routes the whole set.
+[to-plan](./to-plan.md) provides the decisions, code context and evidence for a fresh session. [implement-spec](./implement-spec.md) runs the approved graph and verifies the integrated result. [ask-matt](./ask-matt.md) routes the whole set.

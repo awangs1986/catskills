@@ -1,6 +1,6 @@
 ## What it does
 
-`refocus` is for the long [session](https://www.aihero.dev/ai-coding-dictionary/session) where the agent has started to drift: it forgets a decision you made an hour ago, quietly widens the scope, or works on the wrong criterion. You type it, and the agent re-reads the requirements from their [primary sources](https://www.aihero.dev/ai-coding-dictionary/primary-source) on disk (the spec or ticket, `CONTEXT.md`, the ADRs in the area), scrolls back for every decision you made in the conversation that never reached a file, diffs all of that against what has actually been built, and hands back a one-screen brief: goal, binding decisions, done, remaining, **drift** (dropped, drifted, contradicted, leftovers), next step. Where the sources leave something genuinely ambiguous (a criterion the diff could satisfy two ways, a spec line and a mid-session decision that disagree, an unrequested change it can't tell whether to keep), it doesn't guess: it asks **one round** of numbered questions, each with a recommended answer, and writes your answers back to the spec or ticket so they survive the session. Then it stops until you confirm.
+`refocus` checks a long [session](https://www.aihero.dev/ai-coding-dictionary/session) for drift. It compares what was built with the current plan, tickets and decisions from their [primary sources](https://www.aihero.dev/ai-coding-dictionary/primary-source). It distinguishes a changed approach from a broken promise. The agent reports gaps, asks one round about unresolved points, records your answers and waits for confirmation.
 
 It reads files rather than recalling them. The requirements sit at the start of the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), where attention is weakest by the time you need this; the code just written sits at the end, where attention is strongest. Re-reading moves the requirements to the end. That mechanism is why the skill forbids summarising from memory: memory is what drifted.
 
@@ -18,11 +18,11 @@ You invoke this by typing `/refocus`; the agent won't reach for it on its own.
 | One message didn't land and you want it re-explained | [wait-what](../productivity/wait-what.md) |
 | The work is moving to another directory, harness, or person | [handoff](../productivity/handoff.md) |
 | The window is nearly full and you need to compress | `/compact`, seeded with the brief `refocus` just wrote |
-| You want the diff judged against standards and spec | [code-review](code-review.md). `refocus` checks *alignment mid-build*; `code-review` checks *quality at the end* |
+| You want the diff judged against standards and commitments | [code-review](code-review.md). `refocus` checks *alignment mid-build*; `code-review` checks *quality at the end* |
 
 ## Prerequisites
 
-Nothing to install. It is sharpest when there is a spec or ticket on disk to anchor on ([to-spec](to-spec.md), [to-tickets](to-tickets.md)) and a `CONTEXT.md` to speak in; without them the conversation is the only primary source, and the brief says so.
+A current [plan](to-plan.md) and [tickets](to-tickets.md) make useful anchors. The agent checks scope and ignores expired decisions from earlier releases. When only the conversation is available, it says so.
 
 ## Drift
 
@@ -42,10 +42,10 @@ The questions are bounded on purpose: at most five, one round, only what blocks 
 
 | What comes back | What happens to it |
 | --- | --- |
-| An answer that clarifies a criterion | Appended to the spec or ticket (local `## Comments`, or a GitHub issue comment) |
+| An answer that clarifies a criterion | Appended to the active ticket or planning source (local `## Comments`, or a GitHub issue comment) |
 | An answer that sharpens a term | Written into `CONTEXT.md` |
 | A hard-to-reverse choice | Offered as an ADR |
-| A second round of questions, or a source that turns out to be wrong | Not handled here. The brief says the spec is under-specified and points you at [grill-with-docs](grill-with-docs.md) and [to-spec](to-spec.md) |
+| The underlying agreement needs more work | Revisit the disputed behavior with [grill-with-docs](grill-with-docs.md) and update the plan with [to-plan](to-plan.md) |
 
 ## Common questions
 
@@ -59,7 +59,7 @@ Because a correction you make to the brief is the highest-value line in the sess
 
 **How is the question round different from `grill-with-docs`?**
 
-Scope. `grill-with-docs` interviews until every branch of a design is settled and is where a spec comes from. The round here is a repair to an existing spec: a handful of questions about the specific places the diff and the sources disagree, each with a recommended answer. If it can't be done in one round, that is the signal the spec needs the full interview again, and the skill says so rather than becoming one.
+`grill-with-docs` settles choices that affect delivery. `refocus` asks a single round about the places where the current work and the agreement disagree.
 
 **Can the agent run it on its own when it notices it is drifting?**
 
@@ -70,7 +70,7 @@ It doesn't notice. Drift is invisible from inside; you see it, so you fire it. T
 - The brief fits on one screen and every **Drift** line points at a specific hunk and a specific source line.
 - At least once, it surfaces a decision you made mid-session that you had assumed the agent still held.
 - The questions it asks are ones you actually have to think about; a question you could have answered with "read the file" means it skipped step one.
-- Your answers show up in the spec's comments afterwards, so the next session doesn't ask them again.
+- Your answers show up in the active source's comments afterwards, so the next session doesn't ask them again.
 - After you confirm, the next thing the agent does is the **Next** line, not the thing it was doing before you typed `/refocus`.
 - Your `/compact` instructions get shorter, because you paste the brief's path instead of re-explaining the feature.
 

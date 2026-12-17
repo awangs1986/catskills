@@ -16,14 +16,14 @@ Type `/verify`, or the agent reaches for it automatically when a task fits. `imp
 | --- | --- |
 | Work is claimed done and you want to see it work, not hear that it does | **`verify`** |
 | You want the logic at a seam proven | [tdd](tdd.md); `verify` goes through the interface, never the code |
-| You want the diff judged against standards and the spec | [code-review](code-review.md), which reads the diff and never boots the app |
+| You want the diff judged against standards and the agreed outcomes | [code-review](code-review.md), which reads the diff and never boots the app |
 | It failed and you don't know why | [diagnosing-bugs](diagnosing-bugs.md), handed the repro `verify` just ran |
 
 ## Prerequisites
 
 It boots the app the way `docs/agents/feedback-loops.md` says and drives a web UI with the browser that file names. Without the file it falls back to the package scripts and says so. [setup-feedback-loops](setup-feedback-loops.md) writes the file.
 
-It checks the ticket criteria and the original spec requirements and stories in scope, retaining IDs with the evidence. A shared service may need an independent caller to exercise a promise that no application demo would reveal. A standalone run can cover a smaller ticket or feature.
+It checks the ticket criteria and the active plan commitments or existing spec and stories in scope, retaining IDs with the evidence. A shared service may need an independent caller to exercise a promise that no application demo would reveal. A standalone run can cover a smaller ticket or feature.
 
 ## Evidence
 
@@ -41,7 +41,7 @@ By a few minutes, spent booting and clicking. It replaces the minutes you spent 
 
 **It said UNVERIFIABLE for half the rows.**
 
-Usually one of two things. The app needs something the agent can't reach (a login, a third-party account, production data), which is a question for you and the report names it. Or the criteria are written in terms of internals rather than behaviour, which is a spec problem: a criterion `verify` can't check through the interface is one a user can't either.
+Usually one of two things. The app needs something the agent can't reach (a login, a third-party account, production data), which is a question for you and the report names it. Or the criteria are written in terms of internals rather than behaviour, which is an acceptance problem: a criterion `verify` can't check through the interface is one a user can't either.
 
 ## It's working if
 
@@ -51,4 +51,4 @@ Usually one of two things. The app needs something the agent can't reach (a logi
 
 ## Where it fits
 
-A **chain step** inside [implement-spec](implement-spec.md) (`tdd` → `verify` → `code-review` → commit) that also works as a reach-for-it-anytime standalone. It is the bridge between the spec's user stories and the running application that [tdd](tdd.md) and [code-review](code-review.md) both stop short of. [ask-matt](ask-matt.md) is the router over the whole set.
+[implement-spec](implement-spec.md) uses this step after integration and before [test-audit](test-audit.md) and [code-review](code-review.md). It checks agreed outcomes in the running product. [ask-matt](ask-matt.md) maps the whole set.

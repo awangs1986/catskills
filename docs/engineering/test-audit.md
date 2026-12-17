@@ -22,7 +22,7 @@ Type `/test-audit`, or the agent reaches for it automatically when a task fits. 
 
 ## Prerequisites
 
-The probe runs the single-file test command from `docs/agents/feedback-loops.md` once per mutant, using the recorded duration to limit runtime. It maps claims to ticket criteria, spec requirements and user stories in the supplied scope, preserving requirement IDs. A technical promise missing from the tickets can still show up as uncovered. A standalone audit can use a smaller scope.
+The probe runs the single-file test command from `docs/agents/feedback-loops.md` once per mutant, using the recorded duration to limit runtime. It maps claims to ticket criteria, current plan commitments and any applicable spec or stories in the supplied scope, preserving requirement IDs. A technical promise missing from the tickets can still show up as uncovered. A standalone audit can use a smaller scope.
 
 ## Two kinds of false green
 
@@ -39,7 +39,7 @@ The second is the one that surfaces weeks later, and it is why the claims are wr
 
 **Isn't this what `code-review` does?**
 
-`code-review` reads the diff for standards and for fidelity to the spec, and treats test files as more code. It doesn't run mutants, and it doesn't render the suite as rules for a human. The two are adjacent in the `implement-spec` chain on purpose: this one first, so its red tests are written before review sees the branch.
+`code-review` reads the diff for standards and for fidelity to the agreed behavior, and treats test files as more code. It doesn't run mutants, and it doesn't render the suite as rules for a human. The two are adjacent in the `implement-spec` chain on purpose: this one first, so its red tests are written before review sees the branch.
 
 **The probe said everything was killed. Is it lying to look good?**
 

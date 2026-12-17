@@ -1,11 +1,12 @@
 # Issue tracker: Local Markdown
 
-Issues and specs for this repo live as markdown files in `.scratch/`.
+Issues and execution plans for this repo live as Markdown files in `.scratch/`.
 
 ## Conventions
 
 - One feature per directory: `.scratch/<feature-slug>/`
-- The spec is `.scratch/<feature-slug>/spec.md`
+- The current execution plan is `.scratch/<feature-slug>/plan.md` unless another location was supplied. Use it directly. Existing `spec.md` files remain valid when explicitly current. Check scope and expiry before carrying decisions across releases.
+- Ticket references identify the plan, commitment IDs, binding qualifications and checks. Proposed implementation details remain adjustable.
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading

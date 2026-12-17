@@ -12,14 +12,14 @@ Conversation follows the [shared style](../../.agents/conversation-style.md): wa
 
 You invoke this by typing `/to-spec`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
 
-Reach for it when agreed planning needs a durable spec for the recommended implementation route. Keep a single-session feature concise; multi-session work needs enough detail for isolated workers:
+Choose this optional route when a project needs a published specification. For ordinary planned builds, [to-plan](./to-plan.md) hands one technical plan directly to [to-tickets](./to-tickets.md).
 
 | Where you are | What to run |
 | --- | --- |
 | You haven't decided anything yet | [grill-with-docs](./grill-with-docs.md) first |
-| Decided, and the planned work fits one [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) | A concise spec, [to-tickets](./to-tickets.md), then [implement-spec](./implement-spec.md); one ticket can be enough |
-| Decided, and the work spans several sessions | `/to-spec`, then [to-tickets](./to-tickets.md) |
-| A [wayfinder](./wayfinder.md) map has cleared | `/to-spec #<map_issue>` |
+| The team needs an execution plan for this change | [to-plan](./to-plan.md) followed by [to-tickets](./to-tickets.md) |
+| The team needs a published spec | `/to-spec`, then [to-tickets](./to-tickets.md) |
+| A [wayfinder](./wayfinder.md) map has cleared and a published spec is required | `/to-spec #<map_issue>` |
 
 ## Prerequisites
 
@@ -44,14 +44,14 @@ Other skills use those agreed seams later. [tdd](./tdd.md) works only at seams y
 All four agreed outcomes remain in scope unless you changed them. The agent checks the earlier agreement, plans and corrections against the draft. It restores clear omissions itself. If a missing source or contradiction makes the scope uncertain, it points out the specific gap before publishing. A conversation alone is enough when that is where you made the decisions.
 
 **Where did `/to-prd` go?**
-It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, and the old `to-prd` slug no longer works, so reinstall under the new name. The old vocabulary is replaced by the pair *spec* and *tickets*. The spec is the destination and the decisions that fix it. The [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) are the steps that get there. If you change direction, delete the unfinished tickets and keep the spec.
+The upstream command `to-prd` became `to-spec` in v1.1. Use the new name for a published specification. The [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) carry its agreed checks into delivery.
 
 **Why does the spec get the `ready-for-agent` label? I don't want an agent implementing off it.**
 The label means "no further triage needed": the document is complete enough for an agent to work from. It marks an input, not a work order. But [AFK](https://www.aihero.dev/ai-coding-dictionary/afk) agents that poll for `ready-for-agent` cannot see that difference. They will try to build the whole spec in one run instead of picking up the ticket slices. This is the most-reported problem with the skill. Until it changes, exclude the parent spec explicitly in your AFK agent's prompt, or remove the label after `/to-tickets` has run.
 
 **Why not go straight from grilling to `/to-tickets` and skip the spec?**
 
-The recommended `/implement-spec` route needs a spec pointer and associated tickets. Capture the agreed reasoning in a concise spec rather than repeating the interview; a small feature may have one ticket. Keep the spec as the destination and the tickets as its execution graph. A tiny, already clear behavior can use [tdd](./tdd.md) directly.
+You can. For handoff, run `/to-plan` while the original decisions and code are available. A fresh agent can draft tickets from that file alone. `/implement-spec` accepts the same plan and approved tickets directly. A tiny, already clear behavior can use [tdd](./tdd.md) directly.
 
 **I just finished a wayfinder map. What do I feed it?**
 Give it the main map issue, `/to-spec #<map_issue>`, not the individual decision tickets. [wayfinder](./wayfinder.md) produces decisions spread across a map, not deliverables. `to-spec` collapses them into one document you can build from. If you loop the map straight into `/implement-spec`, you lose that step.
@@ -69,7 +69,7 @@ Yes. An interface contract or invariant can have a direct acceptance check witho
 No to both. It reads and follows the ADRs for the area it touches, but it does not link them. It also does not search the tracker for overlapping issues before it writes, so a spec can duplicate work that someone already filed, and nothing warns you. If the area is busy, search the tracker yourself first.
 
 **`/to-tickets` couldn't read my spec: it kept truncating.**
-Keep the original plan and spec accessible. [to-tickets](./to-tickets.md) checks them even in the same conversation and reports any missing section that prevents a complete breakdown.
+Supply the complete document you chose as the source. [to-tickets](./to-tickets.md) identifies any unread material that affects the breakdown.
 
 ## It's working if
 
@@ -81,10 +81,4 @@ Keep the original plan and spec accessible. [to-tickets](./to-tickets.md) checks
 
 ## Where it fits
 
-`to-spec` records the agreed plan for the recommended build chain. Keep a small feature concise and a larger one self-contained:
-
-```txt
-grill-with-docs → to-spec → to-tickets → implement-spec → code-review → retro
-```
-
-Upstream, [grill-with-docs](./grill-with-docs.md) makes the decisions that this skill only records, and a finished [wayfinder](./wayfinder.md) map joins the chain here. Downstream, [to-tickets](./to-tickets.md) cuts the spec into tracer-bullet tickets for [implement-spec](./implement-spec.md) to build. When you're unsure which skill or flow fits, [ask-matt](./ask-matt.md) routes you.
+Use this optional publishing step when you want a specification in the tracker. The usual route runs from [grill-with-docs](./grill-with-docs.md) through [to-plan](./to-plan.md) directly to [to-tickets](./to-tickets.md). [implement-spec](./implement-spec.md) accepts either source with approved tickets. [ask-matt](./ask-matt.md) maps the alternatives.

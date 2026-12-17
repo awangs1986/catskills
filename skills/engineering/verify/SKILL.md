@@ -12,7 +12,7 @@ You observe. You do not fix. A failure here is a red test waiting to be written 
 ## Read first
 
 - `docs/agents/feedback-loops.md`: how to boot, where the logs land, whether a browser is wired. Missing? Fall back to the package scripts and say in the report that the user should run `/setup-feedback-loops`.
-- The acceptance criteria of every ticket in scope and the associated spec's requirements and user stories. Include technical promises even when a ticket left them out. Keep source IDs with the verdicts and combine only checks that prove the same thing. Use the scope supplied by `implement-spec` or the standalone argument, or ask which.
+- Read the active plan's commitments and the acceptance criteria of every ticket in scope, including any technical promises the tickets missed. A supplied current spec and its stories also work. Preserve IDs with the verdicts. Grade agreed outcomes and explicit constraints. Proposed techniques and past release choices carry no pass condition. Use the scope supplied by `implement-spec` or the standalone argument, or ask which.
 - A `test-cases.md` in scope (written by the "cattytest" skill): its rows marked `verify` are the criteria in executable form, with the steps, data and evidence already decided. Walk those rows as written, on top of the bare criteria; report the ones marked `by hand` as *for the user* rather than skipping them silently.
 - `CONTEXT.md`, so the report speaks the project's language.
 

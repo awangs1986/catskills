@@ -33,14 +33,14 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 - **`/vibe`**：一条命令解决"我现在该干啥"。它看一眼你的仓库，告诉你走哪条道，下一步敲哪条命令。你不用背整张地图。
 - **`/tell-a-story`**：讲一个真人怎样使用产品的故事，或者通过一个连贯的人物故事，重新认识陌生或运行多年的项目到底有什么用。先对齐理解，需要时再整理成产品 SPEC 或待办 BACKLOG。不用先学会写专业需求。
-- **一条闭环**：需求 → spec → tickets → 测试 → 跑起来的证据 → 审查 → 提交。agent 自己一步步往下走，你只管看结果。
+- **四步完成规划**。先聊想法，再用 `/grill-with-docs` 对齐关键决定，接着 `/to-plan` 写方案，最后 `/to-tickets` 拆票。换个会话，每个产品要交付什么、怎么验收，都能从方案里找到。
 - **指令与规格维护**：`fresh-agent` 精简长期变臃肿的 AGENTS.md，清理过时内容、合并重复规则；`fresh-spec` 对照当前代码更新过时规格，同时保留未实现需求。
 - **会话兜底**：`refocus`、`handoff`、`takeover`。聊偏了、要换地方、会话直接没了，都有招。
 - **`/askcat`**：一只猫在一个 HTML 页面上，把你装的每个 skill 用大白话讲一遍，说的是你的话。
 
 继承的 skill 跟随当前上游工具集，已退役命令保留在不发布的归档中。猫咪 Skills 就是一条穿过它们的路，外加这条路上缺的那几个 skill。
 
-> **推荐实现入口：`/implement-spec`。** 先准备 spec 和 tickets，再让协调 agent 并行推进就绪工作、验证集成结果；小功能也可以只用一个 ticket。
+> **批准拆票方案后，用 `/implement-spec` 开发。** 交给它同一份 `plan.md` 和工单编号就行。小改动也可以只拆一张票。
 
 ## 猫咪 Skills 做什么
 
@@ -49,13 +49,13 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 | 事情 | 以前哪里出错 | 你敲什么 | agent 做什么 |
 | --- | --- | --- | --- |
 | **把产品想明白** | 知道想要什么体验，却不会写需求；agent 只好猜产品该长什么样 | `/tell-a-story` | 你讲用户故事，或者 agent 讲一个人遇到问题、借助项目采取行动、处境发生变化的故事；一起修改、确认，再选产品 SPEC、待办 BACKLOG、两者都要，或者只保留故事 |
-| **把需求聊清楚** | 你讲一遍，agent 点头说懂了，做出来是另一个东西 | `/grill-with-docs` | 一轮一轮追问，问到每个岔路都有了答案；约定的词记进 `GLOSSARY.md`，不好改的决定写成 ADR |
-| **拆成小块** | 谈妥的需求到了拆票时却消失了 | `/to-spec` 然后 `/to-tickets` | 按产品记录需求，审批前逐项列出由哪张票负责、怎么验收、依赖哪些票 |
-| **实现并验证 spec** | 多个 ticket 已就绪，手动逐个推进很慢 | `/implement-spec` | 在独立 worktrees 中并行实现就绪任务，合入一个集成分支，验证运行结果、审计测试、审查代码，再附证据完成 tracker 收尾 |
+| **把需求聊清楚** | 你讲一遍，agent 点头说懂了，做出来是另一个东西 | `/grill-with-docs` | 用例子、反例和范围限制问清什么算做对，可随时调整的技术细节交给 agent |
+| **拆成小块** | 拆票时漏掉了一整个产品 | `/to-plan` 然后 `/to-tickets` | 一份执行方案直接交接。审批前列出每个产品如何独立验收、怎样验证联动、哪些工作确实互相依赖 |
+| **实现并验证改动** | 多个 ticket 已就绪，手动逐个推进很慢 | `/implement-spec` | 在独立 worktrees 中并行实现就绪任务，合入一个集成分支，验证运行结果、审计测试、审查代码，再附证据完成 tracker 收尾 |
 | **测你真正想要的东西** | 全绿了，但做的根本不是你要的：agent 的测试只能证明它"听懂了"，证明不了你"要的是这个" | `/cattytest` | 站在你这边问：做完之后啥必须成立、现有检查为啥全绿了还能漏掉它、一个真人会一步步干啥、啥证据能证明苹果在篮子里；最后交出一张 `verify` 照着走的测试表 |
 | **证明真能跑** | "测试全过"，应用起都起不来 | 自动跑：`verify` | 把东西真跑起来，像用户一样把验收标准走一遍，每条结论都附截图或抓到的输出 |
 | **找 bug，修 bug** | agent 靠猜，糊住表面，顺手弄坏别处 | 直接说，或者 `/diagnosing-bugs` | 知道原因的 bug，先写个失败的测试再修。吃不准的 bug，走六步，一步一过关：复现变红 → 缩小范围 → 列假设 → 加日志 → 修 → 回归测试 |
-| **看代码质量** | 永远失败不了的测试、没鉴权的路由、打进包里的密钥 | 自动跑：`test-audit`、`code-review`、`security-review` | 每个测试翻译成一句你看得懂的业务话，再故意改坏代码，看测试能不能发现；从规范和 spec 两个角度并排审 diff；专查个人项目上线时最常见的五种安全漏洞 |
+| **看代码质量** | 永远失败不了的测试、没鉴权的路由、打进包里的密钥 | 自动跑：`test-audit`、`code-review`、`security-review` | 每个测试翻译成一句你看得懂的业务话，再故意改坏代码，看测试能不能发现；从规范和约定的行为两个角度并排审 diff；专查个人项目上线时最常见的五种安全漏洞 |
 | **看架构** | 改一处要碰七个文件，你都习惯了 | `/improve-codebase-architecture` | 把代码库扫一遍，找出浅模块，给你一份 HTML 报告；你挑一个，它追着你问到底，这个就是你下一件要做的事 |
 
 除了这九件，还有四件维护和会话管理的事：
@@ -64,7 +64,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 | --- | --- | --- |
 | **精简积累的指令** | `/fresh-agent` | 直接整理臃肿的 AGENTS.md，清理有证据的过时内容、合并重复规则；保留有效约束和明确审批要求 |
 | **更新过时规格** | `/fresh-spec` | 对照当前代码更新 spec，附来源证据；保留未实现需求，标明差异与不确定项 |
-| **长会话别跑偏** | `/refocus` | 把 spec、ticket 和你亲口定的每个决定重新读一遍，跟做出来的东西对照：丢了啥，偏了啥；不清楚的问一轮，答案写回去 |
+| **长会话别跑偏** | `/refocus` | 把当前方案、ticket 和你亲口定的每个决定重新读一遍，跟做出来的东西对照：丢了啥，偏了啥；不清楚的问一轮，答案写回去 |
 | **会话没了也不丢活** | `/handoff`(主动走)或 `/takeover`(旧会话没了) | 要走的会话留一个小文件；接手的会话拿着导出、ID、URL 或 handoff 文件把上下文找回来，动手之前先跟你对一遍 |
 
 ## 工作流一览
@@ -73,7 +73,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 <p align="center">
   <a href="./docs/engineering/vibe-workflow-poster.zh-CN.png">
-    <img src="./docs/engineering/vibe-workflow-poster.zh-CN.png" alt="Vibe Coding 工作流海报中文版：七只猫带你走过产品对齐、四条车道、implement-spec、pr、retro、会话兜底以及 fresh-agent / fresh-spec 维护工具" width="900">
+    <img src="./docs/engineering/vibe-workflow-poster.zh-CN.png" alt="Vibe Coding 工作流海报中文版：七只猫带你走过产品对齐、四条车道、to-plan、to-tickets、implement-spec、pr、retro、会话兜底以及 fresh-agent / fresh-spec 维护工具" width="900">
   </a>
 </p>
 
@@ -86,12 +86,14 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 产品画面对齐了，再掂掂开发的分量：
 
 - **S**，一句话说得清：直接说，再加一句"先写测试"。agent 自己会用 `tdd`。
-- **M**，一次能干完，但还有问题要对齐：`/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement-spec`。小功能可以只有一个 ticket。
-- **L**，需要多个晚上：`/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement-spec`，推荐把整份任务图交给协调 agent，就绪且独立的 tickets 并行执行。有些问题需要跑代码，就先走 `prototype` 绕道，再把结论带回规划。
+- **M** 一次能干完。先聊想法，用 `/grill-with-docs` 对齐没定的关键问题，接着 `/to-plan` 写方案，最后 `/to-tickets` 拆票。小功能可能一张票就够。
+- **L** 跨多个会话，步骤一样。把 `plan.md` 单独交给新 agent，就可以用 `/to-tickets` 拆票。遇到只能靠运行代码回答的问题，先用 `prototype` 验证。
+
+两种规模都先审阅拆票方案，批准后才发布。开发时用 `/implement-spec .scratch/<change>/plan.md` 并附上工单编号。只有需要另行发布正式规格时才用 `/to-spec`。
 
 **车道 2，Fix：坏了。** 知道为啥坏？直接说，先写测试。不知道，或者时好时坏，或者变慢了？`/diagnosing-bugs`。规矩只有一条：拿出能让这个 bug 变红的命令之前，不许瞎猜。这个 skill 就这条规矩。
 
-**车道 3，Review：合并或者上线之前。** `/code-review main` 叫两个检查并排跑，一个看规范，一个看 spec；diff 只要碰到鉴权、路由、查询、环境变量、依赖，`security-review` 自动跟上。东西放到网上之前，再跑一遍。
+**车道 3，Review：合并或者上线之前。** `/code-review main` 叫两个检查并排跑，一个看规范，一个看约定的行为；diff 只要碰到鉴权、路由、查询、环境变量、依赖，`security-review` 自动跟上。东西放到网上之前，再跑一遍。
 
 **车道 4，Tidy：隔几天来一次。** `/improve-codebase-architecture` 把浅模块找出来，揪着其中一个问你。问完会落成一个想法，想法回车道 1。
 
@@ -105,7 +107,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 2026-10-06 已同步 Matt Pocock 的 `v1.3.1`，对应提交 `4588b32`。继承的工具集现在使用 `GLOSSARY.md` / `GLOSSARY-MAP.md`，仍支持现有项目配置的 `CONTEXT.md` 来源。`implement-spec`、`pr`、`retro` 已转为正式 skill，并加入插件。上游已移除 `resolving-merge-conflicts`，其源码保留在不发布的归档中。[同步记录](./.agents/upstream-sync.md)说明范围和保留的分支行为。
 
-新开发优先走 `/to-spec` → `/to-tickets` → `/implement-spec`，从一个 ticket 到完整任务图都能用；能并行的就绪工作交给独立 worktrees。`/retro` 用于会话复盘，`/pr` 整理 PR 正文。`/vibe` 默认推荐这条路线，`/askcat` 根据实际安装文件说明它的前提和质量闭环。
+新开发优先走 `/to-plan` → `/to-tickets`。批准后，`/implement-spec` 用单独的 worktree 并行推进互不阻塞的工作。`/retro` 复盘会话，`/pr` 写 PR 正文。`/vibe` 带你走下一步，`/askcat` 解释已经安装的工具。
 
 ## 快速开始
 
@@ -194,17 +196,18 @@ npx skills@latest add awangs1986/catskills
 - **讲故事的三花猫**先问谁来讲。你可以描述想要的使用体验，也可以听 agent 照着代码讲；多轮修改、确认后，再选 SPEC、BACKLOG，或者只留下故事。
 - **检查员**不信绿色。`verify` 把应用跑起来，一条条过验收，每条结论一张截图；`test-audit` 把测试翻译成业务话，再故意改坏代码，看测试是真报警还是装睡。
 - **侦探**不瞎猜。`diagnosing-bugs` 拿不到变红的命令就不开口，拿到了才按六步往下走。
-- **卫士**把 diff 看两遍，一遍看规范，一遍看 spec；改动碰到网上够得着的地方，就把安全清单带上。
+- **卫士**把 diff 看两遍，一遍看规范，一遍看约定的行为；改动碰到网上够得着的地方，就把安全清单带上。
 - **清扫工**隔几天来一趟。`improve-codebase-architecture` 专门找"改一处跳七个文件"的模块，揪一个出来跟你一起修。
 - **找不着北的那只**就是连聊三小时之后的你。`refocus` 把东西重新读一遍，告诉你偏哪了；`handoff` 帮你打包带走；`takeover` 在新会话里拿残存的记录把上下文拼回来。
 
 ## 这个分支新增了什么
 
-上游二十七个 skill，这里三十九个。下面这些上游都没有，每个都有完整的 `SKILL.md`、文档页和 changeset。
+上游二十七个 skill，这里四十个。下面这些上游都没有，每个都有完整的 `SKILL.md`、文档页和 changeset。
 
 | Skill | 为什么原来缺它 |
 | --- | --- |
 | [`fresh-agent`](./skills/engineering/fresh-agent/SKILL.md) | 精简长期维护后变臃肿的 AGENTS.md：清理有证据表明已过时的内容、合并重复规则、整理结构，保留有效约束和审批要求。 |
+| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | 一次改动只写一份可独立交接的方案。换个 agent，仍能保留约定的结果、排除项与验收方法，具体做法可以调整。 |
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | 对照当前代码更新过时 spec，提供来源证据，保留未实现需求并标明尚未解决的差异。 |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | 上游有个 `ask-matt`，二十七个 skill 全覆盖的路由器。一个人用不了那么多，这里换成一张小地图：每个岔路都有默认走法，再加一张 First run 卡片，和一段"隔两周回来，上次做到哪" |
 | [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | 不会写专业需求，也能讲一个人怎么使用产品的故事。双向讲故事先对齐体验，再把确认过的场景转成产品 SPEC 或待办 BACKLOG，不急着选技术栈 |
@@ -219,7 +222,7 @@ npx skills@latest add awangs1986/catskills
 
 另外还有几处整个仓库通用的改动：
 
-- **`implement-spec` 是推荐的实现闭环。** 准备 spec 与 tickets → 并行 `tdd` → 集成 → `verify` → `test-audit` → `code-review`（含条件式安全审查）→ tracker 收尾 → Checks run 台账。验收失败和存活变异体回到红测试修复。
+- **`implement-spec` 是推荐的实现闭环。** 当前方案与已批准的工单 → 并行 `tdd` → 集成 → `verify` → `test-audit` → `code-review`（含条件式安全审查）→ tracker 收尾 → Checks run 台账。验收失败和存活变异体回到红测试修复。
 - **所有 Skill 都用温柔、自然的口吻。** 像一位耐心、细心的女秘书，少些机械感；对话的每段末尾带一个“喵！”。代码、命令、引用、表格和正式产物保持原样，验收和确认也不会放松。规则随每个 Skill 独立安装，并写入初始化配置；[统一语气规范](./.agents/conversation-style.md) 和自动校验负责防止漏掉。
 - **路由和导览会检查是否漏项。** `/vibe` 逐项覆盖正式 Skill，不把讲故事、导览或会话恢复拦在初始化之前；`/askcat` 按实际文件去重，核对卡片和选择器，不再依赖旧数量或固定清单。
 - **每个 skill 都不挑 agent(宿主中立)。** 到处都没有 Claude 专属的工具名。skill 里写的都是 *Invoke the "X" skill*：Claude Code 里是 Skill 工具，Codex 里是 skill 引用，Pi 这些里就是"去读那个 SKILL.md"(见 [`.agents/invocation.md`](./.agents/invocation.md))。
@@ -228,7 +231,7 @@ npx skills@latest add awangs1986/catskills
 
 ## 致谢与许可
 
-上游是 [Matt Pocock](https://www.aihero.dev) 的 [mattpocock/skills](https://github.com/mattpocock/skills)，最初从 v1.2.3 fork 出来，现已同步上游 v1.3.1（4588b32）。这里三十九个 skill 里有二十七个是他的，用法原意都没动，只在单人流程和不挑 agent 这两处需要的地方改了改；仓库的规矩(`CLAUDE.md`、文档页、changeset 流程)也是他的。猫、`/vibe` 工作流、手册、海报，还有*这个分支新增了什么*里那十二个 skill，是这个仓库自己加的。
+上游是 [Matt Pocock](https://www.aihero.dev) 的 [mattpocock/skills](https://github.com/mattpocock/skills)，最初从 v1.2.3 fork 出来，现已同步上游 v1.3.1（4588b32）。这里四十个 skill 里有二十七个是他的，用法原意都没动，只在单人流程和不挑 agent 这两处需要的地方改了改；仓库的规矩(`CLAUDE.md`、文档页、changeset 流程)也是他的。猫、`/vibe` 工作流、手册、海报，还有*这个分支新增了什么*里那十三个 skill，是这个仓库自己加的。
 
 MIT 许可，跟上游一样。原来的版权声明还在 [`LICENSE`](./LICENSE) 里。 Askcat 内嵌的两字形语气词字体来自 Noto Sans SC，保留 [SIL OFL 1.1 许可](./skills/productivity/askcat/assets/OFL.txt)，生成的 HTML 里也附有该许可。
 
@@ -245,17 +248,18 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 **用户调用**
 
 - **[retro](./skills/engineering/retro/SKILL.md)**：复盘一次编码会话，提出 agent 工作环境的改进建议：导航、自动检查、规范、工具和指令质量。
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：推荐的 spec 实现入口。按依赖关系并行执行就绪 tickets，合入一个集成分支，完成运行验证、测试审计、代码审查和 tracker 收尾，给出检查台账。
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：推荐用来执行方案和已批准工单的入口。按依赖关系并行执行就绪 tickets，合入一个集成分支，完成运行验证、测试审计、代码审查和 tracker 收尾，给出检查台账。
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**：拿不准用哪个 skill、走哪条流程，就问它。管着仓库里所有能敲的 skill 的路由器。
 - **[vibe](./skills/engineering/vibe/SKILL.md)**：一个人的调度：看你走四条道里的哪条(build、fix、review、tidy)，活有多大，下一条敲啥。整张地图里专给一个人挑出来的那部分。
 - **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**：你讲想要的使用体验，或 agent 用连贯的人物故事讲清陌生项目的用途；多轮修改、确认后，转成产品 SPEC 或待办 BACKLOG。不写代码，不自动发布 issue。
-- **[refocus](./skills/engineering/refocus/SKILL.md)**：长会话跑偏了，把它拉回来：spec、ticket、每个决定对照原始材料重读一遍，看做出来的东西对不对得上，偏了就报出来，材料里没写清的问一轮再接着干。
-- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**：边访谈边建领域模型：术语当场磨，`GLOSSARY.md` 和 ADR 当场记。
+- **[refocus](./skills/engineering/refocus/SKILL.md)**：长会话跑偏了，把它拉回来：当前方案、ticket、每个决定对照原始材料重读一遍，看做出来的东西对不对得上，偏了就报出来，材料里没写清的问一轮再接着干。
+- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** 只追问会改变结果或验收方式的决定。把长期有效的术语和难以撤销的决定记进术语表和 ADR。
 - **[triage](./skills/engineering/triage/SKILL.md)**：issue 按分诊角色的状态机往下走。
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**：扫一遍代码库，找值得加深的模块，出一份看得懂的 HTML 报告，你挑一个，它追着你问到底。
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**：给工程 skill 安家：issue 存哪、分诊标签、领域文档咋放。用别的工程 skill 之前，每个仓库跑一次。
+- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** 在发布工单前配置项目的 tracker、标签和领域文档。
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**：把别的 skill 要用的反馈回路(typecheck、lint、测试、格式化、冒烟测试、开发日志、浏览器、pre-commit 门禁)接好，每条都亲手弄红一次，命令记到 `docs/agents/feedback-loops.md`。每个仓库跑一次，换技术栈再跑。
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)** 按交付内容整理已达成的约定，保留需求编号和验收条件，再发布 spec。
+- **[to-plan](./skills/engineering/to-plan/SKILL.md)** 把讨论、代码和测试整理成一份技术执行方案。新 agent 拿到这份文件，无需原对话和仓库就能起草工单。
+- **[to-spec](./skills/engineering/to-spec/SKILL.md)** 按需发布传统规格文档。
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** 把每项约定对应到可独立验证的工单和具体验收条件，批准后发布工单及依赖关系。
 - **[implement](./skills/engineering/implement/SKILL.md)**：兼容旧调用；新开发优先使用 `/implement-spec`。
 - **[cattytest](./skills/engineering/cattytest/SKILL.md)**：站在你这边设计测试，证明软件干的是你想要的事：真人做啥操作、拿啥数据、完事之后世界上啥必须成立。跟 agent 自己的门禁两码事。最后交一张测试表，`verify` 照着走，你自己上手跑也行。
@@ -275,7 +279,7 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[verify](./skills/engineering/verify/SKILL.md)**：把东西跑起来，像用户一样把验收标准和用户故事走一遍，每条顺手走个错路，每条结论配截图或抓到的输出。只看不动手；`implement-spec` 测试全绿之后叫它。
 - **[security-review](./skills/engineering/security-review/SKILL.md)**：专查个人项目最容易带上线的五种安全问题：打进包里的密钥、没按记录做鉴权的路由、没验过的输入、绕过 RLS 的数据访问、没审计过的依赖。`code-review` 里按条件触发的第三个检查。
 - **[test-audit](./skills/engineering/test-audit/SKILL.md)**：这次改动的测试，是真在保护业务逻辑，还是只会绿？每条测试翻译成懂业务的人看得懂的大白话，挨个对到验收标准上，再故意改坏几处逻辑看测试叫不叫。`implement-spec` 跑完 `verify` 就叫它。
-- **[code-review](./skills/engineering/code-review/SKILL.md)**：从某个固定点开始的 diff，从规范和 spec 两个角度审：**规范**(守没守仓库的编码规矩，顺带按 Fowler 坏味道过一遍？)和 **spec**(跟源头 issue/spec 说的是不是一回事？)。两个检查并排跑，互不干扰。
+- **[code-review](./skills/engineering/code-review/SKILL.md)** 让两个 agent 并行审查 diff，一个看代码规范，另一个对照当前方案、工单或规格核对行为。
 - **[wizard](./skills/engineering/wizard/SKILL.md)**：生成一个 bash 交互向导，陪人走完必须人动手的事：开基础设施、配凭据和 CI 密钥、在没见过的第三方控制台里点点点、跑一次性迁移和切换。
 
 ### 效率（Productivity）

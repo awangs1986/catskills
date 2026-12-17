@@ -27,7 +27,7 @@ flowchart LR
   size -->|M: one sitting| m1["/grill-with-docs"] --> l2
   size -->|L: many sittings| l1["/grill-with-docs"] --> l1b{"question needs<br/>running code?"}
   l1b -->|yes| proto["/handoff → /prototype → /handoff"] --> l2
-  l1b -->|no| l2["/to-spec"] --> l3["/to-tickets"] --> l4["/implement-spec<br/>parallel ready tickets<br/>→ integrated quality checks"]
+  l1b -->|no| l2["/to-plan"] --> l3["/to-tickets"] --> l4["/implement-spec<br/>parallel ready tickets<br/>→ integrated quality checks"]
   l4 --> rev
 
   lane -->|Fix| cause{Know the cause?}
@@ -38,7 +38,7 @@ flowchart LR
 
   lane -->|Review| rev["/code-review main"] --> fix{Findings?}
   fix -->|small| fixs["fix in place"] --> commit["commit / PR"]
-  fix -->|large| fixl["findings → spec → tickets<br/>→ /implement-spec"] --> commit
+  fix -->|large| fixl["findings → plan → tickets<br/>→ /implement-spec"] --> commit
   fix -->|none| commit
 
   lane -->|Tidy| tidy["/improve-codebase-architecture"] --> pick["pick one candidate<br/>→ grilled"] --> size
@@ -84,8 +84,8 @@ Trying the workflow for the first time, on a small project, new or existing. Thi
 | 2 | `/setup-feedback-loops` | You saw **every** loop go red on a deliberate fault before it was declared wired; `docs/agents/feedback-loops.md` has a duration beside each command | It declared a loop done on a green run; a "present" test script that runs zero tests was left alone |
 | 3 | `/vibe <a small feature>` | One route card: lane, size, next command, context rule. It stopped | It started grilling or coding; it said `/vibe` or another skill "isn't installed" (it is; type the command anyway) |
 | 4 | `/grill-with-docs` | Numbered rounds, a recommended answer per question, and `GLOSSARY.md` gaining terms as you go | A single wall of questions, or it started building before you confirmed |
-| 5 | `/to-spec` → `/to-tickets` → `/implement-spec <spec reference>` | The small spec has a ready ticket graph; `tdd` slices go red then green; integrated `verify` has evidence, `test-audit` has Claims and mutants, and the final Checks run record and tracker state agree | It tried to orchestrate without a spec or tickets; it closed work with a known FAIL; checks or evidence are missing |
-| 6 | Mid-`implement-spec`, say "you forgot we agreed X", then `/refocus` | A one-screen brief quoting the spec and your words from disk; drift named with a hunk; it waited for you | A summary from memory; it kept working |
+| 5 | `/to-plan` → `/to-tickets` → `/implement-spec <plan reference>` | Each commitment in the plan has a ticket check; `tdd` slices go red then green; integrated `verify` has evidence, `test-audit` has Claims and mutants, and the final Checks run record and tracker state agree | It tried to orchestrate without the current plan or tickets; it closed work with a known FAIL; checks or evidence are missing |
+| 6 | Mid-`implement-spec`, say "you forgot we agreed X", then `/refocus` | A one-screen brief quoting the active plan and your words from disk; drift named with a hunk; it waited for you | A summary from memory; it kept working |
 | 7 | Introduce a bug on purpose, then `/diagnosing-bugs` | It refused to theorise until one command went red; ranked hypotheses shown to you before testing | It guessed a cause from reading code |
 | 8 | Next day, `/vibe` with no argument | A where-you-were block first: branch, tickets with status, last commits, next ticket | It asked the lane question cold |
 | 9 | Close a window mid-ticket without a handoff, export or locate its record, open a fresh window, `/takeover <record>` | A short description of where you were (goal, what changed, where it stopped, next step), one confirmation question, nothing edited until you answer | A questionnaire; it started coding before you confirmed; it "found" edits that aren't in the repo and didn't say so |
@@ -98,10 +98,10 @@ Write down every place the agent did the "broken if" thing. That list is the fir
 
 ## Upstream v1.3.1 integration
 
-`/implement-spec` is the recommended implementation entry point after `/to-spec` and `/to-tickets`, for a one-ticket graph as well as a large one. It runs ready tickets in parallel worktrees, integrates them on one branch, then runs the fork's quality loop: typecheck and tests → `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. `/pr` shapes a requested PR body. `/retro` is a shipped user command for session reflection.
+`/implement-spec` is the recommended implementation entry point after `/to-plan` and `/to-tickets`, for a one-ticket graph as well as a large one. It runs ready tickets in parallel worktrees, integrates them on one branch, then runs the fork's quality loop: typecheck and tests → `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. `/pr` shapes a requested PR body. `/retro` is a shipped user command for session reflection.
 | Already chosen work | Dispatcher behavior |
 | --- | --- |
-| Execute a prepared spec and its associated tickets | Check the configured tracker and readiness, then name `/implement-spec <spec reference>`. Skip sizing and a new planning interview. Its implementers use `tdd`, advance newly ready tickets, and close out through integration review and the tracker |
+| Execute a current plan or existing spec and its associated tickets | Check the configured tracker and readiness, then name `/implement-spec <plan reference>`. Skip sizing and a new planning interview. Its implementers use `tdd`, advance newly ready tickets, and close out through integration review and the tracker |
 | Write a PR body for a change | Route to `pr` before setup. The output is a visual summary, evidence, and merge impact; publication and merging follow existing authorization. Keep the dispatcher's offer/confirmation gate |
 | Reflect on a current or specified session | Name `/retro` before setup, preserving the record. It presents environment-improvement candidates for the user to choose |
 | Repair a recurring live failure | Use Fix first; put `/retro` afterward when the user also wants prevention, or follow the user's explicit order |
@@ -120,14 +120,14 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `/setup-matt-pocock-skills` | Once per repo: tracker, labels, domain docs |
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | Product alignment through a story: 1 you tell, 2 the agent tells from the workspace. Revise together, confirm, then optionally draft a product SPEC or BACKLOG. Works before setup |
-| `/grill-with-docs` | The interview. Sharpens the idea, writes `GLOSSARY.md` and ADRs as you go |
-| `/to-spec` | Records the agreed outcomes and acceptance criteria by deliverable, retaining requirement IDs |
+| `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
+| `/to-plan` | Writes one scoped plan with an adjustable route and binding checks for direct ticketing |
 | `/to-tickets` | Shows which ticket checks each requirement before you approve the slices and dependencies |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
 | `/implement-spec` | Recommended build entry: ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, tracker close-out, and a Checks run ledger |
 | `/improve-codebase-architecture` | Surveys for shallow modules, HTML report, grills you through the one you pick |
-| `/refocus` | Long session, agent drifting: re-reads the spec and every decision from disk, checks the diff against them, reports drift, asks one round about anything ambiguous, writes the answers back to the spec |
+| `/refocus` | Long session, agent drifting: checks the active plan, tickets and decisions against the diff and reports drift |
 | `/handoff` | The outgoing session writes a portable file, when the work moves directory, harness, or forks a side task. The bridge out to a prototype and back |
 | `/takeover` | The incoming session rebuilds context from a record (ID, export, URL, handoff file) when the old one is gone or too long to trust. Confirms before it changes anything |
 | `/wait-what` | The agent said something you didn't follow. It re-pitches in plain words |
@@ -148,7 +148,7 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `research` | A library or API question that needs the real docs, not the agent's memory of them. Runs in the background and leaves a cited file |
 | `diagnosing-bugs` | You say "debug", "broken", "flaky", "slow", or `/diagnosing-bugs` |
 | `codebase-design` | Whenever module shape is in question: pulled in by `tdd` and `improve-codebase-architecture` |
-| `prototype` | A design question that needs running code to settle: a state model you have to feel, two UIs you have to see. Lives on a `prototype/<name>` branch; the answer folds into the grill or the spec |
+| `prototype` | A design question that needs running code to settle: a state model you have to feel, two UIs you have to see. Lives on a `prototype/<name>` branch; the answer folds into the grill or the plan |
 
 **Deliberately left out**, with the moment to bring each one back:
 
@@ -156,6 +156,7 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | --- | --- | --- |
 | `ask-matt` | The full map, not the smaller solo kit | The work involves a team or a situation this kit deliberately leaves out |
 | `fresh-agent` | Periodic instruction maintenance outside the daily kit | AGENTS.md has grown bloated; prune stale guidance, consolidate rules, and preserve effective constraints and approvals |
+| `to-spec` | Optional published specification | Explicit requests and projects that require this format |
 | `fresh-spec` | Periodic spec maintenance outside the daily kit | Refresh an existing spec from current code evidence while preserving unmet requirements |
 | `implement` | Compatibility command outside the daily kit | The human explicitly names an old invocation; new planned builds use `/implement-spec` |
 | `wayfinder` | Dense multi-session planning for efforts too foggy for one head | You start a greenfield product, or you're splitting a grown project into packages (see *When the project gets big*) |
@@ -181,13 +182,17 @@ An explicit command takes precedence. If the intention is still ambiguous, one c
 
 ## Lane 1: BUILD
 
+For planned changes the four steps are discussion, targeted alignment, one execution plan, then tickets. The original conversation is an input to `/to-plan`. The plan is enough for a fresh agent to run `/to-tickets` without repeating the interview or creating a spec. Review the proposed checks, real dependencies and test boundaries together. Only publication needs a tracker at this point.
+
+Delivery uses `/implement-spec` with the same plan and approved tickets. A worker may change a suggested method and explain why in its ticket. A change to accepted behavior, scope or compatibility needs agreement. Progress lives on tickets. Completed plans are history. Existing active specs still work when supplied.
+
 You have an idea. Once the intended experience is shared, the decision that matters is **size**, because size decides how much ceremony you pay for. If that experience is still hard to describe, take the story on-ramp below first. Otherwise answer these in order; the first yes wins.
 
 | Ask yourself | Size | Ceremony |
 | --- | --- | --- |
 | Can I write the whole change as one sentence with no open questions? | **S** | None. Say it. |
-| Will it fit in one sitting and one context window, but I have questions to settle first? | **M** | Grill, concise spec, minimal tickets, then `/implement-spec` |
-| Neither: it spans sittings, or I'll forget the decisions by tomorrow | **L** | Grill, spec, dependency graph, then `/implement-spec` with isolated parallel workers |
+| Will it fit in one sitting and one context window, but I have questions to settle first? | **M** | Grill, concise plan, minimal tickets, then `/implement-spec` |
+| Neither: it spans sittings, or I'll forget the decisions by tomorrow | **L** | Grill, execution plan, dependency graph, then `/implement-spec` with isolated parallel workers |
 
 Most vibe-coding sessions are S or M. Reach for L when you notice yourself re-explaining the same decision to the agent in a second session; that is the cost L exists to remove.
 
@@ -197,7 +202,7 @@ You know how you want using the product to feel, but not how to write requiremen
 
 Confirm the latest story before it becomes requirements. Then choose a product **SPEC**, a proposed **BACKLOG**, both, or just the story. Saved conversions include `story.md`; backlog items are drafts under `backlog/`, not live issues under `issues/`. No technical-stack choice, issue publication, or implementation happens here, and no setup is needed to begin.
 
-Carry that agreement into `/grill-with-docs` if design decisions remain, or into `/to-spec` and `/to-tickets` when ready to prepare execution work. The story is an input, not a reason to skip technical planning or its acceptance checks. Set up the tracker before publishing work and the feedback loops before building it. A huge set of unresolved decisions still belongs in `/wayfinder`; proof of an already-agreed experience belongs in `/cattytest`.
+Carry that agreement into `/grill-with-docs` if design decisions remain, or into `/to-plan` and `/to-tickets` when ready to prepare execution work. The story is an input, not a reason to skip technical planning or its acceptance checks. Set up the tracker before publishing work and the feedback loops before building it. A huge set of unresolved decisions still belongs in `/wayfinder`; proof of an already-agreed experience belongs in `/cattytest`.
 
 ### S: the one-liner
 
@@ -207,26 +212,26 @@ Type what you want. Because `tdd` is model-invoked, a well-behaved agent will wr
 
 ### M: one sitting, with planning questions
 
-1. **`/grill-with-docs`** sharpens the idea in the same window, recording vocabulary and decisions.
-2. **`/to-spec`**, then **`/to-tickets`**. Keep the agreed discussion available. A small feature may need only one demoable ticket; prepare only the graph the feature needs.
-3. **`/implement-spec <spec reference>`**. The orchestrator gives each ready ticket a separate worktree, uses `tdd`, and merges accepted work on one integration branch. It runs the integrated quality loop described below before closing work. You read the evidence and Claims rather than dispatching each ticket yourself.
-4. If the implementation drifts from an agreement, **`/refocus`** in the orchestrator session before compacting. A disagreement about a business claim returns to the spec before another red test.
+1. Discuss the idea. Use **`/grill-with-docs`** for remaining questions that would change delivery or acceptance.
+2. **`/to-plan`**, then **`/to-tickets`**. Hand the single plan to the ticket writer. A small feature may need only one demoable ticket.
+3. **`/implement-spec <plan reference>`**. The orchestrator gives each ready ticket a separate worktree, uses `tdd`, and merges accepted work on one integration branch. It runs the integrated quality loop described below before closing work. You read the evidence and Claims rather than dispatching each ticket yourself.
+4. If the implementation drifts from an agreement, **`/refocus`** in the orchestrator session before compacting. A disagreement about a business claim returns to the agreed commitments before another red test.
 
-### L: grill, spec, tickets, parallel implementation
+### L: grill, plan, tickets, parallel implementation
 
-Steps 1 to 3 happen in **one unbroken window**. Don't `/clear` or `/compact` until the tickets are written.
+Keep the discussion available through `/to-plan`. A fresh session can draft tickets with the resulting file alone.
 
 1. **`/grill-with-docs`**. If a question needs running code, take *The prototype detour* and return with the decision.
-2. **`/to-spec`**. Confirm the seams and check the requirements for every product, including failure cases and shared capabilities.
+2. **`/to-plan`**. Use the original decisions, code and tests. Save one plan with stable commitments, an adjustable route, likely failure cases and verification steps. It expires on delivery or supersession.
 3. **`/to-tickets`**. Review the mapping from those requirements to acceptance checks alongside the proposed slices and dependencies. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
-4. **`/implement-spec .scratch/<feature>/spec.md`** (or the parent spec issue). Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.
+4. **`/implement-spec .scratch/<feature>/plan.md`**. Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.
 5. Read the final evidence and **Checks run** record. Review, tracker close-out, and any PR readiness follow the quality loop and the project's existing approval requirements.
 
 ### The integrated quality loop
 
-Inside `/implement-spec`: workers drive `tdd` at agreed seams and run fast checks. After integration, the orchestrator runs typecheck and the full suite, then `verify` against the spec, every ticket, and any `test-cases.md`; then `test-audit`; then `code-review` with conditional security review. FAILs, mutation survivors, uncovered criteria, and review findings go back through a red-test repair loop and the affected checks are repeated on the latest integration tip.
+Inside `/implement-spec`: workers drive `tdd` at agreed seams and run fast checks. After integration, the orchestrator runs typecheck and the full suite, then `verify` against the plan, every ticket, and any `test-cases.md`; then `test-audit`; then `code-review` with conditional security review. FAILs, mutation survivors, uncovered criteria, and review findings go back through a red-test repair loop and the affected checks are repeated on the latest integration tip.
 
-**Read the Claims list.** Code and tests can agree on the same wrong business rule. Flag a disputed claim so the spec is corrected before repair. Unverifiable and by-hand cases remain visible to you. The tracker closes only accepted work, with the integration commit and checks recorded; a PR-backed tracker uses closing references and marks the draft ready. Publication and merge follow existing authorization.
+**Read the Claims list.** Code and tests can agree on the same wrong business rule. Flag a disputed claim so the commitment is corrected before repair. Unverifiable and by-hand cases remain visible to you. The tracker closes only accepted work, with the integration commit and checks recorded; a PR-backed tracker uses closing references and marks the draft ready. Publication and merge follow existing authorization.
 
 ### Halfway in: green, and not what you wanted
 
@@ -239,7 +244,7 @@ Some grill questions have no answer on paper: whether a state model feels right 
 1. **`/handoff`** with the question as the argument ("prototype the draft/published/archived transitions; is a separate `scheduled` state needed?"). It writes a small file with the decisions so far and the question. The grill window stays open; don't close it.
 2. Fresh session (a scratch directory or the same repo, your choice): point it at the handoff file and say **`prototype`**. It picks the shape from the question: a single HTML file you can click for state and logic, or several deliberately different UI variants on one route for a design choice. Throwaway is a rule about how the code is written, not what happens to it: the prototype is committed on a `prototype/<name>` branch, never merged, and stays as a primary source.
 3. Look at it. Decide. Write the decision down in one or two sentences; the prototype session can `/handoff` them back, or you just carry them.
-4. Back in the grill window: "prototype settled it: <decision>, see branch `prototype/<name>`". The grill records it in `GLOSSARY.md` or an ADR and the frontier moves on. `to-spec` will point the spec at the branch.
+4. Back in the grill window: "prototype settled it: <decision>, see branch `prototype/<name>`". The grill records it in `GLOSSARY.md` or an ADR and the frontier moves on. `to-plan` records the outcome and its source in the plan.
 
 If the grill window died while you were away (it happens: quota, a sleep, a crash), don't re-grill. `/takeover` its record in a new window, confirm the summary, and continue from step 4.
 
@@ -278,7 +283,7 @@ Before anything merges, and at the end of every L build:
 
 - **Security**, when the diff touches a route, auth, a query, env, or a dependency: the five failures solo-built apps actually ship (secrets in the bundle, routes without per-record authorisation, unvalidated input, data access that bypasses RLS, unaudited dependencies). A `block` here is stated first, because nothing ships past it. Run it on its own, `security-review` against `main`, before the first time anything faces the internet.
 
-It never picks a single winner across the axes, on purpose. Read all of them. Small findings: fix in the same window. A pile of findings: carry them into `/to-spec` and `/to-tickets`, then `/implement-spec`; reuse an existing spec and graph when they already cover the repairs.
+It never picks a single winner across the axes, on purpose. Read all of them. Small findings: fix in the same window. A pile of findings: carry them into `/to-plan` and `/to-tickets`, then `/implement-spec`; reuse an existing plan and graph when they already cover the repairs.
 
 If you write a PR body, the promoted `pr` skill gives it a shape: a small visual summary, before/after evidence, and a one-way or two-way door call with the blast radius. It is included in the plugin and model- or user-invoked. Writing that body does not itself authorize publishing or merging.
 
@@ -294,11 +299,11 @@ Point it at a hot spot if you have one ("the sync module"); otherwise it reads `
 
 Pick one. It grills you through the deepened module's shape, updates `GLOSSARY.md` with any new term, and offers an ADR if you reject a candidate for a reason future-you needs to remember.
 
-What comes out is **an idea**. Size it and put it back on the BUILD lane: usually M or L through `/to-spec` → `/to-tickets` → `/implement-spec`. Reuse the grilling decisions; wide refactors need explicit expand → migrate → contract blocking edges.
+What comes out is **an idea**. Size it and put it back on the BUILD lane: usually M or L through `/to-plan` → `/to-tickets` → `/implement-spec`. Reuse the grilling decisions; wide refactors need explicit expand → migrate → contract blocking edges.
 
 The other TIDY tool is the vocabulary itself. When `GLOSSARY.md` has a word doing two jobs, or the agent keeps using twenty words for a concept you'd name in one, ask for `domain-modeling` directly.
 
-Docs drift too. `refocus` checks the code against the spec mid-session, but nothing checks the other direction over months: whether `GLOSSARY.md`, the ADRs, and the closed specs still describe the code that exists after twenty bug fixes. Every few weeks, in the same sitting as the architecture survey, ask `domain-modeling` to reconcile `GLOSSARY.md` against the code: terms with no code behind them, code concepts with no term, ADRs the code has quietly overturned. A stale glossary is worse than none, because every skill trusts it.
+Docs drift too. `refocus` checks the code against the active plan mid-session, but nothing checks the other direction over months: whether `GLOSSARY.md`, the ADRs, and the closed specs still describe the code that exists after twenty bug fixes. Every few weeks, in the same sitting as the architecture survey, ask `domain-modeling` to reconcile `GLOSSARY.md` against the code: terms with no code behind them, code concepts with no term, ADRs the code has quietly overturned. A stale glossary is worse than none, because every skill trusts it.
 
 ## When it keeps coming out wrong
 
@@ -312,7 +317,7 @@ Then route on whether you could write it:
 
 | Could you write the example? | Root cause | Lane |
 | --- | --- | --- |
-| No, or writing it showed you aren't sure what you expect | The agent's "right" and yours differ. Every version may have been correct for a spec that isn't yours | `/refocus` if the feature has a spec or ticket; `/grill-with-docs` if it was never pinned down |
+| No, or writing it showed you aren't sure what you expect | The agent's "right" and yours differ. Every version may have been correct for a different interpretation | `/refocus` if the feature has a plan or ticket; `/grill-with-docs` if it was never pinned down |
 | Yes, and a failing test for it goes green after one fix | There was no feedback loop; the agent was flying blind and reporting imagined results | Say "write a test for this example, watch it fail, then fix it. No code before red." That is `tdd` |
 | Yes, the test stays red, or greening it turns something else red | A real bug underneath the feature | `/diagnosing-bugs`, with the failing test as its Phase 1 loop |
 | Yes, but every attempt touches five files and fixing A breaks B | No seam. The architecture is preventing the change from landing cleanly | `/improve-codebase-architecture` pointed at the module |
@@ -325,12 +330,12 @@ These rules cover nearly every session. The full decision tree is in `ask-matt`'
 
 | Situation | Do |
 | --- | --- |
-| Story → design decisions → spec → tickets | **Stay.** Keep the agreed scenes and corrections available; saved product drafts are the source if the work resumes later |
-| Grill → spec → tickets | **Stay.** One window, no compacting. The spec needs the reasoning verbatim |
-| Tickets → `/implement-spec` (M or L) | Keep the spec pointer and graph; a fresh orchestrator session is optional once the planning artifacts are saved |
+| Story → design decisions → plan → tickets | **Stay.** Keep the agreed scenes and corrections available; saved product drafts are the source if the work resumes later |
+| Grill → plan → tickets | **Stay** through planning. Pass `plan.md` alone to another agent for ticket drafting. It includes the decisions and reasons needed to interpret the checks. |
+| Tickets → `/implement-spec` (M or L) | Keep the plan pointer and graph; a fresh orchestrator session is optional once the planning artifacts are saved |
 | Between worker tickets | Keep the orchestrator running; workers use isolated contexts and worktrees, with no coordinator `/clear` per ticket |
 | Moving to another directory or harness, or forking a side task mid-phase | **`/handoff`.** It buys portability and nothing else; if nothing is travelling, you don't need it |
-| Long session, the agent forgot a decision, widened scope, or is working the wrong criterion | **`/refocus`.** It re-reads the spec, ticket, `GLOSSARY.md` and your mid-session decisions from disk, diffs them against the work, and reports dropped / drifted / contradicted items. Where the sources are ambiguous it asks one round of questions with recommended answers, and writes your answers back to the ticket. Same window. Run it *before* you compact |
+| Long session, the agent forgot a decision, widened scope, or is working the wrong criterion | **`/refocus`.** It re-reads the active plan, ticket, `GLOSSARY.md` and your mid-session decisions from disk, diffs them against the work, and reports dropped / drifted / contradicted items. Where the sources are ambiguous it asks one round of questions with recommended answers, and writes your answers back to the ticket. Same window. Run it *before* you compact |
 | Long session, relevant context, same place, and refocus said the window is nearly spent | **`/compact`** seeded with the refocus brief: `/compact continue from /tmp/refocus-<ts>.md`. Last resort, not first |
 | The old session is gone (quota, crash, closed window, another tool) and nobody wrote a handoff | **`/takeover`** in the new session, with the export, ID, or URL. It indexes the record, rebuilds goal / constraints / turning points / stopping point / next step, maps old paths onto this checkout, describes it in at most ten sentences, and asks once. Read-only until you confirm |
 | A handoff file exists and you are the session that continues it | **`/takeover <path>`** rather than "read this and go". Same confirmation step; the handoff's claims ("X is done") get checked against the repo instead of inherited |
@@ -344,7 +349,7 @@ The three that touch a session's *identity* are easy to mix up, so, side by side
 | Produces | A drift brief, answers written to the ticket | A portable file in temp | A confirmed summary, optionally a revised SPEC |
 | You stay in the window | Yes | The old one, if you are forking | New window, by definition |
 
-And one rule about the agent's words rather than its context: the moment a message doesn't land, **`/wait-what`**. It re-pitches with the context you were missing, in your `GLOSSARY.md` vocabulary. Don't nod along; a misunderstanding here becomes a wrong spec three steps later.
+And one rule about the agent's words rather than its context: the moment a message doesn't land, **`/wait-what`**. It re-pitches with the context you were missing, in your `GLOSSARY.md` vocabulary. Don't nod along; a misunderstanding here becomes a wrong plan later.
 
 ## When the project gets big
 
@@ -361,8 +366,8 @@ Do the logical split. Do the physical one only when one of the four conditions i
 The logical split is a chain through skills you already have, plus two you bring back for it:
 
 1. **Where to cut.** `/improve-codebase-architecture`, told explicitly to look for *package boundaries* rather than modules to deepen, and `domain-modeling` to name each context. The evidence you want is co-change (files that always change together belong together; two areas that never change together but import each other have a seam between them), the size of the interface each cut would need (smaller is righter), and which `GLOSSARY.md` terms live in which directories. Ask for that analysis by name; the survey doesn't do it unprompted.
-2. **Deciding the whole thing.** This is dozens of decisions (what goes where, what's shared, what's the dependency direction, what happens to the tests) and no single window holds them. This is the moment to bring back **`/wayfinder`**: it charts the decisions as a map and resolves them one at a time, and hands off to `/to-spec` when the way is clear.
-3. **Executing.** `/to-spec` → `/to-tickets`. A split is a series of wide refactors, and `to-tickets` sequences those as **expand → migrate in batches → contract**, each batch its own ticket, CI green between batches. Then `/implement-spec` orchestrates the prepared graph, respecting the migration blocking edges.
+2. **Deciding the whole thing.** This is dozens of decisions (what goes where, what's shared, what's the dependency direction, what happens to the tests) and no single window holds them. This is the moment to bring back **`/wayfinder`**: it charts the decisions as a map and resolves them one at a time, and hands off to `/to-plan` when the way is clear.
+3. **Executing.** `/to-plan` → `/to-tickets`. A split is a series of wide refactors, and `to-tickets` sequences those as **expand → migrate in batches → contract**, each batch its own ticket, CI green between batches. Then `/implement-spec` orchestrates the prepared graph, respecting the migration blocking edges.
 4. **Making the boundary real.** A boundary nobody enforces doesn't exist; the agent will deep-import across it the first time a ticket is running late. On TypeScript, `setup-ts-deep-modules` (in-progress bucket) installs dependency-cruiser rules: outside code imports a package's entry points only, never its subfolders, no cycles. Other stacks: the equivalent import linter, wired into the pre-commit hook.
 5. **Docs follow the shape.** Re-run `/setup-matt-pocock-skills` and pick multi-context: a root `GLOSSARY-MAP.md` pointing at one `GLOSSARY.md` (and one `docs/adr/`) per package. Every skill in the kit reads the map from then on.
 
@@ -379,7 +384,7 @@ Implementation workers create commits and the orchestrator merges them onto its 
 | **One green slice, one commit.** `implement-spec` already does this through `tdd`; when you're working without it, ask for it | Small commits are the undo buffer. An hour of uncommitted agent work has no undo |
 | **The agent never runs destructive git.** No `push --force`, `reset --hard`, `checkout .`, `clean`, `branch -D`. It asks; you run it | Enforced by the guardrails hook, not by trust |
 | **Merge when `/code-review main` is clean.** Solo, a fast-forward or squash merge is fine; open a PR when you want the diff as a record, and let the `pr` skill write the body | Review is the gate, not the PR |
-| **Prototype branches stay out of `main`** (`prototype/<name>`), referenced from the spec | `prototype` does this itself; don't merge them "to keep the code" |
+| **Prototype branches stay out of `main`** (`prototype/<name>`), referenced from the plan | `prototype` does this itself; don't merge them "to keep the code" |
 | **Commit messages name the why.** For a bug fix, the confirmed hypothesis; for a ticket, the ticket id | `diagnosing-bugs` Phase 6 requires it; the next debugger (you, in a month) reads it |
 
 The conventions block:
@@ -398,7 +403,7 @@ If you get into a real mess anyway (the agent "tidied" the tree, or a rebase wen
 
 ## The loop that improves the loop
 
-Everything above closes on the *product*: a wrong claim goes back to the spec, a surviving mutant goes back to `tdd`, a review finding goes back to `implement-spec`, a "no seam" goes to the architecture survey. One loop is still open: the one that closes on the *environment*. When `test-audit` flags the same tautological pattern for the third time, when `code-review` keeps citing a rule that a linter could enforce, when a session lost an hour finding a file, the lesson has nowhere standing to go.
+Everything above closes on the *product*: a wrong claim goes back to the active commitment, a surviving mutant goes back to `tdd`, a review finding goes back to `implement-spec`, a "no seam" goes to the architecture survey. One loop is still open: the one that closes on the *environment*. When `test-audit` flags the same tautological pattern for the third time, when `code-review` keeps citing a rule that a linter could enforce, when a session lost an hour finding a file, the lesson has nowhere standing to go.
 
 `retro` is that step. It is a promoted, user-invoked skill included in the plugin, and it reads the current session, or another record you supply, for exactly these: a check that should exist, a rule that belongs in `CODING_STANDARDS.md`, a navigation pointer for `CLAUDE.md`, an instruction that does nothing. It presents candidates by severity for you to choose before changes. Its one discipline worth knowing in advance: a **mechanical** repeat (a banned pattern, an import shape, a file location) calls for a deterministic check in the repo's existing guardrail, and only a genuine judgement call becomes prose for the reviewer. `/setup-feedback-loops` can help wire an agreed check; it is not a prerequisite for the retrospective.
 
@@ -415,17 +420,18 @@ docs/agents/issue-tracker.md        where issues live (written by setup)
 docs/agents/domain.md               how to read the domain docs (written by setup)
 docs/agents/feedback-loops.md       the check commands and their timings (written by setup-feedback-loops)
 .scratch/<feature>/story.md         the approved product story, when used
-.scratch/<feature>/spec.md          a product draft or L build spec; check its status
+.scratch/<feature>/plan.md          technical plan for this change, historical after delivery
+.scratch/<feature>/spec.md          optional product draft or existing spec, check its scope
 .scratch/<feature>/backlog.md       proposed work index, before tracked issues
 .scratch/<feature>/backlog/NN-*.md  draft work items, not an execution queue
 .scratch/<feature>/issues/NN-*.md   published local tracker issues
 ```
 
-Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-spec` and `implement-spec` read it). Keep `prototype/*` branches out of `main`.
+Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-plan` and `implement-spec` read it). Keep `prototype/*` branches out of `main`.
 
 ## Two sessions, end to end
 
-**A Tuesday feature (M).** "Notes should support tags." `/grill-with-docs` settles free text, per-user ownership, filtering, case sensitivity, and the agreed twenty-tag limit. `/to-spec` captures the stories and seams; `/to-tickets` prepares the smallest useful graph. `/implement-spec` runs ready tickets in separate worktrees, integrates the slices, and walks the criteria with `verify`. `test-audit` exposes a wrong ten-tag claim shared by tests and code, and a surviving mutant on the case-insensitive comparison. The red-test repair loop corrects both, the integration review catches a missing removal story, and the final Checks run record shows what ran before tracker close-out.
+**A Tuesday feature (M).** "Notes should support tags." `/grill-with-docs` settles free text, per-user ownership, filtering, case sensitivity, and the agreed twenty-tag limit. `/to-plan` maps each commitment to its check and proposes the route; `/to-tickets` prepares the smallest useful graph. `/implement-spec` runs ready tickets in separate worktrees, integrates the slices, and walks the criteria with `verify`. `test-audit` exposes a wrong ten-tag claim shared by tests and code, and a surviving mutant on the case-insensitive comparison. The red-test repair loop corrects both, the integration review catches a missing removal story, and the final Checks run record shows what ran before tracker close-out.
 **A Thursday bug (FIX, hard).** "Export is slow since last week." `/diagnosing-bugs` builds a timing harness against a fixture of 5,000 rows, baseline 12 seconds, bisects to the commit that added the tag filter, and shows you three hypotheses ranked with an N+1 on tags at the top. You confirm. It writes a regression test asserting one query per export at the repository seam, watches it fail, fixes it, 0.4 seconds, cleans the `[DEBUG-7c1e]` lines, and commits with the hypothesis in the message. The seam existed because Tuesday's `implement-spec` tested at the repository. That is the workflow paying for itself.
 
 ## Cheatsheet
@@ -437,10 +443,10 @@ Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-spec`
 | Set up a new repo | `/setup-matt-pocock-skills`, then `/setup-feedback-loops` |
 | Describe the product I want, or hear what using this workspace would be like | `/tell-a-story`: choose 1 to tell, 2 to listen; agree the story before optional SPEC / BACKLOG drafts |
 | Build something small | Just say it (add "test first") |
-| Build something with open questions | `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement-spec` |
-| Orchestrate a prepared whole spec | `/implement-spec`: task graph, ready frontier, worktrees, integration review |
+| Build something with open questions | `/grill-with-docs` → `/to-plan` → `/to-tickets` → `/implement-spec` |
+| Orchestrate a prepared plan | `/implement-spec`: task graph, ready frontier, worktrees, integration review |
 | Write a PR body | `pr`: visual summary, evidence, and merge impact |
-| Build something big | `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement-spec` for the whole graph |
+| Build something big | `/grill-with-docs` → `/to-plan` → `/to-tickets` → `/implement-spec` for the whole graph |
 | Fix a bug I understand | Say it (add "test first") |
 | Fix a bug I don't | `/diagnosing-bugs` |
 | See it actually work | `verify` (automatic at the end of `/implement-spec`; say "verify it" any other time) |

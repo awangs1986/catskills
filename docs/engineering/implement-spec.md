@@ -1,6 +1,6 @@
 ## What it does
 
-`implement-spec` is the recommended entry for turning a prepared [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) into working code. An orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) runs ready tickets in isolated git worktrees, integrates their commits on one branch, and validates the complete result before tracker close-out.
+`implement-spec` is the recommended entry for turning an execution plan or current [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its approved [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) into working code. An orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) runs ready tickets in isolated git worktrees, integrates their commits on one branch, and validates the complete result before tracker close-out.
 
 The tickets are a **task graph**. Blocking relationships decide the ready **frontier**, so independent work runs in parallel and newly integrated blockers unlock more work. A graph with one ticket is valid too; you keep one implementation entry as the feature grows.
 
@@ -14,29 +14,33 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 | Your situation | Next step |
 | --- | --- |
-| A prepared spec and associated tickets, large or small | `/implement-spec <spec reference>` |
-| Agreed planning is still only in the conversation | [to-spec](./to-spec.md), then [to-tickets](./to-tickets.md) as needed |
+| A current plan or an existing spec and its approved tickets | `/implement-spec .scratch/<change>/plan.md` or give the existing source reference and ticket IDs |
+| Agreed planning is still only in the conversation | [to-plan](./to-plan.md), then [to-tickets](./to-tickets.md) as needed |
 | A tiny, concrete behavior with no planning questions | [tdd](./tdd.md) directly |
-| Work was interrupted | Resume from the spec, ticket statuses, and recorded integration commits; preserve completed work |
+| Work was interrupted | Resume from the active plan, ticket statuses, and recorded integration commits; preserve completed work |
 
 ## Prerequisites
 
-- A settled spec, associated execution tickets, and real blocking relationships. Local product drafts or decision-map tickets need preparation before execution.
+- The plan (file, inline text or ticket reference) or a current spec, with approved tickets and real blocking relationships. No separate spec or parent issue is required for a plan.
 - [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has configured the issue tracker and domain pointers.
 - A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) able to run implementer [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) in isolated worktrees. Parallelism is limited by both the graph and the available workers.
 - Project check commands. [setup-feedback-loops](./setup-feedback-loops.md) can wire missing checks; an existing feedback-loop record supplies commands and timings.
 
 ## One integration branch, one quality loop
 
-Before workers start, the agent checks the spec against the actual ticket criteria, including older tickets without requirement IDs. If the plan misses a promised outcome, it points to that gap and proposes focused corrections for [to-tickets](./to-tickets.md). When you explicitly request a subset, the other outcomes remain visible and the unfinished parent stays open.
+Before dispatch, the agent checks each commitment against the actual ticket criteria. A missing product or weak check goes back to [to-tickets](./to-tickets.md) for a targeted correction. An explicitly scoped subset keeps other work visible and any unfinished parent open.
 
 Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh from the integration tip before handing work back. Successfully integrated ticket work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
 
-After integration, the orchestrator runs typecheck and the full suite, then [verify](./verify.md) against the spec, every ticket's criteria, and any `test-cases.md`; then [test-audit](./test-audit.md); then [code-review](./code-review.md), whose conditional security review also applies. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
+After integration, the orchestrator runs typecheck and the full suite, then [verify](./verify.md) against the plan, every ticket's criteria, and any `test-cases.md`; then [test-audit](./test-audit.md); then [code-review](./code-review.md), whose conditional security review also applies. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
 
 Read the audit's **Claims** list. If a business rule is wrong, clarify the requirement before repairing the implementation. Unverifiable and by-hand cases stay visible. The final **Checks run** record lists actual commands, results, evidence, the integration commit, tracker state, and worktree cleanup.
 
 ## Common questions
+
+**Does the name require a spec file?**
+
+No. Pass the same [execution plan](./to-plan.md) used to draft the tickets. Workers can adjust the proposed route and record why on the ticket. A change to scope, agreed behavior or promised compatibility needs your decision. A completed plan is historical.
 
 **Does this overlap the old implementation command?**
 
@@ -52,7 +56,7 @@ No. A draft PR is used when the tracker closes through PRs or you request one, a
 
 **Two workers touch the same file. What prevents collisions?**
 
-Worktrees isolate edits but do not eliminate merge conflicts. Use blocking edges for dependent work and shared exploration notes for names and interfaces. Resolve conflicts against the agreed spec and preserve existing work.
+Worktrees isolate edits but do not eliminate merge conflicts. Use blocking edges for dependent work and shared exploration notes for names and interfaces. Resolve conflicts against the current commitments and preserve existing work.
 
 **A blocker has merged, but its PR-backed ticket is still open.**
 
@@ -72,7 +76,7 @@ The orchestrator computes progress from recorded integration commits as well as 
 The recommended implementation step of the main chain:
 
 ```text
-grill-with-docs → to-spec → to-tickets → implement-spec → retro
+grill-with-docs → to-plan → to-tickets → implement-spec → retro
 ```
 
 [to-tickets](./to-tickets.md) prepares the graph; [verify](./verify.md), [test-audit](./test-audit.md), and [code-review](./code-review.md) validate the result. [vibe](./vibe.md) recommends the next step for solo work, and [ask-matt](./ask-matt.md) maps the whole collection.

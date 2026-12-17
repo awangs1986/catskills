@@ -14,7 +14,7 @@ You invoke this by typing `/ask-matt`; the agent won't reach for it on its own.
 
 | Your situation | What the router gives back |
 | --- | --- |
-| An idea, and no idea where to start | The head of the main flow, and whether the build is small enough to skip the spec |
+| An idea, and no idea where to start | The head of the main flow, and whether the build is small enough to go straight to a test |
 | Bugs and requests arriving from other people | The [triage](./triage.md) on-ramp, and why [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) you generated yourself don't belong on it |
 | Two skills that look interchangeable | The line between them, and it is usually one concrete test rather than a matter of taste. [grill-me](../productivity/grill-me.md) or [grill-with-docs](./grill-with-docs.md) turns on whether you are in a working directory; [grill-with-docs](./grill-with-docs.md) or [wayfinder](./wayfinder.md) turns on whether the effort fits one session |
 | A long session and a decision about the [context](https://www.aihero.dev/ai-coding-dictionary/context) | The ordered tree over the five options at a phase boundary |
@@ -24,13 +24,13 @@ You invoke this by typing `/ask-matt`; the agent won't reach for it on its own.
 
 The router names skills; it does not install them. Everything it points at has to be installed for the recommendation to be actionable, and it only knows the promoted skills in this repo.
 
-The tracker-dependent routes (triage, `to-spec`, `to-tickets`, `implement-spec`) assume [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has already configured an issue tracker in the repo. PR-body writing and session retrospectives can stand alone before that setup.
+Planning and ticket previews work before setup. Configure a tracker through [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) before triage, publication or execution. PR writing and session retrospectives can run independently.
 
 ## Flows, not skills
 
 The skill's leading word is **flow**, a path *through* the skills rather than a single skill. When you name your situation, the router places you at a step on a flow. That is a different answer from "here is the skill that matches your keywords". There are five kinds of route, and the skill itself describes them in full:
 
-- **The main flow**, idea to ship. Grill, spec, tickets, [implement-spec](./implement-spec.md) (the recommended build step for the whole prepared graph, including a one-ticket feature), review, then [retro](./retro.md), which feeds what the build taught back into the agent's environment. It has two branches. One is a prototype detour, for when a question needs runnable code to settle it. The other is the spec-and-tickets preparation; keep a small feature concise and use real dependencies for a larger graph.
+- **The main flow**, idea to ship. Discussion, targeted grilling, [to-plan](./to-plan.md), tickets, [implement-spec](./implement-spec.md) (the recommended build step for the whole prepared graph, including a one-ticket feature), review, then [retro](./retro.md), which feeds what the build taught back into the agent's environment. It has two branches. One is a prototype detour, for when a question needs runnable code to settle it. The other is the spec-and-tickets preparation; keep a small feature concise and use real dependencies for a larger graph.
 - **On-ramps**, for a situation that generates work and then merges onto the main flow: incoming bug reports, something broken, or an effort too foggy and too large to hold in one session.
 - **Codebase health**, upkeep rather than feature work. [improve-codebase-architecture](./improve-codebase-architecture.md) surveys the code for deepening opportunities, and each one it finds re-enters the main flow as an idea.
 - **Standalones**, which sit off every flow and which you use on their own: the prototype, the questionnaire, the research run.
@@ -38,9 +38,10 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 
 | Prepared work or session | Route boundary |
 | --- | --- |
-| An agreed deliverable is missing from the spec | [to-spec](./to-spec.md) with the original decisions |
-| A spec promise has no ticket acceptance check | [to-tickets](./to-tickets.md) with the spec and existing tickets to review the gap |
-| A spec and its associated tickets are ready | [implement-spec](./implement-spec.md) orchestrates the graph on one integration branch with its own integration checks and close-out |
+| An agreed deliverable is missing from the execution plan | [to-plan](./to-plan.md) with the original decisions |
+| The project needs a separate specification | [to-spec](./to-spec.md) |
+| A commitment has no ticket acceptance check | [to-tickets](./to-tickets.md) with the plan and existing tickets to review the gap |
+| A current plan and its approved tickets are ready | [implement-spec](./implement-spec.md) orchestrates the graph on one integration branch with its own integration checks and close-out |
 | A change needs a PR body | [pr](./pr.md) writes the visual summary, evidence, and merge impact; publication and merge follow existing task authorization |
 | The current or a supplied session deserves reflection | [retro](./retro.md) ranks environment-improvement candidates for you to choose. Repair a live failure through the bug flow first unless you choose another order |
 
@@ -62,7 +63,7 @@ People often get two of these wrong, which is why the router gives the order and
 
 **Isn't there just a list of the skills in the right order?**
 
-People keep asking for one in the README. This skill is that list. A static table would say `wayfinder → to-spec → to-tickets → implement-spec → code-review → retro` and be wrong for most situations. The important parts are the branches: is there a codebase, does the build span sessions, can talking settle this question. The cost is that the router is maintained by hand, so it lags behind the repo. `/grilling` shipped long before the router named it.
+People keep asking for one in the README. This skill is that list. A static table would say `wayfinder → to-plan → to-tickets → implement-spec → code-review → retro` and be wrong for most situations. The important parts are the branches: is there a codebase, does the build span sessions, can talking settle this question. The cost is that the router is maintained by hand, so it lags behind the repo. `/grilling` shipped long before the router named it.
 
 **It told me half the skills aren't installed.**
 

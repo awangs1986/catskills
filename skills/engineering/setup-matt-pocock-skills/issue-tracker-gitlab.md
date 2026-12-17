@@ -2,6 +2,8 @@
 
 Issues and specs for this repo live as GitLab issues. Use the [`glab`](https://gitlab.com/gitlab-org/cli) CLI for all operations.
 
+A technical execution plan can stay in `plan.md`. Reference the relevant change and IDs from each ticket. Include the necessary context for a reader without that file. A separate spec issue is optional.
+
 ## Conventions
 
 - **Create an issue**: `glab issue create --title "..." --description "..."`. Use a heredoc for multi-line descriptions. Pass `--description -` to open an editor.

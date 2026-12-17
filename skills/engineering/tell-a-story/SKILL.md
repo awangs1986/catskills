@@ -134,7 +134,7 @@ If the user wants to turn the understanding into work, obtain the story confirma
 
 Here **BACKLOG** names the proposed work, not the tool hosting issues. Read [OUTPUTS.md](OUTPUTS.md) when producing an artifact. It defines the local draft layout, scene-to-requirement mapping, and the boundary with published issues. An approval gate is not permission to code, publish issues, or choose a stack.
 
-Finish with the agreed outcome, saved paths (if any), blocking questions, and one appropriate next step. When further engineering planning is wanted, name the command for the **user** to run: `/grill-with-docs` for remaining design decisions, `/wayfinder` for a genuinely multi-session decision map, `/to-spec` to complete and publish an implementation-oriented spec, or `/to-tickets` to turn the accepted work into tracked execution slices. These are user-invoked skills; do not invoke them yourself. Tracker publication needs `/setup-matt-pocock-skills` if it is not configured, but storytelling and local drafts never wait on setup.
+Finish with the agreed outcome, saved paths (if any), blocking questions and one appropriate next step. When engineering planning is wanted, name the command for the **user** to run. Use `/grill-with-docs` for remaining product decisions, `/wayfinder` for a multi-session decision map, `/to-plan` for the technical route from the original discussion, or `/to-tickets` for a prepared plan. Never require a product SPEC to reach planning or invoke these commands yourself. Tracker publication needs `/setup-matt-pocock-skills` if unconfigured. Stories, local drafts and execution planning can proceed before setup.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

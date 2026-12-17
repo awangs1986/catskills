@@ -30,7 +30,7 @@ When the session changes a current-state story into a future one, retain the bas
 
 ## SPEC: what experience are we agreeing to build?
 
-Use this product-level frame. It can feed `to-spec` later without pretending that technical decisions or test seams have already been settled.
+Use this product-level frame only when requested. It can inform `to-plan` alongside the original discussion. Technical decisions and test boundaries may still be open.
 
 ```markdown
 # Product spec: <name>

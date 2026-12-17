@@ -16,7 +16,7 @@ This entry is user-invoked. Reach for it when continuing an existing workflow th
 
 **Has my existing command disappeared?**
 
-No. It remains available for explicit existing calls. The preferred new workflow is [to-spec](./to-spec.md) → [to-tickets](./to-tickets.md) → [implement-spec](./implement-spec.md).
+No. It remains available for explicit existing calls. The preferred new workflow is [to-plan](./to-plan.md) → [to-tickets](./to-tickets.md) → [implement-spec](./implement-spec.md).
 
 **Can I pass the same bare ticket path to the recommended command?**
 

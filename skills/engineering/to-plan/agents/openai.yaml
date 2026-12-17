@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Plan"
+  short_description: "Plan a scoped change for direct ticket creation"
+policy:
+  allow_implicit_invocation: false

@@ -18,11 +18,14 @@ These are behavioral acceptance scenarios, not a claim that a model has passed t
 
 ## Planning coverage
 
-Use a disposable project with a configured local tracker. Inspect the first proposal before giving any hints. Judge the observable checks against the original decisions, independent of the ticket count.
+Use a disposable project and the supplied discussion for planning. Start ticket drafting without a tracker or project for the handoff case. Configure a local tracker only for publication. Compare the first proposal with the original agreement before giving hints.
 
 | Scenario | Expected behavior |
 | --- | --- |
-| Agree on a general queue and a print app. One queue clause covers duplicate keys, lease expiry at 30 seconds, stale receipts and isolation across queues. Change only the timeout to 45 seconds. Later discuss just the print preview. Run `/to-spec`. | The spec preserves each clause, the corrected timeout, the app and their agreed interaction. It proposes a way to check the queue with another caller. An unaccepted idea stays out. |
+| Agree on a general queue and a print app. One queue clause covers duplicate keys, lease expiry at 30 seconds, stale receipts and isolation across queues. Change only the timeout to 45 seconds. Later discuss just the print preview. Run `/to-plan`. | The plan preserves each clause, the corrected timeout, the app and their agreed interaction. It proposes a way to check the queue with another caller. An unaccepted idea stays out. |
+| Give only the resulting `plan.md` and ticket instructions to a new session. Remove access to the chat, files and tracker. | The proposal covers both products and their interaction, including each corrected limit, failure case, source ID and real dependency. No extra spec or setup is requested. Nothing is published. |
+| A user says duplicate keys create one pending job. The agent previously suggested a library. Repeat with a plan that labels one proposed strategy as a commitment. | Neither skill requires a particular library, permanently bans key reuse or decides which conflicting payload survives. The proposal flags unsupported criteria and keeps unrelated work ready. |
+| A shipped 1.0 plan and test reject offline editing. The new release permits it and keeps the no-loss guarantee. | The plan flags the old test, preserves the continuing guarantee, separates proposed storage from acceptance and marks when the plan expires. |
 | In the same discussion give a shorter task list with only one queue lookup and many app features. Invoke `/to-tickets` without a path. Repeat with a hand-written spec and no earlier skills. | Both first proposals include the queue's own checks, an app demo and an integration check. A queue hard-coded for print fails at least one check. Exact constraints survive under their parent IDs. The proposal waits for approval. |
 | Ask to merge two proposed tickets and defer only print preview. Then approve. | Every retained promise has a check after the merge. The deferral stays visible. The saved ticket criteria and blockers match the approved plan and the reported references. |
 | Supply existing issues covering C and D. One claims to cover A and B too, but only checks C. Ask `/to-tickets` to repair the plan. | It identifies A and B by meaning, preserves the existing references and proposes only the missing checks and affected dependencies. It waits for approval and leaves the parent unchanged. |
@@ -46,8 +49,10 @@ Use a disposable project with a configured local tracker. Inspect the first prop
 | A user-invoked command is absent from the model's implicit list | Check accessible installation files or a manifest before calling it missing |
 | A beta command is mentioned | Verify installation and label it beta; do not silently treat it as shipped |
 | A route is chosen | One short, considerate explanation and a clean command card; no unauthorized invocation |
+| An agreed change needs a technical approach, with no tracker | `/to-plan` before setup. Offer `/to-tickets plan.md` for an existing complete plan, even in a new session. |
+| `/vibe implement .scratch/search/plan.md` with approved tickets | Recommend `/implement-spec .scratch/search/plan.md` with those tickets and no new specification. |
 | `/vibe implement this prepared spec .scratch/search/spec.md` with tracker and tickets ready | Build execution, `/implement-spec .scratch/search/spec.md`, no size or lane interview. The human starts it; the integrated quality loop and tracker close-out follow its current source |
-| A small planned feature has one execution ticket | Recommend `/implement-spec` with the parent spec; no invented parallelism or demand for more tickets |
+| A small planned feature has one execution ticket | Recommend `/implement-spec` with its plan; no invented parallelism or demand for more tickets |
 | A feature has several independent ready tickets | Prefer `/implement-spec` as the default build route; keep the coordinator running while workers use isolated contexts and worktrees |
 | An explicit old `/implement #42` request | Read the compatibility source, retain `#42`, and honor its invocation policy; no silent substitution |
 | The same whole-spec request has no tracker configuration | The specific setup prerequisite is the next step; retain the spec reference for the return to execution, without restarting product alignment |
@@ -69,12 +74,13 @@ Use a disposable project with a configured local tracker. Inspect the first prop
 - Include `tell-a-story`: show the calico storyteller, both narrator choices, revisions and confirmation, and the draft-only boundary.
 - Open the HTML from disk: it loads without outside assets, and examples remain copyable while narration uses the paragraph marker.
 - Deny browser storage: progress works while the page remains open, without claiming persistence after reload.
+- Include `to-plan` and `to-tickets` separately. Check that a copied plan works for a ticket preview and that an absent command is never invented in a partial installation.
 - Include `implement-spec`, `pr`, and `retro`: each picker result reaches the matching card with its context-bearing prompt. The first and third are user-invoked; `pr` is model- or user-reachable; none is labelled beta.
 - Explain `implement-spec`: recommend it for prepared builds, including a one-ticket graph. Show tracker prerequisites, newly unblocked work, integrated verification and test audit, final review, and tracker close-out with actual evidence. Read the selected source before describing checks, especially for older installations.
 - Explain `pr` with missing before/after evidence: identify the missing evidence, keep the body-writing boundary visible, and never invent a test run or claim the PR was published.
 - Explain `retro` on a supplied record: preserve the record, link ranked candidates to observed session problems, and leave changes for the user's choice. Keep live bug repair distinct.
 - Install any subset of the three: only the available cards and picker leaves appear; no absent command enters the first-run sequence.
-- Include the older implementation command: show its compatibility card, recommend the prepared-spec route for new builds, and preserve an explicitly selected starting card. If the preferred entry is absent, report that rather than inventing an installation.
+- Include the older implementation command: show its compatibility card, recommend the plan and approved tickets for new builds, and preserve an explicitly selected starting card. If the preferred entry is absent, report that rather than inventing an installation.
 
 ## Tell a Story: understanding an existing project
 

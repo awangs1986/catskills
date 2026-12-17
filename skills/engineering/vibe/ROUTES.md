@@ -19,7 +19,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `grill-with-docs` | kit | The product picture is shared and design decisions remain in a workspace |
 | `grilling` | kit | The interview primitive; normally used within an interview wrapper |
 | `handoff` | kit | The live session is handing work to another place or person |
-| `implement-spec` | kit | Recommended implementation route for a prepared spec and its tracked tickets, including a one-ticket graph; parallelize ready work, verify, audit, and review the integration branch |
+| `implement-spec` | kit | Recommended implementation route for a current plan or existing spec with approved tickets, including a one-ticket graph; parallelize ready work, verify, audit, and review the integration branch |
 | `pr` | kit | Write a PR body with a visual summary, before/after evidence, and merge impact; standalone before setup, with publication governed by existing authorization |
 | `retro` | kit | Reflect on a session to propose environment improvements; standalone before setup, with the user choosing candidates. Repair requests stay in Fix |
 | `implement` | full-map | Compatibility entry for an explicit old command or existing workflow; recommend implement-spec for new planned builds |
@@ -36,8 +36,9 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `tell-a-story` | kit | Align the product experience: 1 user tells, 2 agent tells from source, then revise and confirm |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
-| `to-spec` | kit | Agreed discussion or product drafts need an implementation-oriented spec published to the tracker |
-| `to-tickets` | kit | Accepted planning material needs approved execution slices and real blocking relationships |
+| `to-plan` | kit | Turn the agreed change and current code into one self-contained execution plan for direct ticketing, before tracker setup |
+| `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
+| `to-tickets` | kit | Turn the supplied plan directly into verifiable slices and real dependencies, then publish after approval |
 | `triage` | full-map | Process raw issues filed by other people |
 | `verify` | kit | Walk already-agreed criteria against the running product and collect evidence |
 | `vibe` | kit | Find the next command, resume in-flight work, or learn the first-run sequence |

@@ -2,7 +2,7 @@
 
 `vibe` is a dispatcher for one developer working alone. You tell it what you are trying to do (or nothing, and it asks), and it hands back a **route card**: which of four lanes you are on (Build, Fix, Review, Tidy), or which standalone you need, how big the work is when sizing applies, the exact next command to type, the next steps within your request, and what to do with your [context](https://www.aihero.dev/ai-coding-dictionary/context) between them. A standalone result can complete the request without adding more work.
 
-It gives a short, considerate explanation and a route card, then stops. It does not tell the product story, grill, write a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or start coding; where a lane's first step is a model-invoked skill (`tdd`, `diagnosing-bugs`, `code-review`) it offers to fire that one on a "go", and otherwise you type what the card names.
+It gives a short, considerate explanation and a route card, then stops. It does not tell the product story, grill, write a plan or [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or start coding; where a lane's first step is a model-invoked skill (`tdd`, `diagnosing-bugs`, `code-review`) it offers to fire that one on a "go", and otherwise you type what the card names.
 
 It is a curated subset, not the full map. The kit is twenty-eight skills chosen for solo work; `wayfinder`, `triage`, `to-questionnaire` and the rest are named as deliberately out, each with the moment to bring it back. The full map stays [ask-matt](ask-matt.md).
 
@@ -20,11 +20,13 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | You want a guide to the commands you have | [askcat](../productivity/askcat.md), without a setup detour |
 | You need proof cases, running evidence, or an audit of existing tests | [cattytest](./cattytest.md), [verify](./verify.md), or [test-audit](./test-audit.md), selected by what is missing rather than overlapping keywords |
 | A library or API fact needs checking | [research](./research.md), which is part of the solo kit |
-| An idea, and you don't want to think about process | Build lane, sized S, M or L: tiny clear behavior goes to `tdd`; planned work goes through grill → spec → tickets → `/implement-spec` |
+| An idea with unresolved questions | Discuss it, use `/grill-with-docs` for consequential choices, then `/to-plan` and `/to-tickets`. A tiny clear change can go directly to `tdd` |
 | Something broke, flaky, or slow | Fix lane, split on whether you already know the cause: `tdd` straight in, or the gated `diagnosing-bugs` loop |
 | A branch you want checked | `/code-review main`, and what to do with each axis of findings |
-| The plan dropped a deliverable | [to-spec](./to-spec.md) for an incomplete spec, or [to-tickets](./to-tickets.md) for missing ticket criteria, keeping the original references |
-| A prepared spec with tracked tickets, and you want parallel execution | [implement-spec](./implement-spec.md), after checking readiness, without another sizing interview; you start it |
+| The outcome is clear and needs a technical route | [to-plan](./to-plan.md) using the discussion and code, even without tracker setup |
+| A plan is ready for ticket drafting | [to-tickets](./to-tickets.md) with the file, even in a fresh session |
+| A product is missing | Repair the plan from original decisions with `/to-plan` or repair incomplete ticket checks with `/to-tickets` |
+| A plan or existing spec with tracked tickets, and you want parallel execution | [implement-spec](./implement-spec.md), after checking readiness, without another sizing interview; you start it |
 | You need the PR body for a change | [pr](./pr.md), a standalone writing step before setup, with the router's existing offer/confirmation gate |
 | You want to learn from the current or a recorded session | [retro](./retro.md), a standalone retrospective before setup; you start it and choose which proposed changes to make |
 | The codebase feels harder to change than it should | `/improve-codebase-architecture`, and how the idea it produces goes back onto Build |
@@ -37,7 +39,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 
 ## Prerequisites
 
-Tracker-dependent planning and implementation assume [setup-matt-pocock-skills](setup-matt-pocock-skills.md) has configured the tracker. Stories, the Askcat guide, clarifications, PR bodies, retrospectives, and session care are routed before setup checks. Evidence and research skills retain their own prerequisites instead of acquiring a tracker dependency from the router. An explicit command wins over a generic setup suggestion.
+Publication and implementation assume [setup-matt-pocock-skills](setup-matt-pocock-skills.md) has configured the tracker. Plans, ticket previews, stories, the Askcat guide, clarifications, PR bodies, retrospectives, and session care are routed before setup checks. Evidence and research skills retain their own prerequisites instead of acquiring a tracker dependency from the router. An explicit command wins over a generic setup suggestion.
 
 For other requests, a repo with no tracker, feedback-loop record, or glossary gets the first-run card. A missing tracker in an otherwise configured repo routes to setup. Local markdown is the solo default; GitHub works the same way with issues in place of files.
 
@@ -53,14 +55,14 @@ The word to think with is **lane**. You are always in exactly one, and each has 
 
 | Lane | The one decision | Why it matters |
 | --- | --- | --- |
-| **Build** | Align the product first if needed, then size: S, M or L | Size decides how much ceremony you pay. S is a concrete behavior; M and L prepare a proportional spec and ticket graph, then use `/implement-spec` |
+| **Build** | Align the product first if needed, then size: S, M or L | Size decides how much ceremony you pay. S is a concrete behavior; M and L prepare a scoped plan and ticket graph, then use `/implement-spec` |
 | **Fix** | Do you know the cause? | Yes goes straight to a failing test. No goes to a loop that refuses to theorise until one command goes red on the bug |
 | **Review** | None | Two axes, Standards and Spec, never merged into one score |
 | **Tidy** | Which candidate | The survey produces an idea; the idea goes back onto Build |
 
 The sizing question is asked in order and the first yes wins: can you write it as one sentence with no open questions (S); does it fit one sitting but you have questions first (M); neither (L). Most solo work is S or M, and the card recommends against L until you have caught yourself re-explaining a decision in a second session.
 
-An explicit implementation command or prepared whole-spec request already chooses the execution step. The card preserves your spec reference and checks the prerequisites rather than sizing it again. `implement-spec` is the default planned-build route, including a one-ticket graph. Workers run in isolated contexts while the coordinator stays active; integrated verification, test audit, review, and the checks ledger precede tracker close-out.
+An explicit implementation command or request to execute a prepared plan already chooses the execution step. The card preserves the source reference and checks the prerequisites rather than sizing it again. `implement-spec` is the default planned-build route, including a one-ticket graph. Workers run in isolated contexts while the coordinator stays active; integrated verification, test audit, review, and the checks ledger precede tracker close-out.
 
 PR writing produces the body, with evidence and merge impact; publishing or merging follows the task's existing authorization. A retrospective proposes improvements to the agent's environment from the session record. A recurring live failure still goes to Fix, with a retrospective afterward if you also want prevention, unless you choose another order.
 
@@ -76,18 +78,18 @@ Yes, and after a week you will. The card exists for the first few sessions, and 
 
 **It offered to start `tdd` for me. Is that safe?**
 
-It only fires model-invoked skills, and only after you say go. Every user-invoked step (`tell-a-story`, `grill-with-docs`, `to-spec`, `to-tickets`, `implement-spec`, `improve-codebase-architecture`, `refocus`, `handoff`, `takeover`) stays yours to type; no skill in this repo can fire those for you.
+It only fires model-invoked skills, and only after you say go. Every user-invoked step (`tell-a-story`, `grill-with-docs`, `to-plan`, `to-spec`, `to-tickets`, `implement-spec`, `improve-codebase-architecture`, `refocus`, `handoff`, `takeover`) stays yours to type; no skill in this repo can fire those for you.
 
 ## It's working if
 
 - A warm, brief explanation leads to one next command, then the router stops instead of starting the work.
 - When the product picture is missing, the next step is a story rather than a premature size or a setup questionnaire.
-- Sizing lands on S or M most of the time, and you can say why the occasional L earned its spec.
-- After an L build you notice you are no longer re-explaining decisions between sessions: they are in the configured `GLOSSARY.md` (or legacy `CONTEXT.md`), an ADR, or the spec.
+- You can see why a particular change needs a plan or can go straight to a test.
+- A fresh agent with just `plan.md` can draft accurate tickets. A temporary decision from an earlier release stays historical.
 - A hard bug's fix commit names the hypothesis that turned out right, because the Fix lane went through the loop rather than around it.
-- A prepared spec reaches whole-spec execution without another planning or sizing interview.
+- A prepared plan and approved tickets reach `/implement-spec` without repeating the planning interview.
 - A PR-body or retrospective request avoids forced setup, and a live repair request remains in Fix.
 
 ## Where it fits
 
-A **run-first dispatcher**: the thing you type when you don't yet know which chain step you're at. It offers [tell-a-story](./tell-a-story.md) when the product experience needs aligning, then hands off to the main chain ([grill-with-docs](grill-with-docs.md) → [to-spec](to-spec.md) → [to-tickets](to-tickets.md) → [implement-spec](implement-spec.md) → [code-review](code-review.md)) at whichever step the size calls for, to [diagnosing-bugs](diagnosing-bugs.md) for a hard bug, and to [improve-codebase-architecture](improve-codebase-architecture.md) for upkeep. [ask-matt](ask-matt.md) remains the router over the whole set, because it covers the situations this one deliberately leaves out.
+A **run-first dispatcher**: the thing you type when you don't yet know which chain step you're at. It offers [tell-a-story](./tell-a-story.md) when the product experience needs aligning, then hands off to the main chain ([grill-with-docs](grill-with-docs.md) → [to-plan](to-plan.md) → [to-tickets](to-tickets.md) → [implement-spec](implement-spec.md) → [code-review](code-review.md)) at whichever step the size calls for, to [diagnosing-bugs](diagnosing-bugs.md) for a hard bug, and to [improve-codebase-architecture](improve-codebase-architecture.md) for upkeep. [ask-matt](ask-matt.md) remains the router over the whole set, because it covers the situations this one deliberately leaves out.

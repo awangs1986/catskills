@@ -19,7 +19,7 @@ It is not a step in the main build loop. You run it periodically to queue up mor
 | Situation | How it is used |
 | --- | --- |
 | Routine upkeep | Run it every few days, or when you have a spare moment, so the structure does not decay between features. |
-| Before a big build | Point it at the [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and ask "how can we make this change easy?" This is the most effective prompt for it. |
+| Before a big build | Point it at the plan or [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and ask "how can we make this change easy?" This is the most effective prompt for it. |
 | Brownfield audit | Run it on a large, unstructured or [vibe-coded](https://www.aihero.dev/ai-coding-dictionary/vibe-coding) repo to find out what shape it is in. |
 | Legacy test work | Use it to find the missing seams before you write tests against untestable code. |
 
@@ -57,7 +57,7 @@ The report ends with a **Top recommendation**, the candidate it would do first. 
 
 ## What happens after you pick one
 
-When you pick a candidate, a [grilling](../productivity/grilling.md) session starts on it. It covers the constraints, what goes behind the seam, which tests survive, and what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies: take the decision into [to-spec](./to-spec.md), then [to-tickets](./to-tickets.md), then [implement-spec](./implement-spec.md).
+When you pick a candidate, a [grilling](../productivity/grilling.md) session starts on it. It covers the constraints, what goes behind the seam, which tests survive, and what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies: take the decision into [to-plan](./to-plan.md), then [to-tickets](./to-tickets.md), then [implement-spec](./implement-spec.md).
 
 ## Common questions
 
@@ -71,11 +71,11 @@ The report loads Tailwind and Mermaid from CDNs, so it needs network access when
 
 **It gave me twelve candidates. Do I work through them in the same session or start a new one?**
 
-Use one candidate per session. If you work through several in one conversation, the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) fills with the report, the grilling, the domain-model edits and the code changes all at once. The report is only a temp file, so carry the candidate forward, not the file. Pick one, grill it, and take the decision into `/to-spec`. Turn the rest into [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) that you can pick up separately later. Put the chosen improvement into a spec instead of going straight to implementation. People ask this often, and the skill itself documents no workflow for it.
+Use one candidate per session. If you work through several in one conversation, the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) fills with the report, the grilling, the domain-model edits and the code changes all at once. The report is only a temp file, so carry the candidate forward, not the file. Pick one, grill it, and take the decision into `/to-plan`. Save other candidates for later.
 
 **How should I prompt it?**
 
-Prompt it with the next thing you are building. If a big build is coming up, point it at the spec and ask "how can we make this change easy?" A run with no prompt looks for hot spots on its own. That is fine for routine upkeep, but a direction makes the report actionable.
+Prompt it with the next thing you are building. If a big build is coming up, point it at the plan and ask "how can we make this change easy?" A run with no prompt looks for hot spots on its own. That is fine for routine upkeep, but a direction makes the report actionable.
 
 **Does it work on a large legacy codebase?**
 
@@ -114,4 +114,4 @@ The skill does not ship a good answer. People often ask for a `TYPESCRIPT.md` wi
 - [grilling](../productivity/grilling.md) walks the decision tree after you choose a candidate.
 - [domain-modeling](./domain-modeling.md) keeps `GLOSSARY.md` and the ADRs current as you make the decision.
 
-Its output is an idea, which goes back into the main build flow at [grill-with-docs](./grill-with-docs.md) or [to-spec](./to-spec.md). Its counterpart at the end of the main flow is [retro](./retro.md). This skill improves the code the agent works in, and `retro` improves the environment around it (checks, standards, steering files) after a build. For which skill fits a situation, [ask-matt](./ask-matt.md) is the router over the whole set.
+Its output is an idea, which goes back into the main build flow at [grill-with-docs](./grill-with-docs.md) or [to-plan](./to-plan.md). Its counterpart at the end of the main flow is [retro](./retro.md). This skill improves the code the agent works in, and `retro` improves the environment around it (checks, standards, steering files) after a build. For which skill fits a situation, [ask-matt](./ask-matt.md) is the router over the whole set.

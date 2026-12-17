@@ -20,7 +20,7 @@ You design cases; you don't run them here and you don't write code. `verify` run
 Before anything else, one question, two options, wait:
 
 > **Q1 - Scope**: design cases for (a) the current feature or ticket, or (b) the whole product as it stands?
-> ➡️ Recommend (a) when there is an in-flight ticket or spec; the cases attach to it and `verify` walks them at the end of `implement-spec`. Recommend (b) when there is no ticket, the user said "the whole thing", or a green build has already shipped something that didn't work. (b) takes more rounds and ends with a ranked sheet, not a flat one.
+> ➡️ Recommend (a) when there is an active plan, ticket or spec; the cases attach to it and `verify` walks them at the end of `implement-spec`. Recommend (b) when there is no ticket, the user said "the whole thing", or a green build has already shipped something that didn't work. (b) takes more rounds and ends with a ranked sheet, not a flat one.
 
 If the argument already says (a ticket id, "everything", a feature name), take it and say so.
 
@@ -28,7 +28,7 @@ If the argument already says (a ticket id, "everything", a feature name), take i
 
 Facts are your job. Look before the first real round; mention only what changes a question:
 
-- The **ticket or spec** in scope: its acceptance criteria and user stories are the first draft of the cases, and also the first place the apple goes missing (a criterion written as "the endpoint returns the rows" instead of "the user sees their notes").
+- The **active plan and tickets**, or an existing spec. Follow each commitment ID into observable checks. Treat proposed implementation details as adjustable. Include failures that a superficially successful demo could hide.
 - `CONTEXT.md`: cases are written in its words. Absent is fine; use the user's.
 - `docs/agents/feedback-loops.md`: how the thing boots, whether a browser is wired, where logs land. This decides which cases `verify` can run and which only a human can.
 - **The gates that exist**: the test files, CI checks, lint and typecheck in scope. Don't judge their quality (`test-audit` does that); list *what each one would prove if green*, in one line each, so the user can see the gap between the gates and the apple.
@@ -42,7 +42,7 @@ Rounds, each question numbered with a recommended answer drawn from what you rea
 1. **The apple**: for the scope, what did the user want to be true in the world afterwards? Not the feature name; the outcome. "The customer gets the invoice email with the right total." "The file on disk opens in Excel with the accents intact." One sentence per outcome, observable without reading code. Draft them from the stories and the entry points; the user corrects the sentences.
 2. **Proxies**: put the existing gates next to the apples. "If every one of these is green, can the apple still be on the tree?" Almost always yes; name how (the mail is sent to the wrong address, the file is written with the wrong encoding, the total is right and the currency is wrong). Every way it can still fail is a case.
 3. **The walk**: for each apple, what exactly does a person do, from where they start, step by step. Real steps ("log in as the second user, open the March invoice, press export") not abstractions ("trigger the export flow").
-4. **Real data**: which account, which record, which numbers. "Some user" isn't a case; "the user with two workspaces and an unpaid invoice" is. Recommend from seeds, fixtures and the spec's examples; where none exist, the case says which data to create first.
+4. **Real data**: which account, which record, which numbers. "Some user" isn't a case; "the user with two workspaces and an unpaid invoice" is. Recommend from seeds, fixtures and the plan's examples; where none exist, the case says which data to create first.
 5. **Evidence**: the artefact that shows the apple is in the basket. A screenshot of the thing the user would look at, the file opened by the program the user would open it with, the row seen through the UI (not through a query), the email in the inbox. If the only evidence is "the test passed" or "the log says sent", the case has no apple yet: ask again.
 6. **The ways a real person breaks it**: per apple, in user terms: I did it twice. I came back tomorrow. I typed the amount with a comma. My connection dropped halfway. It's someone else's invoice. It's the last day of the month. Recommend the two or three that match the Stakes; the rest go in Out of scope by name.
 7. **Who runs it**: `verify` (the agent boots the thing and walks the case with evidence), the user by hand (anything a human has to judge: looks right, reads right, arrived in the real inbox), or an automated end-to-end test (only when the apple is machine-observable and the case will be run every merge). Recommend `verify` by default; by hand for the judgement calls; automation for the two or three cases the user would run every single time.
@@ -57,7 +57,7 @@ Rules of the interview, beyond `grilling`'s:
 
 ## 3. Write the sheet
 
-Beside the spec: `.scratch/<feature>/test-cases.md` (whole product: `.scratch/test-cases/test-cases.md`). On a real tracker the file lives in the same place and the ticket gets a one-line comment pointing at it; no separate issue.
+Beside the plan: `.scratch/<feature>/test-cases.md` (whole product: `.scratch/test-cases/test-cases.md`). On a real tracker the file lives in the same place and the ticket gets a one-line comment pointing at it; no separate issue.
 
 ```
 # Test cases: <scope>
@@ -80,7 +80,7 @@ Apples: <the outcomes from round 1, one line each, ranked>
 <the wrong paths and apples named and left out, with the sentence that put them out>
 
 ## Open
-<outcomes the user couldn't pin down, spec questions surfaced by writing a case, data that has to exist before a case can run>
+<outcomes the user couldn't pin down, scope questions surfaced by writing a case, data that has to exist before a case can run>
 ```
 
 Hand it back in one screen: the Apples lines, the case count, the ones marked *before merge*, the Open list. End with: **"Walk these in your head. Is there a way all of them pass and you still don't have what you wanted?"** and wait. If the answer is yes, that's the next case.

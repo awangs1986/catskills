@@ -12,7 +12,7 @@ Three questions, three sections, one report. You **audit**; you don't fix. Every
 ## Read first
 
 - `docs/agents/feedback-loops.md` for the single-file test command and its duration. The mutation probe runs it many times; without a fast single-file loop, cap the probe hard.
-- The acceptance criteria of every ticket in scope and the associated spec's requirements and user stories. Include technical promises even when a ticket left them out. Preserve source IDs when mapping claims. Use the scope supplied by `implement-spec` or the standalone argument, or ask which.
+- Read the active plan's commitments and every ticket's acceptance criteria in scope. A supplied current spec and its stories also work. Include technical promises the tickets missed. Preserve IDs with claims. Flag tests that enforce expired choices or adjustable methods as possible conflicts, never as new requirements. Use the scope supplied by `implement-spec` or the standalone argument, or ask which.
 - `CONTEXT.md`, so the claims are written in the project's words.
 
 ## Scope

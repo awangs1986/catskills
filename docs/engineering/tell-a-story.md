@@ -77,7 +77,7 @@ Wayfinder is broader than technology selection, but its unit is a decision. Here
 
 **Will it write code or open a pile of issues when I approve the story?**
 
-No. Approval confirms the product picture. You choose whether to get a local product SPEC, a proposed BACKLOG, both, or just the story. Publishing a technical plan and executable issues remains a separate step through [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md), after any blocking questions are resolved.
+No. Approval confirms the product picture. You choose whether to keep just the story or also get a product SPEC or proposed BACKLOG. A confirmed story can feed [to-plan](./to-plan.md) directly once the important decisions are settled. [to-tickets](./to-tickets.md) still requires approval to publish.
 
 ## It's working if
 
@@ -90,4 +90,4 @@ No. Approval confirms the product picture. You choose whether to get a local pro
 
 ## Where it fits
 
-A **product-alignment on-ramp** before engineering planning, also useful on its own to check an existing product's shape. [grill-with-docs](./grill-with-docs.md) resolves the design decisions the story exposes; [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md) turn accepted planning material into published execution work. [ask-matt](./ask-matt.md) remains the router over the whole set.
+An optional start before engineering planning. [grill-with-docs](./grill-with-docs.md) settles remaining product decisions. [to-plan](./to-plan.md) gives [to-tickets](./to-tickets.md) a handoff that works on its own. [ask-matt](./ask-matt.md) maps the whole set.

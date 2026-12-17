@@ -24,10 +24,16 @@ The canonical installation commands and repository metadata now point to `awangs
 - Both regenerated workflow posters were visually inspected. These checks do not claim a live agent conversation evaluation.
 - Claude Code 2.1.291: the marketplace manifest passes strict validation. Plugin validation passes with one warning about root `CLAUDE.md` not loading as installed project context; `claude plugin validate . --strict` fails because it treats that warning as an error. The same warning occurs on the unchanged starting snapshot. Keep `CLAUDE.md` for work in this repository; portable skill-local instructions carry the shipped context.
 
-## Fork follow-up: preferred implementation route
+## Earlier fork follow-up on implementation
 
-New planned builds use `/to-spec` → `/to-tickets` → `/implement-spec`, including a graph with one ticket. The old implementation command remains available for explicit existing calls, outside Vibe's curated kit. The kit still contains 28 skills; all 39 promoted skills remain shipped.
+This revision introduced `/implement-spec` for planned builds, including a graph with one ticket. At that point the default route started at `/to-spec`. The old implementation command remained available for explicit existing calls, outside Vibe's curated kit.
 
 The spec orchestrator now runs the fork's integrated quality loop: final typecheck and full suite, `verify` across the spec and every ticket, `test-audit`, and `code-review` with conditional security review. Repair loops, the Claims list, acceptance evidence, and the Checks run ledger precede tracker close-out. Preserve these additions and existing explicit approval requirements during the next upstream sync.
 
 Both READMEs, routers, related docs, and generated workflow posters recommend this route. Validation: 47 tests pass, all 39 promoted skills satisfy the catalog and routing checks, conversation blocks and plugin versions agree, and both posters were visually inspected. This does not claim a live agent conversation evaluation.
+
+## Current fork workflow
+
+Keep the discussion and code available through `/to-plan`. The resulting file alone must support `/to-tickets` in a fresh session. Preserve the explicit approval of test boundaries and ticket publication. Use the same plan and approved tickets with `/implement-spec`. A separate specification remains optional.
+
+The fork adds 13 skills to the 27 inherited ones. The curated kit still has 28 skills. It includes `to-plan`, with `to-spec` available on the full map. Preserve this distinction when refreshing upstream prompts and docs.

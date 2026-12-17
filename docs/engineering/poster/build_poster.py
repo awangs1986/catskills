@@ -231,9 +231,9 @@ s_box = node(250, 1260, 330, 150, "build", label="Just say it", note="“add --j
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="review the tiny change\nbefore merge")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="asks in rounds; writes\nGLOSSARY.md and ADRs")
-m2_cy = place_below(m1_box, 350, 130, cmd="/to-spec → /to-tickets", cmd_size=22, note="concise spec + graph\none ticket can be enough")
-m2_box = node(660, m2_cy, 350, 130, "build", cmd="/to-spec → /to-tickets", cmd_size=22, note="concise spec + graph\none ticket can be enough")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="settle the outcome\nand its limits")
+m2_cy = place_below(m1_box, 350, 130, cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
+m2_box = node(660, m2_cy, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
 m3_cy = place_below(m2_box, 350, 130, cmd="/implement-spec", cmd_size=30, note="recommended build entry\none integration branch")
 m3_box = node(660, m3_cy, 350, 130, "build", cmd="/implement-spec", cmd_size=30, note="recommended build entry\none integration branch")
@@ -241,11 +241,11 @@ arrow([(660, m2_box[3]), (660, m3_box[1])])
 arrow([(660, m3_box[3]), (660, 1920)])
 # L column
 l1_box = node(1050, 1220, 360, 110, "build", cmd="/grill-with-docs", cmd_size=32, note="stuck? try a prototype")
-l2_cy = place_below(l1_box, 360, 100, cmd="/to-spec", note="synthesis, no questions")
-l2_box = node(1050, l2_cy, 360, 100, "build", cmd="/to-spec", note="synthesis, no questions")
+l2_cy = place_below(l1_box, 360, 100, cmd="/to-plan", note="code, route and checks")
+l2_box = node(1050, l2_cy, 360, 100, "build", cmd="/to-plan", note="code, route and checks")
 arrow([(1050, l1_box[3]), (1050, l2_box[1])])
-l3_cy = place_below(l2_box, 360, 130, cmd="/to-tickets", note="slices + blocking edges\n(steps 1 to 3: one window)")
-l3_box = node(1050, l3_cy, 360, 130, "build", cmd="/to-tickets", note="slices + blocking edges\n(steps 1 to 3: one window)")
+l3_cy = place_below(l2_box, 360, 130, cmd="/to-tickets", note="pass plan.md alone\nto a fresh agent")
+l3_box = node(1050, l3_cy, 360, 130, "build", cmd="/to-tickets", note="pass plan.md alone\nto a fresh agent")
 arrow([(1050, l2_box[3]), (1050, l3_box[1])])
 l4_cy = place_below(l3_box, 360, 100, cmd="/implement-spec", cmd_size=30, note="parallel ready tickets\nkeep the coordinator")
 l4_box = node(1050, l4_cy, 360, 100, "build", cmd="/implement-spec", cmd_size=30, note="parallel ready tickets\nkeep the coordinator")
@@ -259,7 +259,7 @@ arrow([(660, 1920), (660, 1955)])
 IX0, IY0, IX1, IY1 = 100, 1960, 1225, 2300
 rbox(IX0, IY0, IX1, IY1, (245, 249, 255), LANES["build"]["edge"], r=28, width=4)
 d.text((IX0 + 24, IY0 + 18), "Inside /implement-spec: parallel work, integrated checks", font=F(30), fill=LANES["build"]["dark"])
-chain = [("tdd", "workers: red, green\nfast checks"), ("verify", "really runs it\nscreenshot as proof"), ("test-audit", "do tests guard logic?\nyou get a Claims list"), ("code-review", "standards + spec\n(+ security)"), ("close-out", "tracker + integration\nChecks run ledger")]
+chain = [("tdd", "workers: red, green\nfast checks"), ("verify", "really runs it\nscreenshot as proof"), ("test-audit", "do tests guard logic?\nyou get a Claims list"), ("code-review", "standards + goals\n(+ security)"), ("close-out", "tracker + integration\nChecks run ledger")]
 step = ((IX1 - IX0) - 60) / 5
 chain_cy = IY0 + 120
 for i, (c, n) in enumerate(chain):
@@ -291,7 +291,7 @@ bubble(1560, 1150, 1900, 1300, "No command that goes red on the bug, no theorisi
 
 # REVIEW
 panel(RX0, 1390, RX1, 1950, "review", "③ REVIEW · before merge")
-r1_box = node(1690, 1540, 430, 140, "review", cmd="/code-review main", cmd_size=30, note="two sub-agents in parallel:\nStandards axis + Spec axis")
+r1_box = node(1690, 1540, 430, 140, "review", cmd="/code-review main", cmd_size=30, note="two parallel checks\nstandards + agreed results")
 r2_cy = place_below(r1_box, 430, 140, cmd="security-review", cmd_size=30, note="auto on auth / routes / queries;\nonce more before shipping")
 r2_box = node(1690, r2_cy, 430, 140, "review", cmd="security-review", cmd_size=30, note="auto on auth / routes / queries;\nonce more before shipping")
 arrow([(1690, r1_box[3]), (1690, r2_box[1])])
@@ -314,13 +314,13 @@ SX = [520, 1000, 1480]
 node(SX[0], 2800, 420, 120, "focus", cmd="/refocus", label="still open, drifting, staying here")
 node(SX[1], 2800, 420, 120, "focus", cmd="/handoff", label="still open, the work is moving")
 node(SX[2], 2800, 420, 120, "focus", cmd="/takeover", label="session gone / too long to trust")
-text(SX[0], 2895, "Re-reads spec, ticket, domain glossary and your spoken decisions from disk, diffs them against the work (dropped / drifted / contradicted), asks one round, saves the answers to the ticket. Then compact.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
+text(SX[0], 2895, "Re-reads plan, ticket, domain glossary and your spoken decisions from disk, diffs them against the work (dropped / drifted / contradicted), asks one round, saves the answers to the ticket. Then compact.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[1], 2895, "The outgoing session writes a small portable file to the temp dir: new directory, new tool, a forked side task, a prototype detour. Nothing travelling? You don't need it.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[2], 2895, "Quota gone, crashed, closed, or another tool. The new session reads the record itself (ID / export / URL / handoff), retells the project in 10 sentences at most, asks once. Read-only until you confirm.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 
 # =================== BOTTOM: context rules + stuck ===================
 panel(80, 3200, 1010, 3660, "setup", "Context rules (these seven are enough)")
-rules = [("story / grill → spec → tickets", "", "one window, don't clear"),
+rules = [("plan.md → tickets", "", "a fresh session works"),
          ("worker tickets", "", "isolated contexts; coordinator stays"),
          ("agent drifted", "/refocus", ", before compact"),
          ("new dir / tool / fork", "/handoff", ""),
@@ -347,7 +347,7 @@ text(1090, 3405, "Can't write it → not a bug, misaligned requirements → /ref
 d.line([(80, 3720), (1920, 3720)], fill=(210, 200, 185), width=3)
 text(80, 3745, "First time? Type /vibe in an empty repo: a First run card walks 9 steps through the whole loop and checks each step with you.", F(27), fill=INK, maxw=1840)
 text(80, 3788, "Handbook: skills/engineering/vibe/WORKFLOW.md   ·   28 curated skills: 16 you type, 12 automatic   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
-text(80, 3828, "Mantra: align, then spec; red, then green; run it; read the Claims; review before merge; sweep weekly; drifting → refocus, dead → takeover.", F(26), fill=LANES["build"]["dark"], maxw=1840)
+text(80, 3828, "Agree on goals. Plan, then split. Go red, then green. Run it. Read Claims. Review before merge. Recover with refocus or takeover.", F(26), fill=LANES["build"]["dark"], maxw=1840)
 
 # =================== PRODUCT STORY ON-RAMP ===================
 # Insert a band after the header, keeping the four-lane map's coordinates intact.
@@ -412,7 +412,7 @@ img.paste(flow.crop((0, UPSTREAM_TOP, W, flow.height)), (0, UPSTREAM_TOP + UPSTR
 d = ImageDraw.Draw(img)
 y = UPSTREAM_TOP
 panel(80, y + 25, 1920, y + 615, "setup", 'Recommended commands · Build, explain, reflect')
-command_cards = [('build', 'After /to-tickets', '/implement-spec', 'Parallel ready tickets, then integrated verification, test audit, review and tracker close-out.', 'Integrated result + checks ledger', 'You type it'), ('review', 'When a PR is needed', '/pr', 'Show the change with a visual, before/after evidence, reversibility and merge impact.', 'PR body, ready for review', 'You type it or the agent uses it'), ('tidy', 'After a session', '/retro', 'Read the session record and suggest better checks, navigation, standards and tooling.', 'Candidates; you choose changes', 'You type it; choose before edits')]
+command_cards = [('build', 'After ticket approval', '/implement-spec', 'Use the plan and approved tickets. Run ready work in parallel, verify, audit, review and close out.', 'Integrated result + checks ledger', 'You type it'), ('review', 'When a PR is needed', '/pr', 'Show the change with a visual, before/after evidence, reversibility and merge impact.', 'PR body, ready for review', 'You type it or the agent uses it'), ('tidy', 'After a session', '/retro', 'Read the session record and suggest better checks, navigation, standards and tooling.', 'Candidates; you choose changes', 'You type it; choose before edits')]
 for x, (lane, when, command, description, result, invocation) in zip((110, 740, 1370), command_cards):
     c = LANES[lane]
     rbox(x, y + 90, x + 520, y + 505, c["fill"], c["edge"], r=24, width=4)
@@ -423,7 +423,7 @@ for x, (lane, when, command, description, result, invocation) in zip((110, 740, 
     text(x + 25, y + 452, invocation, F(23, False), fill=GRAY, maxw=470)
 arrow([(650, y + 205), (720, y + 205)], color=GRAY, width=5, head=18)
 arrow([(1280, y + 205), (1350, y + 205)], color=GRAY, width=5, head=18)
-text(120, y + 530, 'Prefer /implement-spec after /to-tickets, even for one ticket. Keep the coordinator across workers. Use /pr for the body; /retro before clearing, or with a session record.', F(25, False), fill=INK, maxw=1760, spacing=1.4)
+text(120, y + 530, 'Use /implement-spec with plan.md even for one ticket. Keep the coordinator running. Use /pr for the body and /retro before clearing the session.', F(25, False), fill=INK, maxw=1760, spacing=1.4)
 
 # =================== UPSTREAM ATTRIBUTION ===================
 ATTRIBUTION_HEIGHT = 120

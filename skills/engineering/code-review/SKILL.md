@@ -1,16 +1,16 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match the active plan, issue or spec?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
-- **Spec**: does the code faithfully implement the originating issue / spec?
+- **Spec**: does the code deliver the active plan's commitments or the originating issue's agreed behavior?
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
-The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run `/setup-matt-pocock-skills`.
+Use the configured issue tracker for tracker references. A supplied plan or other readable source can be reviewed directly.
 
 ## Process
 
@@ -22,14 +22,9 @@ Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so th
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
-### 2. Identify the spec source
+### 2. Identify the source for the Spec axis
 
-Look for the originating spec, in this order:
-
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `docs/agents/issue-tracker.md`.
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+Use the supplied execution plan or other explicit source and its in-scope tickets. Otherwise follow the issue references in commits and their plan pointers, or find the matching active plan or spec under `.scratch/`, `docs/` or `specs/`. Check the change and version. Treat completed or superseded plans as history unless specifically reviewing that release. If nothing applies, ask for the intended reference. Skip the axis only if there is no requirements source.
 
 ### 3. Identify the standards sources
 
@@ -66,10 +61,10 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The active plan or equivalent source, in-scope tickets and relevant decisions.
+- The brief: "Report missing, partial, extra or incorrect behavior. Cite the binding requirement or acceptance check for each finding, preserving its ID. A different implementation that meets the commitments is valid. Flag conflicts with historical tests without imposing expired restrictions. Under 400 words."
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+If the requirements source is unavailable, explain the skipped axis in the final report.
 
 **Security sub-agent**, conditional. Spawn it alongside the other two when the diff touches any of: a route, server action, RPC or webhook handler; authentication or session code; a database query, migration, schema, or backend-as-a-service rule; anything under an `env` or config path; or a dependency manifest or lockfile. Invoke the "security-review" skill, passing the diff command, the commit list, and the fixed point. When none of the triggers is present, skip it and say so in one line.
 

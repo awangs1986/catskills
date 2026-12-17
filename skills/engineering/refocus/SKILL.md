@@ -1,8 +1,8 @@
 ---
 name: refocus
-description: "Re-anchor a long session on its requirements: re-read the spec, ticket, and every decision from its primary source, check what has actually been built against them, report the drift, and ask one round of questions about anything the sources leave ambiguous before continuing."
+description: "Re-anchor a long session on its requirements: re-read the active plan or spec, ticket, and every decision from its primary source, check what has actually been built against them, report the drift, and ask one round of questions about anything the sources leave ambiguous before continuing."
 disable-model-invocation: true
-argument-hint: "Optional: the spec, ticket, or issue to anchor on"
+argument-hint: "Optional: the plan, spec, ticket, or issue to anchor on"
 ---
 
 # Refocus
@@ -19,11 +19,11 @@ The requirements were written at the start of the window, where attention is wea
 
 In this order. Read the full text of each one that exists.
 
-1. **The ticket or spec this session is implementing.** The argument if one was given; else the path or issue id referenced earlier in the conversation; else the newest `.scratch/*/spec.md` or open `ready-for-agent` issue whose subject matches the diff. Read all of it: problem, user stories, acceptance criteria, implementation and testing decisions, out of scope.
-2. **Decisions made in this conversation that are not in the spec.** Scroll back through the session for every place the user chose, corrected, or forbade something: "don't touch the auth module", "use the existing hook", "skip the migration for now", "actually, make it per-user". These live only in context, which makes them the most commonly dropped. Quote each one.
+1. **The current plan and ticket.** Follow the supplied reference or the active ticket's source, otherwise match `.scratch/*/plan.md`, a current spec or an issue to this change. Read its scope, commitments, exclusions and acceptance checks. A completed plan is historical. Flag changed behavior and expired assumptions separately. An explained implementation change that preserves all commitments is allowed.
+2. **Decisions made in this conversation missing from the plan.** Scroll back through the session for every place the user chose, corrected, or forbade something: "don't touch the auth module", "use the existing hook", "skip the migration for now", "actually, make it per-user". These live only in context, which makes them the most commonly dropped. Quote each one.
 3. **`CONTEXT.md`** for the terms in play, and any **ADR** in the area the diff touches.
 
-No spec, no ticket, no `CONTEXT.md`? Then the conversation is the only primary source. Say so in the brief and carry on.
+No plan, spec or ticket, no `CONTEXT.md`? Then the conversation is the only primary source. Say so in the brief and carry on.
 
 ## 2. Find out what has actually been built
 
@@ -44,7 +44,7 @@ Three questions, each answered by pointing at a source line and a diff hunk, nev
 While answering, some items will not resolve: the sources are silent, or they disagree, or you can't tell whether the user meant it. Do not guess and do not bury them in a verdict. Collect them as **open questions** for step 4. An item is an open question when, and only when:
 
 - a criterion could be satisfied two ways and the diff picked one without the sources saying which;
-- two sources disagree (spec vs. a conversation decision, conversation vs. an ADR);
+- two sources disagree (plan vs. a conversation decision, conversation vs. an ADR);
 - a conversation decision's scope is unclear ("don't touch auth": does the session middleware count?);
 - something in the diff is unrequested and you cannot tell whether to keep it or revert it;
 - something in **Done** passes its test but you cannot tell whether the behaviour matches what the user pictured.
@@ -58,10 +58,10 @@ One screen. Nothing before it; nothing after it except the question.
 ```
 ## Refocus
 
-**Goal**: <one sentence, from the spec or the user's first message>
+**Goal**: <one sentence, from the plan or the user's first message>
 **Anchored on**: <the paths and issue ids you just re-read>
 
-**Binding decisions** (spec, conversation, ADRs)
+**Binding decisions** (plan, tickets, conversation, ADRs)
 - <one line each; conversation-only decisions quoted>
 
 **Done** (against the criteria)
@@ -94,7 +94,7 @@ If there are open questions, they follow the brief as **one round**, in the `gri
 ❓ **Q2** - ...
 ```
 
-This is one round, not a grilling session. Ask only what blocks continuing or would change a **Drift** verdict. If you have more than five, or the questions keep reopening the same criterion, the spec is the problem and the brief should say so under **Drift** rather than interrogate around it.
+This is one round, not a grilling session. Ask only what blocks continuing or would change a **Drift** verdict. If you have more than five, or the questions keep reopening the same criterion, the agreement needs clarification and the brief should say so under **Drift** rather than interrogate around it.
 
 Also write the brief to the OS temp directory (`$TMPDIR`, falling back to `/tmp`, or `%TEMP%` on Windows) as `refocus-<timestamp>.md` and give the user the path: the brief is the summary a fresh session would want, so it is what a `/compact` instruction or a `/handoff` should be seeded with if the window is near its end.
 
@@ -103,9 +103,9 @@ Then ask. With no open questions: **"Is this right? Correct anything before I co
 ## 5. After the user answers
 
 - Every answer, and every correction to the brief, is now a binding decision. Restate each in one line so it is on the record at the end of the window.
-- **Write the answers back to the source they clarify**, so the next session (or the next `/refocus`) finds them on disk instead of in a context that will be gone. A clarified criterion goes onto the spec or ticket: on a local tracker, append under its `## Comments` heading; on GitHub, as an issue comment. A clarified term goes into `CONTEXT.md`. A hard-to-reverse choice that will be re-argued is an ADR: offer it, don't just write it. Show what you are about to write, then write it.
-- If the answers reveal that a **source itself is wrong** (the spec says one thing, the user now wants another), do not patch it from here. Say so, recommend `/grill-with-docs` to re-decide and `/to-spec` to re-publish, and stop.
-- One round is the budget. If the answers raise a second round of questions, that is the same signal: the spec is under-specified. Escalate as above rather than loop.
+- **Write the answers back to the source they clarify**, so the next session (or the next `/refocus`) finds them on disk instead of in a context that will be gone. A clarified criterion goes onto the active ticket or planning source: on a local tracker, append under its `## Comments` heading; on GitHub, as an issue comment. A clarified term goes into `CONTEXT.md`. A hard-to-reverse choice that will be re-argued is an ADR: offer it, don't just write it. Show what you are about to write, then write it.
+- If the source itself is wrong, report the conflict. Point the user to `/grill-with-docs` for an unresolved product decision or `/to-plan` for a revised execution plan. Stop before changing the agreement.
+- One round is the budget. If the answers raise a second round of questions, that is the same signal: the agreement is incomplete. Escalate as above rather than loop.
 - Reverting drift is work. Put it under **Remaining**; never undo it silently.
 - Pick the **Context** line honestly. If the session still reasons sharply, continue: the brief has done its job in place. If it is near the end of its smart zone, say so and recommend `/compact` seeded with the brief's path, or `/handoff` if the work is moving. Do not push on degraded just because the brief looked tidy.
 
@@ -114,7 +114,7 @@ Then ask. With no open questions: **"Is this right? Correct anything before I co
 - Brevity is the point. A brief that spills past one screen has become the thing it was meant to replace.
 - Quote sources; never paraphrase a decision you could quote.
 - Ask, don't assume. A verdict you are not sure of is an open question with a recommended answer, not a confident line in **Drift**. But a question you could answer by reading the repo is laziness; read first.
-- Never rewrite the spec or the ticket from here. If the sources themselves are wrong, say so in **Drift** and let the user take it back to the spec.
+- Never rewrite the plan, spec or ticket from here. If the sources themselves are wrong, say so in **Drift** and let the user revisit the agreement.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

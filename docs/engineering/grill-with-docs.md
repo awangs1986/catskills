@@ -1,6 +1,6 @@
 ## What it does
 
-`grill-with-docs` interviews you about a plan or design until you and the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) share one understanding of it, and writes the vocabulary and the hard decisions into your repo while it does. It is the same interview [grill-me](../productivity/grill-me.md) runs (a round of questions, then wait, then the next round), pointed at a codebase.
+`grill-with-docs` helps you and the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) agree on the result. For a build, the questions focus on examples, limits, compatibility, approvals and what would make the result wrong. You can leave reversible implementation choices to the agent.
 
 It is **[stateful](https://www.aihero.dev/ai-coding-dictionary/stateful)**. Every other grilling skill leaves the [session](https://www.aihero.dev/ai-coding-dictionary/session) in your head; this one leaves files on disk. When a term resolves, the skill writes it to `GLOSSARY.md` at once, not in a batch at the end. When a decision passes three gates, the skill writes it as an ADR. That is the whole difference, and it also causes most of the trouble people have with the skill. The artifacts are real files in a real repo, so they can be missing when you expected them, and they can drift when more than one person writes them.
 
@@ -40,7 +40,7 @@ Three things come out of a session, and they are not equal.
 | A decision that is hard to reverse, surprising without context, and a real trade-off | An ADR under `docs/adr/` |
 | Agreed outcomes for a build | A recap grouped by product in the conversation, with stable requirement IDs |
 
-Most decisions don't need an ADR. The closing recap keeps those agreements together for the usual confirmation, including exact limits and what to do on failure. It lives in the conversation until you run [to-spec](./to-spec.md) to write a [spec](https://www.aihero.dev/ai-coding-dictionary/spec). Keep the thread available for that step.
+The closing recap keeps each product's promises, limits and failure cases together for confirmation. A release-specific choice stays in this conversation until [to-plan](./to-plan.md) reads it alongside the code. No extra handoff document is needed.
 
 The glossary is the main output. This skill builds domain language: the project's own words, agreed once, so you, the agent and your colleagues do not have to work them out again. Not everyone agrees that this improves agent performance. The strongest objection is that a term and its plain-English expansion get the same result from the [model](https://www.aihero.dev/ai-coding-dictionary/model), and that the vocabulary mainly shortens communication between the humans who share it. On that view the glossary is still valuable, but the value goes to the humans.
 
@@ -56,13 +56,13 @@ There are two known causes. The first is that nothing qualified. ADRs need all t
 Check that both dependencies loaded. Without [grilling](../productivity/grilling.md) the agent can miss the interview rounds. Without [domain-modeling](./domain-modeling.md) it can run a good interview and leave no glossary or decision records.
 
 **Where did all my other decisions go?**
-Look at the recap in the conversation. If you agreed to build a reusable service and its first application, both should be visible there. The same IDs let you follow each promise into [to-spec](./to-spec.md) and the acceptance checks in [to-tickets](./to-tickets.md).
+Look at the recap in the conversation. If you agreed to build a reusable service and its first application, both should be visible there. The same IDs let you follow each promise into [to-plan](./to-plan.md) and the acceptance checks in [to-tickets](./to-tickets.md).
 
 **Can I point it at an existing repo that has no docs at all?**
 Yes. This is the right skill for a codebase with no ADRs, no domain language and no design principles: invoke it and say "help me document my repo". Users often pair it with [improve-codebase-architecture](./improve-codebase-architecture.md) for building or repairing a `GLOSSARY.md`. Expect to steer it. It reads code and asks you about what it finds, and you decide which of the words already in the codebase are the right ones.
 
 **What should I do when the session ends?**
-Use [to-spec](./to-spec.md) in the same conversation to preserve a planned build for [implement-spec](./implement-spec.md). A tiny concrete behavior can use [tdd](./tdd.md) directly.
+Use [to-plan](./to-plan.md) while the decisions are available. A new agent can then use that plan alone for [to-tickets](./to-tickets.md). A tiny concrete behavior can use [tdd](./tdd.md) directly.
 
 **Why is it called that?**
 Nobody is happy with the name. There is an open suggestion to rename it `grill-domain-model`, which describes the behaviour more accurately. Nothing has moved on it. If a rename ever lands, the docs page moves with it and the URL changes.
@@ -81,7 +81,7 @@ Nobody is happy with the name. There is an open suggestion to rename it `grill-d
 `grill-with-docs` is the head of the main build chain:
 
 ```txt
-grill-with-docs → to-spec → to-tickets → implement-spec → code-review → retro
+grill-with-docs → to-plan → to-tickets → implement-spec → code-review → retro
 ```
 
-It comes before anything is written down as a spec. It produces the shared understanding and settled vocabulary that [to-spec](./to-spec.md) then synthesises without interviewing you again. Its close neighbours are [grill-me](../productivity/grill-me.md), the same interview with no repo and no files, and [domain-modeling](./domain-modeling.md), the glossary-and-ADR discipline it drives; both use the [grilling](../productivity/grilling.md) primitive for the interview. Upstream of it, [wayfinder](./wayfinder.md) charts efforts too large for one session and can hand parts of the map back down to it. When you're unsure which skill or flow fits, [ask-matt](./ask-matt.md) routes you.
+[to-plan](./to-plan.md) uses the agreed examples and current code to prepare execution. [grill-me](../productivity/grill-me.md) handles interviews without a repo. Both draw on [grilling](../productivity/grilling.md). [domain-modeling](./domain-modeling.md) records durable terms and decisions. [ask-matt](./ask-matt.md) maps the alternatives.

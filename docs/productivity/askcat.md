@@ -31,17 +31,17 @@ Chapters follow the workflow: start here, picture the product when that route is
 
 The picker separates five easy-to-confuse requests: align the product experience, design acceptance cases, run those cases, audit the existing tests, and research an external fact. It never recommends an unavailable command. A partial installation produces a smaller guide rather than invented cards.
 
-With the current planning skills installed, the guide shows how to follow a promise from [to-spec](../engineering/to-spec.md) to a specific check in [to-tickets](../engineering/to-tickets.md). A successful app demo can leave a shared service's own behavior unchecked.
+With the current planning skills installed, the guide shows how to follow a promise from [to-plan](../engineering/to-plan.md) to a specific check in [to-tickets](../engineering/to-tickets.md). A successful app demo can leave a shared service's own behavior unchecked. The picker offers separate paths for writing the plan and drafting tickets when installed. A complete plan works in a fresh session without tracker setup.
 
 The selected current files also determine these three routes when installed. Each must have a card and a reachable picker result, with a usable example and the right invocation label:
 
 | Your need | What the guide explains |
 | --- | --- |
-| Build a prepared spec | [implement-spec](../engineering/implement-spec.md) is the recommended build entry, including a one-ticket graph. It needs the spec, tickets, and tracker; integrated verification, test audit, and review precede close-out |
+| Build from a plan | [implement-spec](../engineering/implement-spec.md) accepts the same plan and approved tickets with the configured tracker. Integrated verification, test audit and review precede close-out |
 | Write the PR body | [pr](../engineering/pr.md) is model- or user-reachable. It writes a visual summary, before/after evidence, reversibility, and the scope of impact. Writing it does not itself create, publish, or merge the PR |
 | Learn from a coding session | [retro](../engineering/retro.md) is user-invoked. It reads the current or specified session and ranks environment-improvement candidates for you to choose; live bug repair has its own Fix route |
 
-The examples retain a supplied spec path or session record. Working and broken tells let you recognize completed integration work, evidence that was actually collected, and a retrospective that leaves changes for your choice. Archived commands are excluded; differing installed copies are reported with the source selected for the guide.
+The examples retain a supplied plan or spec path or session record. Working and broken tells let you recognize completed integration work, evidence that was actually collected, and a retrospective that leaves changes for your choice. Archived commands are excluded; differing installed copies are reported with the source selected for the guide.
 
 An installed older implementation entry gets a compatibility card rather than the default build recommendation. If the preferred command is absent, the guide reports that accurately and describes only available choices. An explicitly chosen starting card remains yours to select.
 
@@ -76,7 +76,7 @@ Yes. The guide is a snapshot of the files read for that run. Rebuilding refreshe
 - The story picker reaches the calico storyteller, and proof cases are not confused with test audits.
 - Examples remain clean to copy while the explanations sound warm rather than like a system log.
 - Search, picker, deep links, and progress ticks work offline, without loading outside assets.
-- Installed whole-spec, PR-body, and retrospective routes have copyable examples and clearly explain their different outputs and boundaries.
+- Installed planning, ticketing, build, PR-body, and retrospective routes have copyable examples and clearly explain their different outputs and boundaries.
 
 ## Where it fits
 

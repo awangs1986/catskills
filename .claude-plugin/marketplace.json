@@ -9,7 +9,7 @@
     {
       "name": "cat-skills",
       "source": "./",
-      "description": "Cat Skills: the /vibe workflow plus Matt Pocock's engineering skills (grilling, spec/ticket flows, TDD, verify, test audit, code review, domain modelling and more).",
+      "description": "Cat Skills: the /vibe workflow plus Matt Pocock's engineering skills (grilling, execution plans and tickets, TDD, verify, test audit, code review, domain modelling and more).",
       "category": "engineering",
       "keywords": [
         "engineering",

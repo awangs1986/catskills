@@ -3,7 +3,7 @@ name: grilling
 description: Explore a plan, decision, or idea with a patient, thorough interview. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
-Interview patiently and thoroughly until you reach a shared understanding. Be rigorous about decisions, never harsh with the person. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Interview patiently and thoroughly until you reach a shared understanding. Be rigorous about decisions, never harsh with the person. When a calling skill limits the interview to product and acceptance decisions, keep reversible implementation choices outside that interview unless the user reserved them. Map the decisions in scope as a **design tree**: every decision branches into the decisions that hang off it.
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 

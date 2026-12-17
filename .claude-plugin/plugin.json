@@ -1,7 +1,7 @@
 {
   "name": "cat-skills",
   "version": "1.2.3",
-  "description": "Cat Skills: a complete vibe-coding workflow for one developer and one agent, built on Matt Pocock's skills. The /vibe dispatcher, grilling, spec/ticket flows, TDD, verify, test audit, code and security review, session takeover, and a cat that explains it all.",
+  "description": "Cat Skills builds on Matt Pocock's skills with the /vibe dispatcher, grilling, execution plans, tickets, TDD, verification, test audit, review, session takeover and a cat that explains it all.",
   "author": {
     "name": "awangs1986",
     "url": "https://github.com/awangs1986/catskills"
@@ -35,6 +35,7 @@
     "./skills/engineering/verify",
     "./skills/engineering/test-audit",
     "./skills/engineering/cattytest",
+    "./skills/engineering/to-plan",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
     "./skills/engineering/wayfinder",

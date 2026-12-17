@@ -232,8 +232,8 @@ s_box = node(250, 1260, 330, 150, "build", label="直接说", note="“加 --jso
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="小改动完成后\n合并前检查")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="分轮提问\n写 GLOSSARY.md 和 ADR")
-m2_box = node(660, 1470, 350, 130, "build", cmd="/to-spec → /to-tickets", cmd_size=22, note="简洁 spec 与任务图\n一个 ticket 也可以")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="问清楚做什么\n怎样才算做对")
+m2_box = node(660, 1470, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="一份方案直接拆票\n一个 ticket 也可以")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
 m3_box = node(660, 1700, 350, 130, "build", cmd="/implement-spec", cmd_size=30, note="推荐的实现入口\n整合到一个集成分支")
 arrow([(660, m2_box[3]), (660, m3_box[1])])
@@ -241,9 +241,9 @@ arrow([(660, m3_box[3]), (660, 1920)])
 # L column
 l1_box = node(1050, 1210, 360, 110, "build", cmd="/grill-with-docs", cmd_size=32, note="卡住了？先做个原型")
 arrow([(1050, l1_box[3]), (1050, l1_box[3] + 28)])
-l2_box = node(1050, 1375, 360, 100, "build", cmd="/to-spec", note="只整理，不提问")
+l2_box = node(1050, 1375, 360, 100, "build", cmd="/to-plan", note="读代码，写路线和验收条件")
 arrow([(1050, l2_box[3]), (1050, l2_box[3] + 28)])
-l3_box = node(1050, 1580, 360, 130, "build", cmd="/to-tickets", note="切片 + 阻塞关系\n（第1-3步：同一窗口）")
+l3_box = node(1050, 1580, 360, 130, "build", cmd="/to-tickets", note="新会话只要 plan.md\n即可起草工单")
 arrow([(1050, l3_box[3]), (1050, l3_box[3] + 28)])
 l4_box = node(1050, 1780, 360, 100, "build", cmd="/implement-spec", cmd_size=30, note="就绪 tickets 并行执行\n协调会话保持运行")
 arrow([(1050, l4_box[3]), (1050, 1920)])
@@ -255,7 +255,7 @@ arrow([(660, 1920), (660, 1955)])
 IX0, IY0, IX1, IY1 = 130, 1960, 1190, 2300
 rbox(IX0, IY0, IX1, IY1, (245, 249, 255), LANES["build"]["edge"], r=28, width=4)
 d.text((IX0 + 24, IY0 + 18), "/implement-spec：并行实现，集成后验收", font=F(30), fill=LANES["build"]["dark"])
-chain = [("tdd", "先红后绿\n及时快检"), ("verify", "真跑起来\n截图为证"), ("test-audit", "测试有用？\n看 Claims"), ("code-review", "规范 + spec\n（含安全）"), ("close-out", "tracker 收尾\nChecks 台账")]
+chain = [("tdd", "先红后绿\n及时快检"), ("verify", "真跑起来\n截图为证"), ("test-audit", "测试有用？\n看 Claims"), ("code-review", "规范 + 约定的行为\n（含安全）"), ("close-out", "tracker 收尾\nChecks 台账")]
 step = ((IX1 - IX0) - 80) / 5
 chain_cy = IY0 + 160
 for i, (c, n) in enumerate(chain):
@@ -286,7 +286,7 @@ bubble(1560, 1150, 1900, 1300, "拿出让 bug 变红的命令之前，不许猜�
 
 # REVIEW
 panel(RX0, 1390, RX1, 1950, "review", "③ Review · 合并之前")
-r1_box = node(1690, 1540, 430, 140, "review", cmd="/code-review main", cmd_size=30, note="两个检查并排跑：\n规范 + spec")
+r1_box = node(1690, 1540, 430, 140, "review", cmd="/code-review main", cmd_size=30, note="两个检查并排跑：\n规范 + 约定的行为")
 arrow([(1690, r1_box[3]), (1690, r1_box[3] + 30)])
 r2_box = node(1690, 1740, 430, 140, "review", cmd="security-review", cmd_size=30, note="碰到鉴权 / 路由 / 查询就跟上；\n发到网上之前再跑一次")
 paste_cat(cat_shield, 1310, 1785)
@@ -307,13 +307,13 @@ SX = [520, 1000, 1480]
 node(SX[0], 2800, 420, 120, "focus", cmd="/refocus", label="还开着，跑偏了，不换地方")
 node(SX[1], 2800, 420, 120, "focus", cmd="/handoff", label="还开着，工作要搬走")
 node(SX[2], 2800, 420, 120, "focus", cmd="/takeover", label="会话没了 / 太长了不敢信")
-text(SX[0], 2895, "对照磁盘上的 spec、ticket、领域词汇表 和你说过的决定，检查做出来的东西（丢了 / 偏了 / 矛盾了），问一轮，答案写回 ticket。然后再 compact。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
+text(SX[0], 2895, "对照当前方案、ticket、领域词汇表和你说过的决定，检查做出来的东西（丢了 / 偏了 / 矛盾了），问一轮，答案写回 ticket。然后再 compact。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[1], 2895, "离开的会话写个小文件放临时目录：换目录、换工具、分叉支线任务、绕道做原型。没有东西要带走？那就不需要它。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[2], 2895, "额度用完、崩溃、关掉，或者换了工具。新会话自己读记录（ID / 导出 / URL / handoff），十句话以内复述项目，问一次。你确认之前它是只读的。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 
 # =================== BOTTOM: context rules + stuck ===================
 panel(80, 3200, 1010, 3660, "setup", "上下文规则（记住这七条就够了）")
-rules = [("故事 / 访谈 → spec → tickets", "", "同一个窗口，别 clear"),
+rules = [("plan.md → 工单", "", "只交接方案，换个会话也能拆票"),
          ("worker tickets", "", "各自独立上下文，协调会话保持运行"),
          ("agent 跑偏了", "/refocus", "，compact 之前先跑它"),
          ("换目录 / 换工具 / 分叉", "/handoff", ""),
@@ -340,7 +340,7 @@ text(1090, 3405, "写不出来 → 不是 bug，是需求没对上 → /refocus 
 d.line([(80, 3720), (1920, 3720)], fill=(210, 200, 185), width=3)
 text(80, 3745, "第一次来？空仓库里敲 /vibe：一张 First run 卡片带你九步走完整个闭环，每步都跟你确认。", F(27), fill=INK, maxw=1840)
 text(80, 3788, "完整手册：skills/engineering/vibe/WORKFLOW.md   ·   28 个精选 skill，16 个你来敲，12 个 agent 自己用   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
-text(80, 3828, "口诀：先对齐，再写 spec；先变红，再变绿；跑起来；看 Claims；合并前先 review；每周扫一次；跑偏了 refocus，没了 takeover。", F(26), fill=LANES["build"]["dark"], maxw=1840)
+text(80, 3828, "对齐目标，写方案，拆工单。先变红，再变绿。跑起来，看 Claims，合并前做审查。跑偏了用 refocus，换会话用 takeover。", F(26), fill=LANES["build"]["dark"], maxw=1840)
 
 # =================== PRODUCT STORY ON-RAMP ===================
 # Insert a band after the header, keeping the four-lane map's coordinates intact.
@@ -405,7 +405,7 @@ img.paste(flow.crop((0, UPSTREAM_TOP, W, flow.height)), (0, UPSTREAM_TOP + UPSTR
 d = ImageDraw.Draw(img)
 y = UPSTREAM_TOP
 panel(80, y + 25, 1920, y + 615, "setup", '推荐指令 · 实现、说明、复盘')
-command_cards = [('build', '拆完 /to-tickets 后', '/implement-spec', '独立 worktrees 并行实现就绪任务。\n集成后验证、审计、审查，\n再按 tracker 约定收尾。', '产出：集成结果 + 检查台账', '你来敲，启动整份 spec 的实现'), ('review', '需要整理 PR 正文时', '/pr', '用图示说明变化，提供前后证据，写清合并的可逆性和影响范围。', '产出：便于审查的 PR 正文', '你可敲，agent 写 PR 正文时也会用'), ('tidy', '一次会话结束后', '/retro', '对照会话记录，提出检查、导航、规范和工具的改进建议。', '产出：候选建议，你选择后再改', '你来敲，再选择要采纳的建议')]
+command_cards = [('build', '批准拆票方案后', '/implement-spec', '独立 worktrees 并行实现就绪任务。\n集成后验证、审计、审查，\n再按 tracker 约定收尾。', '产出：集成结果 + 检查台账', '你来敲，按方案和工单开始开发'), ('review', '需要整理 PR 正文时', '/pr', '用图示说明变化，提供前后证据，写清合并的可逆性和影响范围。', '产出：便于审查的 PR 正文', '你可敲，agent 写 PR 正文时也会用'), ('tidy', '一次会话结束后', '/retro', '对照会话记录，提出检查、导航、规范和工具的改进建议。', '产出：候选建议，你选择后再改', '你来敲，再选择要采纳的建议')]
 for x, (lane, when, command, description, result, invocation) in zip((110, 740, 1370), command_cards):
     c = LANES[lane]
     rbox(x, y + 90, x + 520, y + 505, c["fill"], c["edge"], r=24, width=4)
@@ -416,7 +416,7 @@ for x, (lane, when, command, description, result, invocation) in zip((110, 740, 
     text(x + 25, y + 452, invocation, F(23, False), fill=GRAY, maxw=470)
 arrow([(650, y + 205), (720, y + 205)], color=GRAY, width=5, head=18)
 arrow([(1280, y + 205), (1350, y + 205)], color=GRAY, width=5, head=18)
-text(120, y + 530, '拆完 tickets 优先用 /implement-spec，一个 ticket 也能用。worker 执行期间保留协调会话。PR 正文用 /pr；clear 前 /retro，换会话后提供原记录。', F(25, False), fill=INK, maxw=1760, spacing=1.4)
+text(120, y + 530, '把 plan.md 和已批准的工单交给 /implement-spec，一张票也能用。保留协调会话。用 /pr 写 PR 正文，清空会话前可用 /retro 复盘。', F(25, False), fill=INK, maxw=1760, spacing=1.4)
 
 # =================== UPSTREAM ATTRIBUTION ===================
 ATTRIBUTION_HEIGHT = 120
