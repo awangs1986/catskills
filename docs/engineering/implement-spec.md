@@ -28,7 +28,7 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 ## One integration branch, one quality loop
 
-Before dispatch, the agent checks each commitment against the actual ticket criteria. A missing product or weak check goes back to [to-tickets](./to-tickets.md) for a targeted correction. An explicitly scoped subset keeps other work visible and any unfinished parent open.
+Before dispatch, the agent checks each commitment and forbidden effect against the actual ticket criteria for each affected path. A missing product or weak check goes back to [to-tickets](./to-tickets.md) for a targeted correction. An explicitly scoped subset keeps other work visible and any unfinished parent open.
 
 Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh from the integration tip before handing work back. Successfully integrated ticket work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
 

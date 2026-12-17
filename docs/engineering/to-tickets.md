@@ -33,7 +33,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-The agent checks every commitment in both directions. Each promise needs an observable test on a ticket, and each proposed requirement needs a basis in the agreement. You review size, dependencies, coverage and any unconfirmed test boundaries together. The agent reads back the published tickets and reports gaps.
+The agent checks the plan's commitments and forbidden effects in both directions. Each promise needs an observable test on a ticket, and each proposed requirement needs a basis in the agreement. You review size, dependencies, coverage and any unconfirmed test boundaries together. The agent reads back the published tickets and reports gaps.
 
 ## Blocking edges
 

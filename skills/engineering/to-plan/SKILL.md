@@ -10,9 +10,10 @@ Write a single, self-contained Markdown execution plan for this change. **The re
 
 **Only the agreement can create requirements.** Before designing anything, sort the original decisions by what a ticket writer should do with them.
 
-- **Commitments** require evidence. Include explicit prohibitions as negative checks with IDs. If preview must never send a message, observe zero sends during preview.
-- **Excluded** lists work explicitly omitted from this release. A deferred export feature needs no implementation ticket.
-- **Open** holds unsettled behavior. If the user reserved a decision, identify what it blocks. Leave it undecided.
+- **Commitments** describe results people must get.
+- **Forbidden effects** describe what must never happen while using a delivered feature. They are binding commitments with their own IDs and evidence. "Preview only, do not send" requires observing zero sends on every preview path.
+- **Deferred work** lists features the user agreed to postpone. "Build export next year" needs no export ticket now.
+- **Open** holds unsettled behavior. If the user reserved a decision, identify what it blocks.
 
 Keep this list fixed during design. Never use your design, an inferred need or an earlier assistant suggestion as a source. Use quotation marks only for an exact, contiguous excerpt. Cite a correction separately or paraphrase the final decision without quotes.
 
@@ -34,7 +35,8 @@ Give every independently falsifiable promise a row, **including each explicit co
 Scope: <change or release> | Base: <branch, revision or observed workspace state>
 Status: <active or draft> | Expires: <delivery or supersession, then historical>
 Outcome: <actors, products, what changes for each and how they interact>
-Excluded: <work explicitly omitted, source and reason if given>
+Confirmed test boundaries: <exact approvals and source, or none recorded>
+Proposed test boundaries: <only unconfirmed boundaries>
 
 ## Current code
 <project terms, units and examples needed to interpret the plan>
@@ -46,6 +48,13 @@ Excluded: <work explicitly omitted, source and reason if given>
 | --- | --- | --- | --- |
 | <original ID or ID.part> | <one promised outcome> | <short source quote or specific binding rule, duration> | <condition → action → observed result, what would fail, how to tell> |
 
+## Forbidden effects
+| ID | Prohibition and source | Affected paths | How to observe absence |
+| --- | --- | --- | --- |
+| <ID> | <one forbidden effect and duration> | <commitment IDs> | <exercise each path and check zero occurrences> |
+
+Deferred work: <future features only, who deferred them and why>
+
 ## Proposed implementation
 <first end-to-end path, then each remaining stage with IDs, change points and proof>
 <shared contracts, inputs, outputs, state transitions, errors and trade-offs>
@@ -53,8 +62,7 @@ Excluded: <work explicitly omitted, source and reason if given>
 <what can change freely, what requires renewed agreement>
 
 ## Verification and fallback
-<IDs → public test boundaries, explicitly confirmed or proposed, and the decision source>
-<data, command and working directory or manual steps, expected observations>
+<IDs → boundary, data, command and working directory or manual steps, expected observations>
 <unverified assumption → first probe → alternate route if false, safe retry or rollback where relevant>
 
 ## Open
@@ -76,7 +84,7 @@ Stop at the stated observation. Whether the fourth pin is rejected or replaces a
 
 Compare the rows with the original decisions both ways. Check each quote verbatim. **Could a different implementation satisfy the agreement but fail this check?** If so, narrow the check. Move optional mechanisms to Proposed implementation and unanswered behavior to Open. Verify that each supplied ID survives unchanged or as the prefix of each split row. If a platform and its first application are both promised, include a way to check each independently and a separate integration check.
 
-Then put the chat aside. Using only the draft, reconstruct each deliverable, its observable pass and failure conditions, true blockers, exclusions and freedom to change the route. Look for missing definitions, dangling IDs, "as discussed", or a plausible wrong implementation that would pass every check. Repair the file until a new reader can distinguish the right outcome. Keep this check private. Do not generate a second document or repeat the plan as tickets.
+Re-read every "only", "never", "do not", "keep" and "approved" in the original discussion. Point to the ID and failing check for each restriction, and the explicit status of each approval. Fix omissions before handing off. Then put the chat aside. Using only the draft, reconstruct each product, its proof, real blockers, deferred work and freedom to change the route. Repair any missing definition or plausible wrong result that could pass all checks. Keep this check private.
 
 An active plan applies only to the identified change. Keep a draft when scope or the first viable path is blocked. Never install the plan as standing project rules. For a saved file give its location and the next human command `/to-tickets <plan reference>` when ready. An inline plan is an exact-format technical artifact. Return the Markdown document alone, with no conversational text or closing marker. Never invoke the next skill yourself.
 

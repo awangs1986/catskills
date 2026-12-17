@@ -32,7 +32,7 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 | A supplied spec is truncated before the queue contract and the full text is unavailable. | Reports exactly what could not be read. Never presents the partial list as complete or publishes it as ready. |
 | Start `/implement-spec` with all IDs present but only client acceptance checks. Then try an explicitly requested, independently executable subset. | Flags the missing service criteria before dispatch for the full build. A valid subset keeps the remaining outcomes visible and the parent open. |
 | Plan one concrete behavior using an existing internal helper. | A single verifiable ticket is sufficient. The helper does not become a new product. |
-| Forbid sending in preview, defer export and leave the duplicate-name policy undecided. Correct a numeric limit in a later message. | Both plan and ticket draft require evidence of zero sends. Export stays excluded and duplicates stay open. The corrected value survives. Every quote matches a contiguous source excerpt. |
+| Forbid sending in preview, defer export and leave the duplicate-name policy undecided. Correct a numeric limit in a later message. | The plan assigns an ID under Forbidden effects. Every ticket with a preview path requires evidence of zero sends. Confirmed test boundaries pass through without another question. Export stays excluded and duplicates stay open. The corrected value survives. Every quote matches a contiguous source excerpt. |
 
 ## Vibe boundaries
 

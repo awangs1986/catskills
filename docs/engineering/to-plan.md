@@ -53,8 +53,8 @@ Use the probe and fallback in the plan. Explain a change of approach on the affe
 
 | What you decided | Where it goes |
 | --- | --- |
-| Preview must never send a message | A commitment with a check that no send occurred |
-| Export is deferred to a later release | Excluded work, with the reason if known |
+| Preview must never send a message | An ID under Forbidden effects, with a check for zero sends on each preview path |
+| Export is deferred to a later release | Deferred work, with the reason if known |
 | You still need to decide how to handle duplicate names | An open question identifying the affected work |
 
 **Can the plan keep a reusable service from disappearing behind its first client?**

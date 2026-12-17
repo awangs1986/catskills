@@ -6,7 +6,7 @@ Status: active for this change. Expires on delivery or supersession.
 
 Outcome: An outbox holds work waiting to be sent. Other applications can use it independently. Notes is its first client. A writer can reopen a saved edit offline and see it on a second client after reconnecting.
 
-Excluded: The user deferred "simultaneous edits from two users" for 2.0. No decision was made about later releases.
+Confirmed test boundaries: The user approved the public outbox API and the app.
 
 ## Current code
 
@@ -25,7 +25,14 @@ Excluded: The user deferred "simultaneous edits from two users" for 2.0. No deci
 | N1 | Recover an offline edit | "reopen it still offline and get the exact text back", 2.0 | Save `'  new  '` offline. Reopen without a network and read it. Old, trimmed or missing text fails. |
 | N2 | Keep the calling convention | "Keep our old public saveNote API", 2.0 | Use the existing two-argument caller with the online round trip and N1. Requiring a new argument fails. |
 | I1 | Deliver the saved edit on reconnect | "the second client must see it", 2.0 | Reconnect A after N1. Independently load on B with a separate store. B must see the exact edit. A's local copy alone proves nothing. |
-| I2 | Protect an accepted edit through a send failure | "The original no-loss guarantee still holds", continuing | Fail the first send during I1. Reopen A offline and verify exact recovery. After a successful retry verify B. A vanished edit fails. |
+
+## Forbidden effects
+
+| ID | Prohibition and source | Affected paths | How to observe absence |
+| --- | --- | --- | --- |
+| I2 | Never lose an accepted edit. "The original no-loss guarantee still holds", continuing | N1, I1 | Fail the first send during I1. Reopen A offline and verify exact recovery. After a successful retry verify B. A vanished edit fails. |
+
+Deferred work: The user deferred "simultaneous edits from two users" for 2.0. No decision was made about later releases.
 
 ## Proposed implementation
 
@@ -37,7 +44,7 @@ Storage, scheduling and code layout can change. Changing the outcomes, scope or 
 
 ## Verification and fallback
 
-The user confirmed the public outbox API for Q7 and the app for N1 through I2. Run `npm test` (`node --test`) at the repo root. Capture the public results above. No checks have run.
+Exercise Q7 through the outbox API and N1 through I2 through the app. Run `npm test` (`node --test`) at the repo root. Capture the public results above. No checks have run.
 
 First probe whether one store write can durably retain and recover the whole pending entry. Reuse the store if so. Otherwise choose transactional storage and repeat the restart and failure checks. Never discard pending edits during a retry.
 

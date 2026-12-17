@@ -22,7 +22,7 @@ Type `/test-audit`, or the agent reaches for it automatically when a task fits. 
 
 ## Prerequisites
 
-The probe runs the single-file test command from `docs/agents/feedback-loops.md` once per mutant, using the recorded duration to limit runtime. It maps claims to ticket criteria, current plan commitments and any applicable spec or stories in the supplied scope, preserving requirement IDs. A technical promise missing from the tickets can still show up as uncovered. A standalone audit can use a smaller scope.
+The probe runs the single-file test command from `docs/agents/feedback-loops.md` once per mutant, using the recorded duration to limit runtime. It maps claims to ticket criteria, current plan commitments, forbidden effects and any applicable spec or stories in the supplied scope, preserving requirement IDs. A technical promise missing from the tickets can still show up as uncovered. A standalone audit can use a smaller scope.
 
 ## Two kinds of false green
 

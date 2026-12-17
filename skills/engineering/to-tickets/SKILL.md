@@ -18,11 +18,11 @@ Read the supplied execution plan directly. In a fresh session the complete plan 
 
 Check the change, base and status. Use completed or superseded plans and closed tickets only as history. Flag conflicts between the new goal and old tests or rules. Preserve continuing guarantees and ask about unresolved changes to binding behavior. Keep draft blockers with their affected IDs and outside ready work.
 
-For a technical plan, use **Commitments** as the checklist. Keep IDs, exact qualifications, negative cases, evidence and scope. Trace proposed steps and fallback probes to those IDs. Suggested order, modules, libraries and algorithms are adjustable. Require a specific technique only when explicitly binding. If the code supports a better route, explain it on the affected ticket. Reconfirm changes to behavior, scope, promised compatibility or explicit approvals.
+For a technical plan, combine **Commitments** and **Forbidden effects** into one checklist. Copy confirmed test boundaries as already agreed. Keep IDs, exact qualifications, negative cases, evidence and scope. Trace proposed steps and fallback probes to those IDs. Suggested order, modules, libraries and algorithms are adjustable. Require a specific technique only when explicitly binding. If the code supports a better route, explain it on the affected ticket. Reconfirm changes to behavior, scope, promised compatibility or explicit approvals.
 
 Check what each cited source actually supports. If a row calls itself a design choice, extends a limit beyond the quote or settles an open question, flag the discrepancy. Keep the supported part and put the disputed part outside ready criteria. A plan's wording cannot turn a suggestion into user approval. Gaps in one row do not block unrelated drafts.
 
-Read the whole file for binding details outside the table, especially compatibility, prohibitions, integration and explicit approvals. Cite their section when a local ID is needed. A forbidden effect belongs in the acceptance criteria of every affected slice, even if listed under Excluded. Check that it never occurs. Reserve Excluded for work intentionally omitted and Open for unsettled decisions. Never list a required negative check as outside acceptance in the summary.
+Read the whole file for binding details outside the tables. For every prohibition, ask whether a worker could deliver the positive result while also causing that effect. If so, add a separate check proving its absence to each affected ticket, even if the source placed it under Excluded. Cite the section for a missing ID. Only postponed features stay outside the breakdown. Keep undecided behavior open.
 
 Build a short checklist from the sources **before** generating tickets. Group by independently promised product or capability, plus any agreed interaction between them. Capture contracts, limits, negative cases and failure behavior as well as user stories. Reuse requirement IDs. Give unnumbered promises local IDs and split compound items into checkable parts (`R6.1`, `R6.2`) with their source section. Do this even for specs without a requirements list.
 
@@ -66,6 +66,8 @@ Use the source's exact observation. For example, "one pending job per key" canno
 | Ticket | Deliverable and title | Blocked by | Requirement ID and observable check |
 | --- | --- | --- | --- |
 | 01 | <product and outcome> | <ticket numbers or none> | <ID> <condition and expected result> |
+
+Under the table, identify any confirmed test boundaries once. Ask only about proposed boundaries. Before requesting approval, check the forbidden-effect IDs against every listed path. A line saying the worker need not implement an effect cannot prove it never happens.
 
 Account for already satisfied work with evidence and any remaining regression check. Show unresolved or deferred items separately with reasons. Never claim full coverage with missing, partial or unread requirements. Offer new assumptions as proposals outside the agreed criteria.
 
