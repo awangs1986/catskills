@@ -22,7 +22,8 @@ The route most work travels. You have an idea and want it built.
    - **`/prototype`** to answer the question with throwaway code,
    - **`/handoff`** back what you learned, and reference it from the original idea thread.
 3. **Prepare and execute the build.** `/implement-spec` is the recommended implementation entry for planned features, including a graph with only one ticket.
-   - **Spec or tickets missing** → **`/to-spec`**, then **`/to-tickets`** as needed. Keep the planning thread intact, approve the seams and slices, and use actual blocking relationships.
+   - **Spec missing or incomplete** → **`/to-spec`** with the original decisions. Keep each deliverable and its acceptance criteria visible when confirming test boundaries.
+   - **Spec ready, tickets missing or incomplete** → **`/to-tickets`** with the spec reference and existing tickets. The approval view maps each requirement to a check. A consumer using a shared product does not prove that product's independent promises.
    - **Spec and associated tickets ready** → **`/implement-spec <spec reference>`**. It reads the task graph, runs independent ready tickets in parallel worktrees, and merges results onto one integration branch. Skip another sizing or requirements interview.
    - **A tiny concrete behavior with no planning questions** → `tdd` directly remains enough.
 

@@ -121,8 +121,8 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | Product alignment through a story: 1 you tell, 2 the agent tells from the workspace. Revise together, confirm, then optionally draft a product SPEC or BACKLOG. Works before setup |
 | `/grill-with-docs` | The interview. Sharpens the idea, writes `GLOSSARY.md` and ADRs as you go |
-| `/to-spec` | Synthesises the conversation into a spec. No new questions |
-| `/to-tickets` | Cuts the spec into tracer-bullet tickets with blocking edges |
+| `/to-spec` | Records the agreed outcomes and acceptance criteria by deliverable, retaining requirement IDs |
+| `/to-tickets` | Shows which ticket checks each requirement before you approve the slices and dependencies |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
 | `/implement-spec` | Recommended build entry: ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, tracker close-out, and a Checks run ledger |
@@ -217,8 +217,8 @@ Type what you want. Because `tdd` is model-invoked, a well-behaved agent will wr
 Steps 1 to 3 happen in **one unbroken window**. Don't `/clear` or `/compact` until the tickets are written.
 
 1. **`/grill-with-docs`**. If a question needs running code, take *The prototype detour* and return with the decision.
-2. **`/to-spec`**. Confirm the seams and read the User Stories; missing stories now become missing features later.
-3. **`/to-tickets`**. Approve demoable vertical slices and blocking edges. The local tracker gets one file per ticket; other trackers use their configured issue conventions.
+2. **`/to-spec`**. Confirm the seams and check the requirements for every product, including failure cases and shared capabilities.
+3. **`/to-tickets`**. Review the mapping from those requirements to acceptance checks alongside the proposed slices and dependencies. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
 4. **`/implement-spec .scratch/<feature>/spec.md`** (or the parent spec issue). Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.
 5. Read the final evidence and **Checks run** record. Review, tracker close-out, and any PR readiness follow the quality loop and the project's existing approval requirements.
 

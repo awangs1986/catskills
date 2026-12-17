@@ -23,6 +23,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | An idea, and you don't want to think about process | Build lane, sized S, M or L: tiny clear behavior goes to `tdd`; planned work goes through grill → spec → tickets → `/implement-spec` |
 | Something broke, flaky, or slow | Fix lane, split on whether you already know the cause: `tdd` straight in, or the gated `diagnosing-bugs` loop |
 | A branch you want checked | `/code-review main`, and what to do with each axis of findings |
+| The plan dropped a deliverable | [to-spec](./to-spec.md) for an incomplete spec, or [to-tickets](./to-tickets.md) for missing ticket criteria, keeping the original references |
 | A prepared spec with tracked tickets, and you want parallel execution | [implement-spec](./implement-spec.md), after checking readiness, without another sizing interview; you start it |
 | You need the PR body for a change | [pr](./pr.md), a standalone writing step before setup, with the router's existing offer/confirmation gate |
 | You want to learn from the current or a recorded session | [retro](./retro.md), a standalone retrospective before setup; you start it and choose which proposed changes to make |

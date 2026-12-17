@@ -55,6 +55,8 @@ For these three cards, make the examples carry the context a beginner needs: `/i
 
 Use observable tells: spec work advances newly unblocked tickets, validates the integration branch, and ends with accepted tracker close-out and actual check evidence; PR writing shows evidence or labels it missing without inventing a run; a retrospective ties ranked candidates to session evidence and pauses for the user's choice. Treat closing tickets with a known FAIL, claiming unrun checks, `pr` merging the branch, or `/retro` silently installing hooks as broken guidance. Reconcile these tells with the selected current source before writing them, especially when describing an older installed version.
 
+When the installed planning skills support it, explain how to spot missing scope. `to-spec` records agreed outcomes by deliverable. `to-tickets` shows which acceptance check covers each outcome before approval. A working client alone can leave a reusable product untested. Direct a gap to the first incomplete step and preserve existing work.
+
 ## 3. Validate and build
 
 1. Read [template.html](template.html). Keep its layout and renderer; supply content, not a replacement interface.

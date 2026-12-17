@@ -24,7 +24,7 @@ You invoke this by typing `/ask-matt`; the agent won't reach for it on its own.
 
 The router names skills; it does not install them. Everything it points at has to be installed for the recommendation to be actionable, and it only knows the promoted skills in this repo.
 
-The tracker-dependent routes (triage, `to-spec`, `to-tickets`, `implement-spec`, `implement-spec`) assume [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has already configured an issue tracker in the repo. PR-body writing and session retrospectives can stand alone before that setup.
+The tracker-dependent routes (triage, `to-spec`, `to-tickets`, `implement-spec`) assume [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has already configured an issue tracker in the repo. PR-body writing and session retrospectives can stand alone before that setup.
 
 ## Flows, not skills
 
@@ -38,6 +38,8 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 
 | Prepared work or session | Route boundary |
 | --- | --- |
+| An agreed deliverable is missing from the spec | [to-spec](./to-spec.md) with the original decisions |
+| A spec promise has no ticket acceptance check | [to-tickets](./to-tickets.md) with the spec and existing tickets to review the gap |
 | A spec and its associated tickets are ready | [implement-spec](./implement-spec.md) orchestrates the graph on one integration branch with its own integration checks and close-out |
 | A change needs a PR body | [pr](./pr.md) writes the visual summary, evidence, and merge impact; publication and merge follow existing task authorization |
 | The current or a supplied session deserves reflection | [retro](./retro.md) ranks environment-improvement candidates for you to choose. Repair a live failure through the bug flow first unless you choose another order |

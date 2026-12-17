@@ -21,7 +21,9 @@ Type `/verify`, or the agent reaches for it automatically when a task fits. `imp
 
 ## Prerequisites
 
-It boots the app the way `docs/agents/feedback-loops.md` says, and drives a web UI with whatever browser that file names. Without the file it falls back to the package scripts and says so; [setup-feedback-loops](setup-feedback-loops.md) is what writes it. It needs the acceptance criteria to walk: every ticket in the supplied scope and the associated spec. The recommended implementation route supplies the integration scope; a standalone run can cover a smaller ticket or feature.
+It boots the app the way `docs/agents/feedback-loops.md` says and drives a web UI with the browser that file names. Without the file it falls back to the package scripts and says so. [setup-feedback-loops](setup-feedback-loops.md) writes the file.
+
+It checks the ticket criteria and the original spec requirements and stories in scope, retaining IDs with the evidence. A shared service may need an independent caller to exercise a promise that no application demo would reveal. A standalone run can cover a smaller ticket or feature.
 
 ## Evidence
 

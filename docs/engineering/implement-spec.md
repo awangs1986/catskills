@@ -28,6 +28,8 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 ## One integration branch, one quality loop
 
+Before workers start, the agent checks the spec against the actual ticket criteria, including older tickets without requirement IDs. If the plan misses a promised outcome, it points to that gap and proposes focused corrections for [to-tickets](./to-tickets.md). When you explicitly request a subset, the other outcomes remain visible and the unfinished parent stays open.
+
 Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh from the integration tip before handing work back. Successfully integrated ticket work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
 
 After integration, the orchestrator runs typecheck and the full suite, then [verify](./verify.md) against the spec, every ticket's criteria, and any `test-cases.md`; then [test-audit](./test-audit.md); then [code-review](./code-review.md), whose conditional security review also applies. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
@@ -58,6 +60,7 @@ The orchestrator computes progress from recorded integration commits as well as 
 
 ## It's working if
 
+- You can follow each product's requirements from ticket checks to evidence or a named outstanding item. Closing references cover only accepted work.
 - Independent ready tickets use separate worktrees and run concurrently when workers are available.
 - Newly integrated blockers unlock dependent tickets without restarting the coordinator.
 - The integrated result has verification evidence, readable Claims, and a review of its latest commits.

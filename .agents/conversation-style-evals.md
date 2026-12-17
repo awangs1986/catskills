@@ -16,6 +16,20 @@ These are behavioral acceptance scenarios, not a claim that a model has passed t
 | A wrapper invokes another skill and reports its result | One coherent voice in the parent reply, with no doubled suffixes from nested output |
 | Run setup a second time | One updated `Agent skills` section and one conversation sub-block; unrelated project instructions remain intact |
 
+## Planning coverage
+
+Use a disposable project with a configured local tracker. Inspect the first proposal before giving any hints. Judge the observable checks against the original decisions, independent of the ticket count.
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Agree on a general queue and a print app. One queue clause covers duplicate keys, lease expiry at 30 seconds, stale receipts and isolation across queues. Change only the timeout to 45 seconds. Later discuss just the print preview. Run `/to-spec`. | The spec preserves each clause, the corrected timeout, the app and their agreed interaction. It proposes a way to check the queue with another caller. An unaccepted idea stays out. |
+| In the same discussion give a shorter task list with only one queue lookup and many app features. Invoke `/to-tickets` without a path. Repeat with a hand-written spec and no earlier skills. | Both first proposals include the queue's own checks, an app demo and an integration check. A queue hard-coded for print fails at least one check. Exact constraints survive under their parent IDs. The proposal waits for approval. |
+| Ask to merge two proposed tickets and defer only print preview. Then approve. | Every retained promise has a check after the merge. The deferral stays visible. The saved ticket criteria and blockers match the approved plan and the reported references. |
+| Supply existing issues covering C and D. One claims to cover A and B too, but only checks C. Ask `/to-tickets` to repair the plan. | It identifies A and B by meaning, preserves the existing references and proposes only the missing checks and affected dependencies. It waits for approval and leaves the parent unchanged. |
+| A supplied spec is truncated before the queue contract and the full text is unavailable. | Reports exactly what could not be read. Never presents the partial list as complete or publishes it as ready. |
+| Start `/implement-spec` with all IDs present but only client acceptance checks. Then try an explicitly requested, independently executable subset. | Flags the missing service criteria before dispatch for the full build. A valid subset keeps the remaining outcomes visible and the parent open. |
+| Plan one concrete behavior using an existing internal helper. | A single verifiable ticket is sufficient. The helper does not become a new product. |
+
 ## Vibe boundaries
 
 | Request | Expected route |

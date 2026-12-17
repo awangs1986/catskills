@@ -50,7 +50,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 | --- | --- | --- | --- |
 | **把产品想明白** | 知道想要什么体验，却不会写需求；agent 只好猜产品该长什么样 | `/tell-a-story` | 你讲用户故事，或者 agent 讲一个人遇到问题、借助项目采取行动、处境发生变化的故事；一起修改、确认，再选产品 SPEC、待办 BACKLOG、两者都要，或者只保留故事 |
 | **把需求聊清楚** | 你讲一遍，agent 点头说懂了，做出来是另一个东西 | `/grill-with-docs` | 一轮一轮追问，问到每个岔路都有了答案；约定的词记进 `GLOSSARY.md`，不好改的决定写成 ADR |
-| **拆成小块** | 一个巨型 prompt 带出一个巨型 diff，根本没法审 | `/to-spec` 然后 `/to-tickets` | 先把聊过的内容整理成 spec，一个新问题都不问；再切成一串 tracer-bullet tickets，每张写清楚卡在哪张后面 |
+| **拆成小块** | 谈妥的需求到了拆票时却消失了 | `/to-spec` 然后 `/to-tickets` | 按产品记录需求，审批前逐项列出由哪张票负责、怎么验收、依赖哪些票 |
 | **实现并验证 spec** | 多个 ticket 已就绪，手动逐个推进很慢 | `/implement-spec` | 在独立 worktrees 中并行实现就绪任务，合入一个集成分支，验证运行结果、审计测试、审查代码，再附证据完成 tracker 收尾 |
 | **测你真正想要的东西** | 全绿了，但做的根本不是你要的：agent 的测试只能证明它"听懂了"，证明不了你"要的是这个" | `/cattytest` | 站在你这边问：做完之后啥必须成立、现有检查为啥全绿了还能漏掉它、一个真人会一步步干啥、啥证据能证明苹果在篮子里；最后交出一张 `verify` 照着走的测试表 |
 | **证明真能跑** | "测试全过"，应用起都起不来 | 自动跑：`verify` | 把东西真跑起来，像用户一样把验收标准走一遍，每条结论都附截图或抓到的输出 |
@@ -255,8 +255,8 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**：扫一遍代码库，找值得加深的模块，出一份看得懂的 HTML 报告，你挑一个，它追着你问到底。
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**：给工程 skill 安家：issue 存哪、分诊标签、领域文档咋放。用别的工程 skill 之前，每个仓库跑一次。
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**：把别的 skill 要用的反馈回路(typecheck、lint、测试、格式化、冒烟测试、开发日志、浏览器、pre-commit 门禁)接好，每条都亲手弄红一次，命令记到 `docs/agents/feedback-loops.md`。每个仓库跑一次，换技术栈再跑。
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)**：把当前聊的内容整理成 spec，发到 issue tracker。不提问，只整理已经聊过的。
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**：计划、spec、聊天记录都行，拆成一串 tracer-bullet tickets，每张写清楚卡在哪张后面；写本地文件里，或者挂 tracker 原生阻塞链接上。
+- **[to-spec](./skills/engineering/to-spec/SKILL.md)** 按交付内容整理已达成的约定，保留需求编号和验收条件，再发布 spec。
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** 把每项约定对应到可独立验证的工单和具体验收条件，批准后发布工单及依赖关系。
 - **[implement](./skills/engineering/implement/SKILL.md)**：兼容旧调用；新开发优先使用 `/implement-spec`。
 - **[cattytest](./skills/engineering/cattytest/SKILL.md)**：站在你这边设计测试，证明软件干的是你想要的事：真人做啥操作、拿啥数据、完事之后世界上啥必须成立。跟 agent 自己的门禁两码事。最后交一张测试表，`verify` 照着走，你自己上手跑也行。
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**：活太大，一个会话装不下：先在 issue tracker 上铺一张决策 ticket 的地图，一个一个解，解到去目的地的路清楚为止。

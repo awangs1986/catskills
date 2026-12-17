@@ -12,7 +12,7 @@ You observe. You do not fix. A failure here is a red test waiting to be written 
 ## Read first
 
 - `docs/agents/feedback-loops.md`: how to boot, where the logs land, whether a browser is wired. Missing? Fall back to the package scripts and say in the report that the user should run `/setup-feedback-loops`.
-- The **acceptance criteria** of every ticket in scope and the **user stories** of the associated spec. When `implement-spec` calls you on the integration branch, it supplies this scope; standalone, take the path or issue from the argument, or ask which.
+- The acceptance criteria of every ticket in scope and the associated spec's requirements and user stories. Include technical promises even when a ticket left them out. Keep source IDs with the verdicts and combine only checks that prove the same thing. Use the scope supplied by `implement-spec` or the standalone argument, or ask which.
 - A `test-cases.md` in scope (written by the "cattytest" skill): its rows marked `verify` are the criteria in executable form, with the steps, data and evidence already decided. Walk those rows as written, on top of the bare criteria; report the ones marked `by hand` as *for the user* rather than skipping them silently.
 - `CONTEXT.md`, so the report speaks the project's language.
 
@@ -30,7 +30,7 @@ If it does not boot, that is finding number one. Stop and report; nothing else i
 
 ### 2. Walk
 
-One criterion at a time, **as the actor in the user story**, through the interface the actor would use. Never through the code.
+Walk one criterion at a time through the actor's public interface. For a reusable capability use a representative caller or fixture that can exercise it independently of the first application. Inspect observed results, never infer them from the code.
 
 | Surface | Drive it with | Capture |
 | --- | --- | --- |

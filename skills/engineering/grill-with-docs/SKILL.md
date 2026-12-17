@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Invoke the "grilling" skill and then the "domain-modeling" skill.
 
+For a build, use the interview's existing shared-understanding check to hand off the whole agreement. Group promised outcomes by product, including any reusable capability and its first application. Give each independently checkable promise a short, stable ID (reuse supplied IDs). Preserve exact limits, failure behavior and exclusions from earlier rounds. Apply corrections only to the decisions they change.
+
+Show that concise recap in the conversation for the existing confirmation. Keep open decisions and explicit deferrals separate. The recap travels into planning even when a decision merits neither a glossary entry nor an ADR.
+
 <!-- cat-skills:conversation:start -->
 ## Conversation style
 

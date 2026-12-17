@@ -31,6 +31,8 @@ Chapters follow the workflow: start here, picture the product when that route is
 
 The picker separates five easy-to-confuse requests: align the product experience, design acceptance cases, run those cases, audit the existing tests, and research an external fact. It never recommends an unavailable command. A partial installation produces a smaller guide rather than invented cards.
 
+With the current planning skills installed, the guide shows how to follow a promise from [to-spec](../engineering/to-spec.md) to a specific check in [to-tickets](../engineering/to-tickets.md). A successful app demo can leave a shared service's own behavior unchecked.
+
 The selected current files also determine these three routes when installed. Each must have a card and a reachable picker result, with a usable example and the right invocation label:
 
 | Your need | What the guide explains |
