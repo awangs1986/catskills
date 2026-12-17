@@ -64,6 +64,10 @@ Where even the batches can't stay green alone, they share an integration branch 
 
 Yes. Give them the complete file. They can quote limits, use the recorded baseline and trace each check to a commitment ID without opening the original chat. The implementation route and fallback go in separate notes. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
 
+**Will a prohibition survive if I put it under exclusions?**
+
+Yes. A promise that preview never sends a message requires an observation of zero sends. A decision to defer export creates no export ticket. A question about duplicate names stays open until decided.
+
 **Why did I get a whole set of tickets for the app and just one vague line for the service behind it?**
 
 A demo of the app can succeed even if the service works only for that app. When both are deliverables, the breakdown must show how to check the service with another caller. For example, a print app can submit a job successfully while a queue sends duplicate jobs or accepts expired receipts. The queue's own checks expose those failures. The integration check still matters.

@@ -49,6 +49,14 @@ No. Start with the original discussion. Give the resulting plan directly to `/to
 
 Use the probe and fallback in the plan. Explain a change of approach on the affected ticket. Changing agreed behavior, extending scope or dropping promised compatibility needs your decision. The implementation still honors the project's approval rules.
 
+**How does the plan handle something I said to leave out?**
+
+| What you decided | Where it goes |
+| --- | --- |
+| Preview must never send a message | A commitment with a check that no send occurred |
+| Export is deferred to a later release | Excluded work, with the reason if known |
+| You still need to decide how to handle duplicate names | An open question identifying the affected work |
+
 **Can the plan keep a reusable service from disappearing behind its first client?**
 
 Each gets its own outcomes and independent checks when both are in scope. Their integration has its own check too. The ticket proposal shows where each ID lands.

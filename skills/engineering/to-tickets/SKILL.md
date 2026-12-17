@@ -22,7 +22,7 @@ For a technical plan, use **Commitments** as the checklist. Keep IDs, exact qual
 
 Check what each cited source actually supports. If a row calls itself a design choice, extends a limit beyond the quote or settles an open question, flag the discrepancy. Keep the supported part and put the disputed part outside ready criteria. A plan's wording cannot turn a suggestion into user approval. Gaps in one row do not block unrelated drafts.
 
-Read the whole file for binding details outside the table, especially compatibility, exclusions, integration and explicit approvals. Cite their section when a local ID is needed. Preserve the distinction between an explicit exclusion, an open question and an untested case. Carry exclusions and open questions into the proposal with their original scope.
+Read the whole file for binding details outside the table, especially compatibility, prohibitions, integration and explicit approvals. Cite their section when a local ID is needed. A forbidden effect belongs in the acceptance criteria of every affected slice, even if listed under Excluded. Check that it never occurs. Reserve Excluded for work intentionally omitted and Open for unsettled decisions. Never list a required negative check as outside acceptance in the summary.
 
 Build a short checklist from the sources **before** generating tickets. Group by independently promised product or capability, plus any agreed interaction between them. Capture contracts, limits, negative cases and failure behavior as well as user stories. Reuse requirement IDs. Give unnumbered promises local IDs and split compound items into checkable parts (`R6.1`, `R6.2`) with their source section. Do this even for specs without a requirements list.
 
