@@ -15,7 +15,7 @@ Read the configured tracker instructions (usually `docs/agents/issue-tracker.md`
 3. Match the change, release, branch and approved ticket IDs or acceptance criteria. Prefer the matching active execution plan from `/to-plan`. If there is no matching plan, a current `spec.md` or tracker spec for the same work also works. A plan needs no conversion, parent issue, separate spec or user stories. Ignore delivered or superseded sources. Keep unresolved draft items out of dispatch.
 4. Use a single clear match immediately. If several changes still fit or active sources disagree on the work, show their paths or IDs and ask only which governs. Never choose by timestamp or combine unrelated ticket sets.
 
-Read **all** associated execution tickets, including blocked and already integrated work. Use sibling `issues/` files for the local tracker or the configured tracker's links and references. Carry forward confirmed test boundaries and prior approvals. Before dispatch, name the chosen source, ticket scope and initial blockers briefly. No routine reconfirmation is needed.
+Read **all** associated execution tickets, including blocked and already integrated work. Use sibling `issues/` files for the local tracker or the configured tracker's links and references. Pass the reviewed blockers and test boundaries to workers. Preserve the distinction between user-confirmed and agent-selected boundaries. Resolve routine technical choices against the plan and code without asking for another review. Honor explicit approval requirements. Before dispatch, name the chosen source, ticket scope and initial blockers briefly.
 
 If a prerequisite is missing, name just the missing step. Use `/to-plan` for an absent source, `/setup-matt-pocock-skills` for missing tracker configuration, or `/to-tickets <source>` to prepare or approve tickets. Never treat discovery as permission to publish tickets or implement an unapproved draft.
 
@@ -43,7 +43,7 @@ Give workers the current plan reference, relevant IDs, tickets, research notes a
    - starts from the current integration branch tip, preserving existing work and the project's approval rules for destructive git operations;
    - claims its ticket using the tracker's in-progress convention;
    - may adapt the proposed implementation to the code or probe results. Record the change and reason on the affected ticket. Get agreement before changing behavior, scope, promised compatibility or an explicit constraint. Carry forward existing approvals and respect project gates.
-   - invokes the "tdd" skill to build the ticket at agreed seams, runs typechecking and single-file tests regularly, and reads `docs/agents/feedback-loops.md` when present for commands and timings;
+   - invokes the "tdd" skill at the ticket's reviewed public boundaries, runs typechecking and single-file tests regularly, and reads `docs/agents/feedback-loops.md` when present for commands and timings;
    - merges the integration branch tip into its own branch before reporting done, with the commit and checks it actually ran. Formal ticket closure waits for final acceptance.
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Record the integration commit against the ticket. Only successfully integrated work unlocks its dependents; use that recorded progress to resume an interrupted run.

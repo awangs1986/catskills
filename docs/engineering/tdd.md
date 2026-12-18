@@ -2,7 +2,7 @@
 
 `tdd` builds a feature or fixes a bug test-first: one failing test, then just enough code to pass it, then the next behaviour. It carries the standards that make that loop produce tests worth keeping: what a good test is, where tests go, what mocks are for, and the three anti-patterns that make a suite worthless.
 
-It writes no test at a seam you have not agreed to first. It reuses explicit agreement on unchanged boundaries and asks before using a new one. Testing effort is finite, and this step spends it on the critical paths instead of on every edge case. `tdd` is also a **reference**, not a driver. It contains the rules of the loop, and something else (you, or [implement-spec](./implement-spec.md)) runs the [session](https://www.aihero.dev/ai-coding-dictionary/session) that applies them.
+For an approved ticket, the agent uses the public test boundaries reviewed during [ticket drafting](./to-tickets.md). A routine test choice stays with the agent. When you run TDD on its own, you still confirm any new boundary before testing.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -36,7 +36,7 @@ The skill rests on three terms.
 
 **Vertical slice.** Write one test at one seam, then the minimal implementation, then repeat. The first cycle is a **tracer bullet** that proves a single path end to end. The opposite is horizontal slicing: all the tests first, then all the code. Tests written in bulk verify *imagined* behaviour. They check the shape of things rather than what a user does, and they commit you to a test structure before you understand the implementation.
 
-**Pre-agreed seam.** A seam is the public boundary where a test observes behavior. [to-plan](./to-plan.md) distinguishes proposed boundaries from ones you have confirmed. You can agree on new boundaries during [ticket review](./to-tickets.md). TDD asks only about boundaries still unconfirmed before writing a test there.
+**Test seam.** A seam is the public boundary where a test observes behavior. [to-plan](./to-plan.md) distinguishes proposed boundaries from ones you have confirmed. [to-tickets](./to-tickets.md) reviews the proposals and records the selected interfaces. If an interface changes during implementation, the agent can use an equivalent one and document why. A binding change or explicit project approval still requires your decision.
 
 The three anti-patterns it is written to prevent:
 
@@ -56,7 +56,7 @@ Because the refactor step was removed and the description was not. The removal w
 
 **It asked me to choose a test seam and I had no idea which to pick.**
 
-This is the most-reported friction with the skill ([issue #607](https://github.com/mattpocock/skills/issues/607)). The prompt lists candidate seams by name only, with nothing about what each one catches or misses, so you are choosing between labels. There is no fix shipped yet. The practical workaround is to ask the agent for the trade-offs before answering: what does the component-level seam miss that the integration seam catches, and how much slower is it.
+Choosing between interface names without knowing what each proves is difficult ([issue #607](https://github.com/mattpocock/skills/issues/607)). With an approved ticket, the agent makes that technical choice. In a standalone session it explains the behavior the proposed boundary can demonstrate before asking for confirmation.
 
 **It wrote the implementation before the test, even though the skill says red first.**
 
@@ -80,7 +80,7 @@ No. Run against one ticket, it can propose work that belongs to a sibling ticket
 
 ## It's working if
 
-- It stops and names the seams it intends to test at, and waits, before any test file exists.
+- Approved tickets proceed at reviewed public boundaries without a second questionnaire. Standalone TDD asks before testing at an unconfirmed boundary.
 - One test appears, goes red, gets just enough code to pass, and only then does the next test appear, not a batch of tests followed by a batch of code.
 - Test names read as capabilities ("user can checkout with valid cart"), not as internals ("checkout calls paymentService.process").
 - Expected values in assertions are literals you can trace to the spec, not values recomputed the way the code computes them.
@@ -95,4 +95,4 @@ No. Run against one ticket, it can propose work that belongs to a sibling ticket
 grill-with-docs → to-plan → to-tickets → implement-spec → code-review → retro
 ```
 
-[to-tickets](./to-tickets.md) carries the agreed test seams forward, [implement-spec](./implement-spec.md) drives `tdd` per ticket, and [code-review](./code-review.md) checks afterwards that only the agreed seams were used, and owns the refactoring `tdd` no longer does. Its other neighbour is [codebase-design](./codebase-design.md), the shared source of the seam and deep-module vocabulary that `tdd` uses. You can also reach for it on its own, whenever there is a concrete behaviour to build and no full spec in play. When you are unsure which skill fits your situation, [ask-matt](./ask-matt.md) routes you.
+[to-tickets](./to-tickets.md) records the selected public boundaries. [implement-spec](./implement-spec.md) drives TDD for each ticket. [code-review](./code-review.md) checks the result against the agreement. [codebase-design](./codebase-design.md) explains seams and module depth. [ask-matt](./ask-matt.md) maps the whole collection.

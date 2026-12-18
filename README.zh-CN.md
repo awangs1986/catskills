@@ -50,7 +50,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 | --- | --- | --- | --- |
 | **把产品想明白** | 知道想要什么体验，却不会写需求；agent 只好猜产品该长什么样 | `/tell-a-story` | 你讲用户故事，或者 agent 讲一个人遇到问题、借助项目采取行动、处境发生变化的故事；一起修改、确认，再选产品 SPEC、待办 BACKLOG、两者都要，或者只保留故事 |
 | **把需求聊清楚** | 你讲一遍，agent 点头说懂了，做出来是另一个东西 | `/grill-with-docs` | 用例子、反例和范围限制问清什么算做对，可随时调整的技术细节交给 agent |
-| **拆成小块** | 拆票时漏掉了一整个产品 | `/to-plan` 然后 `/to-tickets` | 一份执行方案直接交接。审批前列出每个产品如何独立验收、怎样验证联动、哪些工作确实互相依赖 |
+| **拆成小块** | 拆票时漏掉了一整个产品 | `/to-plan` 然后 `/to-tickets` | agent 对照方案核查每个产品及联动的验收条件，修正依赖，选好测试边界。你只需决定是否按这个粒度发布 |
 | **实现并验证改动** | 多个 ticket 已就绪，手动逐个推进很慢 | `/implement-spec` | 在独立 worktrees 中并行实现就绪任务，合入一个集成分支，验证运行结果、审计测试、审查代码，再附证据完成 tracker 收尾 |
 | **测你真正想要的东西** | 全绿了，但做的根本不是你要的：agent 的测试只能证明它"听懂了"，证明不了你"要的是这个" | `/cattytest` | 站在你这边问：做完之后啥必须成立、现有检查为啥全绿了还能漏掉它、一个真人会一步步干啥、啥证据能证明苹果在篮子里；最后交出一张 `verify` 照着走的测试表 |
 | **证明真能跑** | "测试全过"，应用起都起不来 | 自动跑：`verify` | 把东西真跑起来，像用户一样把验收标准走一遍，每条结论都附截图或抓到的输出 |
@@ -260,7 +260,7 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**：把别的 skill 要用的反馈回路(typecheck、lint、测试、格式化、冒烟测试、开发日志、浏览器、pre-commit 门禁)接好，每条都亲手弄红一次，命令记到 `docs/agents/feedback-loops.md`。每个仓库跑一次，换技术栈再跑。
 - **[to-plan](./skills/engineering/to-plan/SKILL.md)** 把讨论、代码和测试整理成一份技术执行方案。新 agent 拿到这份文件，无需原对话和仓库就能起草工单。
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** 按需发布传统规格文档。
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** 把每项约定对应到可独立验证的工单和具体验收条件，批准后发布工单及依赖关系。
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** 对照方案复核工单，核实直接前置条件并选好测试边界。你只需决定是否按这个粒度发布。
 - **[implement](./skills/engineering/implement/SKILL.md)**：兼容旧调用；新开发优先使用 `/implement-spec`。
 - **[cattytest](./skills/engineering/cattytest/SKILL.md)**：站在你这边设计测试，证明软件干的是你想要的事：真人做啥操作、拿啥数据、完事之后世界上啥必须成立。跟 agent 自己的门禁两码事。最后交一张测试表，`verify` 照着走，你自己上手跑也行。
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**：活太大，一个会话装不下：先在 issue tracker 上铺一张决策 ticket 的地图，一个一个解，解到去目的地的路清楚为止。

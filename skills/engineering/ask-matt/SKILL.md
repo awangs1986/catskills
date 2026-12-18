@@ -23,7 +23,7 @@ The route most work travels. You have an idea and want it built.
    - **`/handoff`** back what you learned, and reference it from the original idea thread.
 3. **Prepare and execute the build.** `/implement-spec` is the recommended implementation entry for planned features, including a graph with only one ticket.
    - **Agreement ready, technical plan needed** → **`/to-plan`**. Use original decisions, current code and tests. The result is one self-contained plan for this change. No tracker setup or separate spec is needed.
-   - **Plan ready, tickets missing or incomplete** → **`/to-tickets <plan reference>`**. A fresh agent can draft from the file alone. Confirm test boundaries and review coverage and dependencies together before publication.
+   - **Plan ready, tickets missing or incomplete** → **`/to-tickets <plan reference>`**. A fresh agent can draft from the file alone. The agent checks design fidelity, blockers and test boundaries. The user can approve publication at the proposed ticket size in one answer.
    - **Run all approved tickets for one change** → **`/implement-spec`**. It can discover the active plan from tickets or project files, then fall back to a current spec. Pass through an explicit source. When several changes fit, help the user select one. Skip another planning interview.
    - **A tiny concrete behavior with no planning questions** → `tdd` directly remains enough.
 

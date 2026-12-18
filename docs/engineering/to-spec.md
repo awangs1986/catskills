@@ -35,7 +35,7 @@ The spec groups requirements by deliverable. A service, its first client and the
 
 Before publishing, `to-spec` checks the **seams** with you. These are the public interfaces where the results can be observed. It reuses your explicit confirmation when the boundaries are unchanged. A service may need its own check when a client could appear to work with just one hard-coded response.
 
-Other skills use those agreed seams later. [tdd](./tdd.md) works only at seams you agreed in advance. [code-review](./code-review.md) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
+[to-tickets](./to-tickets.md) preserves confirmed test boundaries and selects any additional public boundaries needed to demonstrate the agreed results. [tdd](./tdd.md) carries those choices into approved work. Any explicit project requirement for separate approval still applies.
 
 ## Common questions
 

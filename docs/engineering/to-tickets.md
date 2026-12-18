@@ -33,7 +33,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-The agent checks the plan's commitments and forbidden effects in both directions. Each promise needs an observable test on a ticket, and each proposed requirement needs a basis in the agreement. You review size, dependencies, coverage and any unconfirmed test boundaries together. The agent reads back the published tickets and reports gaps.
+After drafting, the agent rereads the original plan and checks the design, shared contracts, compatibility, exclusions and forbidden effects. Each promise needs an observable check, and each new requirement needs a source. The agent fixes the draft before showing it and repeats the review after edits and before publication.
 
 ## Blocking edges
 
@@ -44,7 +44,7 @@ The edges are the point of the artifact. They work in two ways, depending on the
 | Local markdown | Text in one file per ticket under `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered blockers-first | `/implement-spec` reads the edges and recorded integration progress |
 | A real tracker (GitHub, Linear) | Native blocking links, or sub-issues where the tracker has them | Any ticket whose blockers are done is on the **frontier** and can be grabbed |
 
-The edges live in the ticket either way. The tracker only decides whether anything can act on them in parallel. `to-tickets` produces the artifact; running it (one session at a time, or a fleet) is your job, not the skill's.
+The agent checks what each prerequisite actually supplies. If the preview can use a local file, it can proceed independently of the export service. If download needs a job ID and the job already requires export, download lists only the job as its direct blocker. The agent checks for cycles, missing dependencies and redundant links.
 
 ## The wide-refactor exception
 
@@ -59,6 +59,14 @@ One shape breaks the tracer-bullet rule. A **wide refactor** is a single mechani
 Where even the batches can't stay green alone, they share an integration branch and all block a final integrate-and-verify ticket. CI only has to be green at that ticket.
 
 ## Common questions
+
+**What do I have to decide?**
+
+For a ready breakdown, you decide whether to publish at the proposed ticket size. The dependency column explains what can run together. The agent handles the technical review. A preview alone needs no approval question and publishes nothing.
+
+**Who decides where to test?**
+
+The agent keeps confirmed boundaries and chooses public interfaces that can prove the remaining outcomes. For example, if a preview must never send mail, the check observes the preview and counts delivery attempts. A screenshot alone cannot establish zero sends. Each ticket records which boundaries you confirmed and which the agent selected. [tdd](./tdd.md) uses those choices during approved work. Explicit project approvals still apply.
 
 **Can someone draft the tickets with only my plan?**
 
@@ -80,7 +88,7 @@ Give it the plan and existing tickets. It compares promises with actual acceptan
 Group checks that tell one coherent story. A small planned change can have one ticket. `/implement-spec` accepts that ticket and its plan. For a tiny concrete behavior you can also use [tdd](./tdd.md) directly.
 
 **The tickets came out one per layer: all the schema in one, all the API in another.**
-This is the failure the vertical-slice rule is written against, and the skill still produces it sometimes. Catch it at the quiz step by asking one question per ticket: what can I demo when this is done? A ticket with no answer is a horizontal slice. Some people add a "demo path" line to each ticket for this reason, and report that it pushes the model toward vertical slices.
+Each ticket needs a result a caller can demonstrate. If a database-only ticket cannot show an outcome, the agent should group the necessary work into a small end-to-end change before asking about size.
 
 **On GitHub the tickets weren't created as sub-issues of the spec issue.**
 This is a known bug, and it is not fixed. It has been reported across a dozen runs and several models, [most fully in issue #554](https://github.com/mattpocock/skills/issues/554), and it is worse on Codex than on Claude. `gh` has supported this natively since v2.94: `gh issue create --parent <n>`, and `gh issue edit <parent> --add-sub-issue <n>` after the fact. Until the tracker template prefers those, the reliable fix is to add the parent links yourself after a run.
@@ -107,9 +115,9 @@ Type `/implement-spec <plan reference>`. It reads the prepared graph, dispatches
 - You can find the ticket number and observable check for each requirement, including clauses grouped together in the source.
 - The proposal includes blockers, explicit deferrals and any gaps before publication. The final references point to saved criteria.
 - The ticket at the top has no blockers and can be started immediately.
-- Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
+- The proposal asks at most one routine question about publishing at the proposed size. The saved tickets include direct blockers, the plan reference and test boundaries.
 - Each ticket reads like something a fresh session could finish without you in the room.
-- Prefactoring, where it found any, is at the front of the order rather than mixed into feature tickets.
+- A preferred order creates no extra blockers. Supporting refactors stay with the first slice that needs them unless they deliver a real prerequisite.
 
 ## Where it fits
 

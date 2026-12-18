@@ -122,7 +122,7 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `/tell-a-story` | Product alignment through a story: 1 you tell, 2 the agent tells from the workspace. Revise together, confirm, then optionally draft a product SPEC or BACKLOG. Works before setup |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
 | `/to-plan` | Writes one scoped plan with an adjustable route and binding checks for direct ticketing |
-| `/to-tickets` | Shows which ticket checks each requirement before you approve the slices and dependencies |
+| `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
 | `/implement-spec` | Recommended build entry: ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, tracker close-out, and a Checks run ledger |
@@ -182,7 +182,7 @@ An explicit command takes precedence. If the intention is still ambiguous, one c
 
 ## Lane 1: BUILD
 
-For planned changes the four steps are discussion, targeted alignment, one execution plan, then tickets. The original conversation is an input to `/to-plan`. The plan is enough for a fresh agent to run `/to-tickets` without repeating the interview or creating a spec. Review the proposed checks, real dependencies and test boundaries together. Only publication needs a tracker at this point.
+For planned changes the four steps are discussion, targeted alignment, one execution plan, then tickets. The original conversation is an input to `/to-plan`. The plan is enough for a fresh agent to run `/to-tickets` without repeating the interview or creating a spec. The agent reviews the draft against the plan, corrects dependencies and chooses public test boundaries. The one routine question is whether to publish at that ticket size. Only publication needs a tracker at this point.
 
 Delivery uses `/implement-spec` with the same plan and approved tickets. A worker may change a suggested method and explain why in its ticket. A change to accepted behavior, scope or compatibility needs agreement. Progress lives on tickets. Completed plans are history. Existing active specs still work when supplied.
 
@@ -223,13 +223,13 @@ Keep the discussion available through `/to-plan`. A fresh session can draft tick
 
 1. **`/grill-with-docs`**. If a question needs running code, take *The prototype detour* and return with the decision.
 2. **`/to-plan`**. Use the original decisions, code and tests. Save one plan with stable commitments, an adjustable route, likely failure cases and verification steps. It expires on delivery or supersession.
-3. **`/to-tickets`**. Review the mapping from those requirements to acceptance checks alongside the proposed slices and dependencies. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
+3. **`/to-tickets`**. The agent checks each slice against the plan and fixes technical gaps. Decide whether the ticket size works for publication. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
 4. **`/implement-spec .scratch/<feature>/plan.md`**. Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.
 5. Read the final evidence and **Checks run** record. Review, tracker close-out, and any PR readiness follow the quality loop and the project's existing approval requirements.
 
 ### The integrated quality loop
 
-Inside `/implement-spec`: workers drive `tdd` at agreed seams and run fast checks. After integration, the orchestrator runs typecheck and the full suite, then `verify` against the plan, every ticket, and any `test-cases.md`; then `test-audit`; then `code-review` with conditional security review. FAILs, mutation survivors, uncovered criteria, and review findings go back through a red-test repair loop and the affected checks are repeated on the latest integration tip.
+Inside `/implement-spec`: workers drive `tdd` at the reviewed ticket boundaries and run fast checks. After integration, the orchestrator runs typecheck and the full suite, then `verify` against the plan, every ticket, and any `test-cases.md`; then `test-audit`; then `code-review` with conditional security review. FAILs, mutation survivors, uncovered criteria, and review findings go back through a red-test repair loop and the affected checks are repeated on the latest integration tip.
 
 **Read the Claims list.** Code and tests can agree on the same wrong business rule. Flag a disputed claim so the commitment is corrected before repair. Unverifiable and by-hand cases remain visible to you. The tracker closes only accepted work, with the integration commit and checks recorded; a PR-backed tracker uses closing references and marks the draft ready. Publication and merge follow existing authorization.
 

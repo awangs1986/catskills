@@ -19,9 +19,10 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+Before writing a test, identify the public boundary and the behavior it must prove. Honor explicit project or user approval requirements and reuse unchanged confirmations.
 
-Carry forward explicit confirmation of unchanged boundaries from the plan discussion or ticket review. A proposed boundary still needs confirmation. Ask which public interface to test only for missing or changed boundaries.
+- **Working from an approved ticket:** use its reviewed boundaries, including agent-selected ones. If a boundary is missing or unsuitable, use the plan and code to choose the smallest public interface that proves the same outcome. Record the choice and reason on the ticket. Do not ask the user to choose among equivalent technical options or describe your own selection as user-confirmed. A change to a binding requirement or a specifically mandated boundary still needs agreement.
+- **Standalone TDD:** retain the existing confirmation step for a new or changed boundary. Reuse any prior explicit agreement. Explain what the proposed interface proves before asking.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), invoke the "codebase-design" skill for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 

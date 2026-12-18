@@ -38,7 +38,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
 | `to-plan` | kit | Turn the agreed change and current code into one self-contained execution plan for direct ticketing, before tracker setup |
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
-| `to-tickets` | kit | Turn the supplied plan directly into verifiable slices and real dependencies, then publish after approval |
+| `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |
 | `verify` | kit | Walk already-agreed criteria against the running product and collect evidence |
 | `vibe` | kit | Find the next command, resume in-flight work, or learn the first-run sequence |

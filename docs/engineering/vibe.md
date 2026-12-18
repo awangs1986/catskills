@@ -24,7 +24,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | Something broke, flaky, or slow | Fix lane, split on whether you already know the cause: `tdd` straight in, or the gated `diagnosing-bugs` loop |
 | A branch you want checked | `/code-review main`, and what to do with each axis of findings |
 | The outcome is clear and needs a technical route | [to-plan](./to-plan.md) using the discussion and code, even without tracker setup |
-| A plan is ready for ticket drafting | [to-tickets](./to-tickets.md) with the file, even in a fresh session |
+| A plan is ready for ticket drafting | [to-tickets](./to-tickets.md) with the file, even in a fresh session. The agent reviews the plan, dependencies and test boundaries. You decide whether to publish at the proposed size |
 | A product is missing | Repair the plan from original decisions with `/to-plan` or repair incomplete ticket checks with `/to-tickets` |
 | You want to execute every approved ticket for one change | [implement-spec](./implement-spec.md) can find the plan or current spec. Supply a path if several changes fit. You start it once |
 | You need the PR body for a change | [pr](./pr.md), a standalone writing step before setup, with the router's existing offer/confirmation gate |

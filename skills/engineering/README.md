@@ -19,7 +19,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[setup-feedback-loops](./setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
 - **[to-plan](./to-plan/SKILL.md)** turns a discussion, code and tests into one plan a fresh agent can use to draft tickets without the original chat or repository.
 - **[to-spec](./to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
-- **[to-tickets](./to-tickets/SKILL.md)** maps each commitment directly to a verifiable ticket criterion and publishes the breakdown only after approval.
+- **[to-tickets](./to-tickets/SKILL.md)** checks the draft against the plan, resolves dependencies and selects public test boundaries before asking whether to publish at that ticket size.
 - **[implement](./implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.
 - **[cattytest](./cattytest/SKILL.md)**: Design the test cases that prove the software did what you wanted, from your side of the screen: what a person does, with what data, and what must be true in the world afterwards. Not the agent's gates. Ends in a test-cases sheet `verify` walks and you can run by hand.
 - **[wayfinder](./wayfinder/SKILL.md)**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.

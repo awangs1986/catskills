@@ -33,6 +33,8 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 Before dispatch, the agent checks each commitment and forbidden effect against the actual ticket criteria for each affected path. A missing product or weak check goes back to [to-tickets](./to-tickets.md) for a targeted correction. An explicitly scoped subset keeps other work visible and any unfinished parent open.
 
+Workers use the reviewed boundaries recorded in each approved ticket. User confirmations and agent selections remain distinct. Routine technical decisions stay with the worker. Any explicit approval required by the project still applies.
+
 Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh from the integration tip before handing work back. Successfully integrated ticket work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
 
 After integration, the orchestrator runs typecheck and the full suite, then [verify](./verify.md) against the plan, every ticket's criteria, and any `test-cases.md`; then [test-audit](./test-audit.md); then [code-review](./code-review.md), whose conditional security review also applies. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
