@@ -37,7 +37,7 @@ The selected current files also determine these three routes when installed. Eac
 
 | Your need | What the guide explains |
 | --- | --- |
-| Build from a plan | [implement-spec](../engineering/implement-spec.md) accepts the same plan and approved tickets with the configured tracker. Integrated verification, test audit and review precede close-out |
+| Run all approved tickets | [implement-spec](../engineering/implement-spec.md) finds the active plan or spec for the change. One invocation covers newly unblocked work, verification, test audit and review |
 | Write the PR body | [pr](../engineering/pr.md) is model- or user-reachable. It writes a visual summary, before/after evidence, reversibility, and the scope of impact. Writing it does not itself create, publish, or merge the PR |
 | Learn from a coding session | [retro](../engineering/retro.md) is user-invoked. It reads the current or specified session and ranks environment-improvement candidates for you to choose; live bug repair has its own Fix route |
 

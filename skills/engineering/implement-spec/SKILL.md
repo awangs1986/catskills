@@ -1,16 +1,27 @@
 ---
 name: implement-spec
-description: "Build from a scoped execution plan or existing spec and approved tickets, then verify, audit and review the integrated result."
+description: "Find the current plan or spec, implement all its approved tickets in dependency order, then verify, audit and review the result."
 disable-model-invocation: true
 ---
 
-Use the current execution plan and approved tickets directly. Accept a plan path, an inline plan or a reference from a ticket. A current explicit spec also works. A plan needs no conversion, spec file, parent issue or separate user stories. A single ticket is valid.
+Run all approved tickets for one change unless the user limits the scope. A single ticket is valid. One invocation covers the entire graph, including work that becomes ready later.
 
-If the plan is missing, look for its reference in the discussion and tickets before pointing the human to `/to-plan`. For a plan without approved tickets, point to `/to-tickets <plan reference>`. Preserve agreed requirements. A tiny, concrete behavior can use `tdd` directly.
+## Find the source and tickets
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Read the configured tracker instructions (usually `docs/agents/issue-tracker.md`). Resolve the source before changing files, branches or ticket status.
 
-Implement the current change on a single **integration branch** unless the user explicitly limits this run. Apply the steps below to the requested scope and respect its blockers. Resolve accepted work using the tracker's conventions.
+1. Honor an explicit plan or spec, including an inline document, file path or tracker reference. If a named source cannot be read, report that gap. Never silently switch to another change.
+2. With no source argument, follow the current discussion and ticket references. For local `.scratch/<change>/issues/` tickets, look beside the directory for `.scratch/<change>/plan.md`. Check the project's plan convention, including matching files in `docs/plans/` or a root `plan.md`. In a fresh session, include hidden `.scratch/*/plan.md` files even if Git ignores them.
+3. Match the change, release, branch and approved ticket IDs or acceptance criteria. Prefer the matching active execution plan from `/to-plan`. If there is no matching plan, a current `spec.md` or tracker spec for the same work also works. A plan needs no conversion, parent issue, separate spec or user stories. Ignore delivered or superseded sources. Keep unresolved draft items out of dispatch.
+4. Use a single clear match immediately. If several changes still fit or active sources disagree on the work, show their paths or IDs and ask only which governs. Never choose by timestamp or combine unrelated ticket sets.
+
+Read **all** associated execution tickets, including blocked and already integrated work. Use sibling `issues/` files for the local tracker or the configured tracker's links and references. Carry forward confirmed test boundaries and prior approvals. Before dispatch, name the chosen source, ticket scope and initial blockers briefly. No routine reconfirmation is needed.
+
+If a prerequisite is missing, name just the missing step. Use `/to-plan` for an absent source, `/setup-matt-pocock-skills` for missing tracker configuration, or `/to-tickets <source>` to prepare or approve tickets. Never treat discovery as permission to publish tickets or implement an unapproved draft.
+
+## Execute the graph
+
+Implement the current change on a single **integration branch**. Apply the steps below to the requested scope and respect its blockers. Resolve accepted work using the tracker's conventions.
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
@@ -37,7 +48,7 @@ Give workers the current plan reference, relevant IDs, tickets, research notes a
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Record the integration commit against the ticket. Only successfully integrated work unlocks its dependents; use that recorded progress to resume an interrupted run.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+6. Repeat steps 4 and 5 as each integration unlocks more work. Continue through the last approved ticket without waiting for a command per ticket. When work remains but none can advance, report the blocked IDs and the missing prerequisite or dependency cycle. Keep completed work and resume from recorded progress.
 
 7. Once all tickets are integrated, run the quality loop on the integration branch:
    - Run the final typecheck and full test suite using the project's configured commands.

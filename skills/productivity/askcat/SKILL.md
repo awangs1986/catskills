@@ -46,7 +46,7 @@ When present in the inventory, explain these boundaries in the picker instead of
 | Research a library, API, or external fact | `research` |
 | Turn agreed intent into a technical plan | `to-plan` writes one self-contained plan grounded in the code and tests. No tracker needed. Separate binding outcomes from the adaptable route |
 | Split a plan directly into tickets | `to-tickets` takes the plan alone. Check coverage and dependencies before approval and publication |
-| Build an active plan or existing spec | `implement-spec` needs the source, approved tickets and tracker. Ready work runs in parallel. Integrated verification, audit and review precede close-out |
+| Run every approved ticket for one change | `implement-spec` can find the active plan or current spec from the tracker and project files. Start it once. Ready work runs in parallel and newly unblocked tickets follow automatically. Verification, audit and review precede close-out |
 | Write the PR body for an existing change | `pr`: model- or user-invoked, writes a visual summary, before/after evidence, door and blast radius. Writing the body does not itself create, publish, or merge a PR |
 | Reflect on a session to improve the agent's environment | `retro`: user-invoked, reads the current or supplied session and presents candidates by severity. The user chooses changes; a request to repair a live bug belongs in Fix |
 | Recover a dead session rather than refocus a live one | `takeover`, distinct from `refocus` and `handoff` |

@@ -24,7 +24,7 @@ The route most work travels. You have an idea and want it built.
 3. **Prepare and execute the build.** `/implement-spec` is the recommended implementation entry for planned features, including a graph with only one ticket.
    - **Agreement ready, technical plan needed** → **`/to-plan`**. Use original decisions, current code and tests. The result is one self-contained plan for this change. No tracker setup or separate spec is needed.
    - **Plan ready, tickets missing or incomplete** → **`/to-tickets <plan reference>`**. A fresh agent can draft from the file alone. Confirm test boundaries and review coverage and dependencies together before publication.
-   - **Current plan and approved tickets ready** → **`/implement-spec <plan reference>`**. Preserve existing spec references when supplied. Skip another sizing or requirements interview. Execute the graph on one integration branch.
+   - **Run all approved tickets for one change** → **`/implement-spec`**. It can discover the active plan from tickets or project files, then fall back to a current spec. Pass through an explicit source. When several changes fit, help the user select one. Skip another planning interview.
    - **A tiny concrete behavior with no planning questions** → `tdd` directly remains enough.
 
    Workers use `tdd` and fast checks. The integrated result goes through typecheck and the full suite → `verify` → `test-audit` → `code-review` with conditional security review. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs; checks repeat on the latest integration tip. The user reads the evidence and Claims. Accepted work closes through the tracker with a final Checks run record. Read the current source for its exact contract.

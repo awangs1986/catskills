@@ -101,7 +101,7 @@ Write down every place the agent did the "broken if" thing. That list is the fir
 `/implement-spec` is the recommended implementation entry point after `/to-plan` and `/to-tickets`, for a one-ticket graph as well as a large one. It runs ready tickets in parallel worktrees, integrates them on one branch, then runs the fork's quality loop: typecheck and tests → `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. `/pr` shapes a requested PR body. `/retro` is a shipped user command for session reflection.
 | Already chosen work | Dispatcher behavior |
 | --- | --- |
-| Execute a current plan or existing spec and its associated tickets | Check the configured tracker and readiness, then name `/implement-spec <plan reference>`. Skip sizing and a new planning interview. Its implementers use `tdd`, advance newly ready tickets, and close out through integration review and the tracker |
+| Run all approved tickets for a change | Recommend `/implement-spec` when one change matches. It can find the plan beside the local ticket directory or through the tracker. Retain a supplied plan or spec reference. Skip sizing and a new planning interview |
 | Write a PR body for a change | Route to `pr` before setup. The output is a visual summary, evidence, and merge impact; publication and merging follow existing authorization. Keep the dispatcher's offer/confirmation gate |
 | Reflect on a current or specified session | Name `/retro` before setup, preserving the record. It presents environment-improvement candidates for the user to choose |
 | Repair a recurring live failure | Use Fix first; put `/retro` afterward when the user also wants prevention, or follow the user's explicit order |
@@ -444,7 +444,7 @@ Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-plan`
 | Describe the product I want, or hear what using this workspace would be like | `/tell-a-story`: choose 1 to tell, 2 to listen; agree the story before optional SPEC / BACKLOG drafts |
 | Build something small | Just say it (add "test first") |
 | Build something with open questions | `/grill-with-docs` → `/to-plan` → `/to-tickets` → `/implement-spec` |
-| Orchestrate a prepared plan | `/implement-spec`: task graph, ready frontier, worktrees, integration review |
+| Run every approved ticket for one change | `/implement-spec` finds the active plan or spec. Give a source path to select a change |
 | Write a PR body | `pr`: visual summary, evidence, and merge impact |
 | Build something big | `/grill-with-docs` → `/to-plan` → `/to-tickets` → `/implement-spec` for the whole graph |
 | Fix a bug I understand | Say it (add "test first") |

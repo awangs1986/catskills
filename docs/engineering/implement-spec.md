@@ -1,6 +1,6 @@
 ## What it does
 
-`implement-spec` is the recommended entry for turning an execution plan or current [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its approved [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) into working code. An orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) runs ready tickets in isolated git worktrees, integrates their commits on one branch, and validates the complete result before tracker close-out.
+Start `implement-spec` once to work through all approved [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) for one change. It finds the current execution plan or an existing [spec](https://www.aihero.dev/ai-coding-dictionary/spec). An orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) runs ready tickets in isolated git worktrees, integrates their commits on one branch, and validates the complete result before tracker close-out.
 
 The tickets are a **task graph**. Blocking relationships decide the ready **frontier**, so independent work runs in parallel and newly integrated blockers unlock more work. A graph with one ticket is valid too; you keep one implementation entry as the feature grows.
 
@@ -14,7 +14,10 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 | Your situation | Next step |
 | --- | --- |
-| A current plan or an existing spec and its approved tickets | `/implement-spec .scratch/<change>/plan.md` or give the existing source reference and ticket IDs |
+| One active change has approved tickets | `/implement-spec` |
+| Several changes are in flight | `/implement-spec .scratch/search/plan.md` to select the search change |
+| Tickets point to a plan in a custom location | Give the ticket references. The agent follows their source links |
+| An older project uses a current spec | `/implement-spec .scratch/search/spec.md` or give the tracker reference |
 | Agreed planning is still only in the conversation | [to-plan](./to-plan.md), then [to-tickets](./to-tickets.md) as needed |
 | A tiny, concrete behavior with no planning questions | [tdd](./tdd.md) directly |
 | Work was interrupted | Resume from the active plan, ticket statuses, and recorded integration commits; preserve completed work |
@@ -37,6 +40,14 @@ After integration, the orchestrator runs typecheck and the full suite, then [ver
 Read the audit's **Claims** list. If a business rule is wrong, clarify the requirement before repairing the implementation. Unverifiable and by-hand cases stay visible. The final **Checks run** record lists actual commands, results, evidence, the integration commit, tracker state, and worktree cleanup.
 
 ## Common questions
+
+**What happens if I just type `/implement-spec` in a new session?**
+
+The agent follows the ticket references and project conventions. For example, `.scratch/search/issues/` leads it to `.scratch/search/plan.md`, even when Git ignores that directory. It checks the change, release and ticket criteria. A current spec can supply the agreement if the plan is absent. With multiple plausible changes, it shows the candidates and asks which to use before dispatch.
+
+**Do I have to start each newly available ticket?**
+
+No. If 01 and 02 are independent and 03 needs both, the agent can start 01 and 02 together. Once both are integrated, it starts 03 automatically. A missing prerequisite or dependency cycle is reported with the affected IDs.
 
 **Does the name require a spec file?**
 
@@ -64,6 +75,7 @@ The orchestrator computes progress from recorded integration commits as well as 
 
 ## It's working if
 
+- You see the selected source, ticket scope and blockers before the first worker starts.
 - You can follow each product's requirements from ticket checks to evidence or a named outstanding item. Closing references cover only accepted work.
 - Independent ready tickets use separate worktrees and run concurrently when workers are available.
 - Newly integrated blockers unlock dependent tickets without restarting the coordinator.

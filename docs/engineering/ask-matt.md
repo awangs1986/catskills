@@ -41,7 +41,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 | An agreed deliverable is missing from the execution plan | [to-plan](./to-plan.md) with the original decisions |
 | The project needs a separate specification | [to-spec](./to-spec.md) |
 | A commitment has no ticket acceptance check | [to-tickets](./to-tickets.md) with the plan and existing tickets to review the gap |
-| A current plan and its approved tickets are ready | [implement-spec](./implement-spec.md) orchestrates the graph on one integration branch with its own integration checks and close-out |
+| Run all approved tickets for one change | [implement-spec](./implement-spec.md) finds the active plan or spec and runs the whole graph. Include a path to choose between changes |
 | A change needs a PR body | [pr](./pr.md) writes the visual summary, evidence, and merge impact; publication and merge follow existing task authorization |
 | The current or a supplied session deserves reflection | [retro](./retro.md) ranks environment-improvement candidates for you to choose. Repair a live failure through the bug flow first unless you choose another order |
 

@@ -1,5 +1,5 @@
 interface:
   display_name: "Implement Spec"
-  short_description: "Build a plan and its tickets with integrated quality checks"
+  short_description: "Find a plan or spec and run all approved tickets"
 policy:
   allow_implicit_invocation: false

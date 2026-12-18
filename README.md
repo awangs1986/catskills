@@ -40,7 +40,7 @@ Vibe coding has two failure modes. The agent builds the wrong thing because it n
 
 The inherited skills follow the current upstream collection; retired commands are kept outside the shipped set. Cat Skills is a path through them, plus the skills that path needed and did not have.
 
-> **Build with `/implement-spec`** once you approve the tickets. Give it the same `plan.md` and the ticket references. A one-ticket change works too.
+> **Run `/implement-spec` once after approving the tickets.** It finds the current plan and works through all its tickets as dependencies clear. Give it a path to choose between active changes.
 
 ## What Cat Skills does
 
@@ -89,7 +89,7 @@ Once that picture is shared, size the build:
 - **M** fits one sitting. Discuss the idea, settle the remaining questions with `/grill-with-docs`, write `/to-plan`, then review `/to-tickets`. One ticket may be enough.
 - **L** spans sessions. Use the same steps. Give a fresh agent just `plan.md` with `/to-tickets`. Use `prototype` first if a decision depends on a running experiment.
 
-For both sizes, approve the ticket breakdown before publication. Then run `/implement-spec .scratch/<change>/plan.md` with the ticket references. Use `/to-spec` only when you need a separate published specification.
+For both sizes, approve the ticket breakdown before publication. Then run `/implement-spec`. It follows the ticket references and looks for `.scratch/<change>/plan.md` beside the local `issues/` directory. You can select a plan or an existing spec explicitly, for example `/implement-spec .scratch/search/plan.md`. Use `/to-spec` only when you need a separate published specification.
 
 **Lane 2, Fix: it broke.** Know the cause? Say it, test first. Don't, or it's flaky or slow? `/diagnosing-bugs`. No command that goes red on the bug, no theorising: that rule is the whole skill.
 

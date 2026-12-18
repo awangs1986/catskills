@@ -40,7 +40,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 继承的 skill 跟随当前上游工具集，已退役命令保留在不发布的归档中。猫咪 Skills 就是一条穿过它们的路，外加这条路上缺的那几个 skill。
 
-> **批准拆票方案后，用 `/implement-spec` 开发。** 交给它同一份 `plan.md` 和工单编号就行。小改动也可以只拆一张票。
+> **工单批准后，启动一次 `/implement-spec` 就行。** 它会找到当前方案，按依赖关系自动推进全部工单。如果同时有多个改动，可以指定方案路径。
 
 ## 猫咪 Skills 做什么
 
@@ -89,7 +89,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 - **M** 一次能干完。先聊想法，用 `/grill-with-docs` 对齐没定的关键问题，接着 `/to-plan` 写方案，最后 `/to-tickets` 拆票。小功能可能一张票就够。
 - **L** 跨多个会话，步骤一样。把 `plan.md` 单独交给新 agent，就可以用 `/to-tickets` 拆票。遇到只能靠运行代码回答的问题，先用 `prototype` 验证。
 
-两种规模都先审阅拆票方案，批准后才发布。开发时用 `/implement-spec .scratch/<change>/plan.md` 并附上工单编号。只有需要另行发布正式规格时才用 `/to-spec`。
+两种规模都先审阅拆票方案，批准后才发布。开发时用 `/implement-spec`，它会沿着工单里的引用查找方案，也会在本地 `issues/` 目录旁查找 `.scratch/<change>/plan.md`。你也可以直接指定方案或已有的规格文档，例如 `/implement-spec .scratch/search/plan.md`。只有需要另行发布正式规格时才用 `/to-spec`。
 
 **车道 2，Fix：坏了。** 知道为啥坏？直接说，先写测试。不知道，或者时好时坏，或者变慢了？`/diagnosing-bugs`。规矩只有一条：拿出能让这个 bug 变红的命令之前，不许瞎猜。这个 skill 就这条规矩。
 
