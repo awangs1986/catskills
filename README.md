@@ -207,7 +207,7 @@ Upstream ships twenty-seven skills; this repo ships forty. Everything below is n
 | Skill | Why it was missing |
 | --- | --- |
 | [`fresh-agent`](./skills/engineering/fresh-agent/SKILL.md) | Streamline bloated AGENTS.md files: remove proven stale guidance, merge repeated rules, and reorganize instructions while preserving effective constraints and approvals. |
-| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | One change, one self-contained plan. A new agent can preserve the agreed outcomes, exclusions and proof while adapting the route. |
+| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | One plan groups each deliverable with its code context, proposed route, dependencies and proof. Shared rules have one definition and a check on each affected path. |
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | Refresh an existing spec from current code evidence, retaining unmet requirements and flagging unresolved differences. |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | Upstream has `ask-matt`, a router over all twenty-seven upstream skills. A solo developer needs a smaller map with a default at every fork, plus a First run card and a "where was I" block for coming back after two weeks |
 | [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | A person can describe using a product before they can write its requirements. Two-way storytelling aligns the experience, then turns the confirmed scenes into a product SPEC or proposed BACKLOG without choosing a stack |
@@ -256,7 +256,7 @@ Skills I use daily for code work.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** configures the tracker, labels and domain docs before publishing tickets.
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
-- **[to-plan](./skills/engineering/to-plan/SKILL.md)** turns a discussion, code and tests into one plan a fresh agent can use to draft tickets without the original chat or repository.
+- **[to-plan](./skills/engineering/to-plan/SKILL.md)** groups decisions and checks by deliverable in one plan. A fresh agent can draft tickets without the original chat or repository.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** reviews the draft against the plan, checks direct blockers and selects public test boundaries. You approve the ticket size for publication.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.

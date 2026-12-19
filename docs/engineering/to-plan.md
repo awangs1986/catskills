@@ -1,6 +1,6 @@
 ## What it does
 
-`to-plan` turns an agreed change into one technical execution plan that [to-tickets](./to-tickets.md) can use directly. It reads the discussion, current code and tests. Each commitment has a stable ID and an observable check. The implementation route can change as the agent learns more.
+`to-plan` turns an agreed change into one technical execution plan that [to-tickets](./to-tickets.md) can use directly. Before choosing a design, the agent accounts for every promised deliverable and interaction, including earlier decisions that a short recap may have missed. Each section keeps one outcome beside its current code, proposed approach, dependencies and evidence.
 
 The file must be sufficient for a fresh agent to draft tickets without the conversation or repository. It applies to one change or release. Once that work ships or is superseded, the plan explains past choices. It cannot veto the next release.
 
@@ -27,13 +27,13 @@ The agent needs the discussion or decision sources and access to the relevant wo
 
 Try the [standalone example plan](../examples/notes-2-plan.md) in a fresh session with `/to-tickets`. It includes everything the ticket writer needs for a fictional release. Look for independent outbox checks, the editor experience and their interaction.
 
-Imagine that release 1 required an internet connection. For release 2 you agree that edits must survive going offline and reopening the app. The agent finds the save path and a test that rejects offline edits. It points out the conflict, identifies which earlier guarantee still matters and proposes how to make the first edit survive a restart.
+In release 1, Notes required a connection. In release 2, edits must survive a restart offline. A second client must see the edit after reconnection. The example gives the outbox, editor and synchronization their own sections. One shared rule, I2, protects a saved edit against loss. Each affected section explains how a failure would look there.
 
 | Plan entry | What travels into a ticket |
 | --- | --- |
-| N1, offline recovery | Edit offline, close and reopen while still offline. The exact new text must be present. A cached screen before restart proves too little. |
-| N2, synchronization | Reconnect and read from a second client. The changed note must appear there. |
-| Proposed local queue | A starting approach. A worker can reuse an existing store and record why if it preserves N1 and N2. |
+| Q7.1 to Q7.4, reusable outbox | Submit a print job without Notes. Duplicate it, restart and fail a send. Inspect the pending job through the public API. |
+| N1, N2 and I2, offline editor | Save through the old two-argument API and reopen offline. Even leading and trailing spaces must survive. |
+| I1 and I2, synchronization | Fail a send and retry. Reconnect and read from a second client with a separate store. The changed note must appear there. |
 
 ## Common questions
 
@@ -45,6 +45,14 @@ Send just `plan.md` to an agent with [to-tickets](./to-tickets.md). It contains 
 
 No. Start with the original discussion. Give the resulting plan directly to `/to-tickets .scratch/notes-v2/plan.md`. After ticket approval, use `/implement-spec .scratch/notes-v2/plan.md`. The command name still works with a plan and no spec file.
 
+**Does one section mean one ticket?**
+
+No. A section gathers the facts for a deliverable. A single public demo might prove several commitments, or one deliverable might need several separately verifiable tickets.
+
+**Do I need to install `writing-for-agents` too?**
+
+No. The plan already uses the relevant [writing principles](../productivity/writing-for-agents.md). The agent checks for omissions before design, keeps related facts together and describes observable results for restrictions. It needs no second writing skill or separate planning document.
+
 **What if the proposed design turns out to be wrong?**
 
 Use the probe and fallback in the plan. Explain a change of approach on the affected ticket. Changing agreed behavior, extending scope or dropping promised compatibility needs your decision. The implementation still honors the project's approval rules.
@@ -53,7 +61,7 @@ Use the probe and fallback in the plan. Explain a change of approach on the affe
 
 | What you decided | Where it goes |
 | --- | --- |
-| Preview must never send a message | An ID under Forbidden effects, with a check for zero sends on each preview path |
+| Preview must never send a message | A forbidden effect with an ID. Exercise each preview path and observe zero attempts at a recording sender |
 | Export is deferred to a later release | Deferred work, with the reason if known |
 | You still need to decide how to handle duplicate names | An open question identifying the affected work |
 
@@ -64,6 +72,7 @@ Each gets its own outcomes and independent checks when both are in scope. Their 
 ## It's working if
 
 - A fresh agent can locate the first change, see which assumptions need checking and explain how to demonstrate success.
+- Each section and the shared rules it names explain how to accept that deliverable. Each shared restriction has a check on every affected path.
 - You can trace each binding outcome back to an agreement and forward to ticket criteria.
 - An earlier release's temporary restriction stays in its historical context.
 - Planning produces one document. You still approve the breakdown before tickets are published.

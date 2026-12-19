@@ -44,7 +44,7 @@ When present in the inventory, explain these boundaries in the picker instead of
 | Run already-agreed cases and collect evidence | `verify` |
 | Understand what existing tests claim and whether they can detect faults | `test-audit` |
 | Research a library, API, or external fact | `research` |
-| Turn agreed intent into a technical plan | `to-plan` writes one self-contained plan grounded in the code and tests. No tracker needed. Separate binding outcomes from the adaptable route |
+| Turn agreed intent into a technical plan | `to-plan` accounts for each product before design. One file keeps each deliverable's code, proposed route, prerequisites and proof together. Shared rules receive a check on each affected path. No tracker needed |
 | Split a plan directly into tickets | `to-tickets` takes the plan alone. The agent checks coverage, dependencies and test boundaries. One question about ticket size can approve publication |
 | Run every approved ticket for one change | `implement-spec` can find the active plan or current spec from the tracker and project files. Start it once. Ready work runs in parallel and newly unblocked tickets follow automatically. Verification, audit and review precede close-out |
 | Write the PR body for an existing change | `pr`: model- or user-invoked, writes a visual summary, before/after evidence, door and blast radius. Writing the body does not itself create, publish, or merge a PR |

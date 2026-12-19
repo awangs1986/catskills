@@ -36,7 +36,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `tell-a-story` | kit | Align the product experience: 1 user tells, 2 agent tells from source, then revise and confirm |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
-| `to-plan` | kit | Turn the agreed change and current code into one self-contained execution plan for direct ticketing, before tracker setup |
+| `to-plan` | kit | Group agreed outcomes, code and checks by deliverable in one execution plan for direct ticketing before tracker setup |
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
 | `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |

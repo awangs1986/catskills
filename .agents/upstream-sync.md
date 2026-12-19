@@ -34,6 +34,6 @@ Both READMEs, routers, related docs, and generated workflow posters recommend th
 
 ## Current fork workflow
 
-Keep the discussion and code available through `/to-plan`. The resulting file alone must support `/to-tickets` in a fresh session. Keep technical review with the agent. Preserve explicit project approvals and the user's approval to publish the breakdown. For ticketed work, carry forward confirmed and agent-selected public test boundaries without asking again. Use the same plan and approved tickets with `/implement-spec`. A separate specification remains optional.
+Keep the discussion and code available through `/to-plan`. The resulting file alone must support `/to-tickets` in a fresh session. Preserve the pre-design scope check, one section per deliverable and observable evidence for every affected path. Keep earlier plans with global tables usable. Keep technical review with the agent. Preserve explicit project approvals and the user's approval to publish the breakdown. For ticketed work, carry forward confirmed and agent-selected public test boundaries without asking again. Use the same plan and approved tickets with `/implement-spec`. A separate specification remains optional.
 
 The fork adds 13 skills to the 27 inherited ones. The curated kit still has 28 skills. It includes `to-plan`, with `to-spec` available on the full map. Preserve this distinction when refreshing upstream prompts and docs.

@@ -6,87 +6,93 @@ disable-model-invocation: true
 
 # To Plan
 
-Write a single, self-contained Markdown execution plan for this change. **The recipient has only this file and the ticketing instructions.** They must be able to draft accurate tickets without the chat, repository, external documents or your memory. Go directly from the original discussion to the plan. Skip `/to-spec`, including any intermediate or abbreviated spec. Planning needs no tracker. Leave publication, ticket creation and implementation to their own steps.
+Write one self-contained Markdown execution plan for this change. **A fresh agent must be able to draft tickets from this file alone**, without the chat, repository or external documents. Go directly from the discussion and code to the plan. Skip intermediate specs, tracker setup, ticket creation and implementation.
 
-**Only the agreement can create requirements.** Before designing anything, sort the original decisions by what a ticket writer should do with them.
+## 1. Account for the agreement before designing
 
-- **Commitments** describe results people must get.
-- **Forbidden effects** describe what must never happen while using a delivered feature. They are binding commitments with their own IDs and evidence. "Preview only, do not send" requires observing zero sends on every preview path.
-- **Deferred work** lists features the user agreed to postpone. "Build export next year" needs no export ticket now.
-- **Open** holds unsettled behavior. If the user reserved a decision, identify what it blocks.
+Read the original request, decisions, corrections and relevant linked material. Treat summaries as indexes. A later focus on one product leaves the others in scope unless the user changed that decision.
 
-Keep this list fixed during design. Never use your design, an inferred need or an earlier assistant suggestion as a source. Use quotation marks only for an exact, contiguous excerpt. Cite a correction separately or paraphrase the final decision without quotes.
+Privately list each promised product, capability and interaction. Record the source, duration, affected paths and any consequential reason for each decision. Classify each once. Only agreed decisions and applicable rules create requirements. Keep unaccepted suggestions out of the agreement.
 
-## Establish the change
+- **Commitments** include required results, compatibility, limits and binding technical choices.
+- **Forbidden effects** are outcomes that must never occur during use. They need evidence on every affected path.
+- **Deferred work** names features explicitly postponed and why.
+- **Open** identifies undecided behavior and exactly what it blocks.
 
-1. Read the original request, earlier decisions, corrections, rejected alternatives and relevant linked material. Use a recap as an index. Preserve exact limits, prohibitions, reasons and phrases like "this release only". A later focus on one product leaves the other agreed products in scope. If a named source is incomplete, recover it or say exactly what remains unknown.
-2. Inspect current instructions, relevant glossary and ADRs, the affected code, existing tests and project check commands. Trace the path from actual callers through state changes to the result. Follow dependencies far enough to explain where a change belongs. Include the relevant facts in the file. Distinguish observed code from proposed additions and unrun checks. In a new project mark the starting point as proposed.
-3. Compare the current goal with earlier plans, closed tickets and tests. Flag conflicts and explain what needs to change. Completed or superseded plans are historical even if their files still say active. A test may encode a decision for an earlier version. Keep applicable project rules, explicit approvals and continuing guarantees. Surface uncertainty about which still apply before relying on it.
-4. Choose a concrete route and explain the main trade-off. Resolve reversible technical details from the code. If two plausible choices give different visible results, put the difference in Open with its affected IDs and leave independent work clear. A constraint on count alone leaves overwrite policy and later reuse undecided. Preserve existing behavior outside the requested change.
+Assign an ID to every independently testable promise, even when the source has no number. Preserve existing IDs across revisions. Split compound clauses under their parent (`R6.1`, `R6.2`) and merge duplicates. Preserve exact qualifiers when safe. Use quotation marks only for contiguous source text. Cite corrections separately or paraphrase the final decision.
 
-## Write one plan
+**Ready to design when** each deliverable and interaction has a section assigned and every decision, rejection, exception and approval is accounted for. Check earlier turns for omissions. Recover missing sources when available. Mark unresolved gaps against the affected work and continue with independent parts. Keep this inventory private.
 
-Use the user's destination or the project's plan convention, otherwise `.scratch/<change>/plan.md`. Read the destination first. Preserve unrelated work and prior releases, using a distinct change slug when needed. For a requested preview or a read-only workspace, return the same Markdown inline. Follow the project's document language, otherwise the user's. Keep IDs stable across revisions and carry over existing IDs. Use short local IDs for new promises.
+## 2. Ground each outcome in the code
 
-Give every independently falsifiable promise a row, **including each explicit compatibility or preservation requirement**. Use an existing caller or fixture to show what must keep working. A mention in Current code alone loses that requirement in handoff. Split compound clauses under their original ID (`R6.1`, `R6.2`). Merge repeated statements of the same promise. Omit empty optional details and use labels in the document's language.
+Read the relevant project instructions, glossary, ADRs, implementation, tests and check commands. Trace actual callers through state changes to observable results. Record what works now, what must change and what proves the difference. Mark proposed starting points in a new project and unknowns in partial excerpts.
+
+Compare the change with earlier plans and tests. Shipped or superseded plans are historical even if still labelled active. Explain conflicts with old tests, preserve continuing guarantees and respect explicit approvals. Surface uncertain rules before relying on them.
+
+**Ready to write when** each outcome has a current or proposed starting point, an observable check and the facts needed to interpret it. Choose a concrete route and explain the main trade-off. Resolve reversible details yourself. If plausible alternatives change visible behavior beyond the agreement, record the difference in Open. For example, "up to three pinned notes" bounds the count but leaves rejection versus replacement undecided.
+
+## 3. Write one section per deliverable
+
+Group by the result a user or caller can verify. Give a promised platform, its first application and their agreed integration separate sections. A small change may need just one section. Ticket count is decided later.
+
+Keep each outcome beside its code context, contracts, proposed route, dependencies and proof. Define each cross-cutting rule once in Shared. List exactly which commitment IDs it governs. Attach the local check to those IDs only.
+
+Keep each promise at the interface where it was made. An API returning an error does not decide the message or screen the user sees. Put unspecified behavior at the other interface in Open. Likewise a display limit only constrains the display.
+
+Keep every essential definition and decision in this file. A path or external reference helps later verification but cannot replace the underlying facts.
+
+Use the following shape in the project's document language, otherwise the user's. Repeat the deliverable section as needed. Omit empty optional fields. Aim for one short line per fact, around 40 words per check and 100 words of surrounding context per section. Expand only to preserve decisive details.
 
 ```md
 # <change>
-Scope: <change or release> | Base: <branch, revision or observed workspace state>
+Scope: <release or change> | Base: <branch, revision or observed state>
 Status: <active or draft> | Expires: <delivery or supersession, then historical>
-Outcome: <actors, products, what changes for each and how they interact>
-Confirmed test boundaries: <exact approvals and source, or none recorded>
-Proposed test boundaries: <only unconfirmed boundaries>
+Outcome: <who benefits from each deliverable and how they interact>
+Confirmed test boundaries: <explicit approvals and sources, or none recorded>
+Proposed test boundaries: <additional public interfaces only if needed for proof>
 
-## Current code
-<project terms, units and examples needed to interpret the plan>
-<entry point → current behavior → result, reusable symbols and relevant tests>
-<what already works, what changes and how to distinguish them>
+## Shared
+<common terms and commands>
+- <ID> <shared commitment or forbidden effect> | <source and duration> | Applies to <commitment IDs>
 
-## Commitments
-| ID | Deliverable and binding outcome | Source and duration | Acceptance, counterexample and evidence |
-| --- | --- | --- | --- |
-| <original ID or ID.part> | <one promised outcome> | <short source quote or specific binding rule, duration> | <condition → action → observed result, what would fail, how to tell> |
+## <deliverable or interaction>
+Outcome: <IDs, actor and result in one line>
+Current code: <entry point, present behavior, relevant tests and gaps>
 
-## Forbidden effects
-| ID | Prohibition and source | Affected paths | How to observe absence |
-| --- | --- | --- | --- |
-| <ID> | <one forbidden effect and duration> | <commitment IDs> | <exercise each path and check zero occurrences> |
+**Commitments**
 
-Deferred work: <future features only, who deferred them and why>
+- <ID> <binding result and source, or shared ID> | <caller and setup → expected observation, failing example and evidence>
 
-## Proposed implementation
-<first end-to-end path, then each remaining stage with IDs, change points and proof>
-<shared contracts, inputs, outputs, state transitions, errors and trade-offs>
-<ID depends on ID because of a specific prerequisite, or independent>
-<what can change freely, what requires renewed agreement>
+**Forbidden effects**
 
-## Verification and fallback
-<IDs → boundary, data, command and working directory or manual steps, expected observations>
-<unverified assumption → first probe → alternate route if false, safe retry or rollback where relevant>
+- <ID> <prohibition and source, or shared ID> | <local path → observation that proves absence, failure signal>
 
-## Open
-<open issue → affected IDs and whether it blocks them>
+Proposed implementation: <first end-to-end path, then stages by ID, contracts, state changes, errors and key trade-off>
+Dependencies: <ID needs ID for a named output, or independent>
+Verification: <group IDs by public boundary, fixture, command and working directory or manual steps>
+Fallback: <assumption → first probe → alternative, safe retry or rollback when relevant>
+Deferred work: <omitted feature and source>
+Open: <decision → IDs blocked and what can proceed>
 ```
 
-Write for ticket drafting. Use one short line per current fact, commitment, stage or probe. Aim for about 40 words per row and 300 words outside the table for a small change. Expand only to preserve decisive details. Group verification by boundary and refer to IDs instead of repeating checks. Keep schema sketches and algorithms to what affects a ticket boundary. Define local terms and include the substance behind references. Never invent commands, defaults, evidence or approvals. Missing from an excerpt means unknown.
+Write each check once beside its ID. Keep prohibitions under Forbidden effects only. Verification adds only how to run the checks. State any duration that differs from the plan's scope. Identify missing evidence and separate planned checks from actual results.
 
-Example of two distinct commitments from one decision
+These checks illustrate how to preserve the actor and the evidence in a ticket.
 
-```md
-| R6.1 | Allow three pins | "up to three pinned notes", this release | Pin three notes. All three appear. Attempt a fourth. More than three visible pins fails. |
-| R6.2 | Preserve existing callers | "keep pin(id) working", continuing | Run the old one-argument caller on an unpinned note below the limit. The note is pinned. A new required argument fails. |
-```
+- When reuse is promised, assign a separate commitment even when the source gives it no number. For example, `Q1 Reusable queue | With the first app absent, a print client submits a job through the public API and sees it pending. Requiring app initialization fails.`
+- For a shared restriction, cite its ID with the local evidence. For example, `F8 on P1 | Open a draft preview with a recording sender. Expect zero send attempts. Any attempt fails.` Give P2 its own observation when F8 applies there too.
 
-Stop at the stated observation. Whether the fourth pin is rejected or replaces an older one belongs in Open for R6.1. A proposed design cannot decide that for the user.
+**A section is complete when** each promised actor in its outcome has a numbered check, and the section plus Shared identifies direct prerequisites, adjustable choices and what needs renewed agreement. Distinguish convenient order from real dependencies. Mark unknown commands, evidence and approvals as unknown.
 
-## Check the handoff
+## 4. Check the handoff
 
-Compare the rows with the original decisions both ways. Check each quote verbatim. **Could a different implementation satisfy the agreement but fail this check?** If so, narrow the check. Move optional mechanisms to Proposed implementation and unanswered behavior to Open. Verify that each supplied ID survives unchanged or as the prefix of each split row. If a platform and its first application are both promised, include a way to check each independently and a separate integration check.
+Compare the plan with the original agreement in both directions. Check every quote verbatim. Revisit every limit, "only", "never", "keep" and approval. Account for each in the right section. Could a different implementation satisfy the agreement but fail a check? Narrow that check. Keep optional mechanisms in the proposed route.
 
-Re-read every "only", "never", "do not", "keep" and "approved" in the original discussion. Point to the ID and failing check for each restriction, and the explicit status of each approval. Fix omissions before handing off. Then put the chat aside. Using only the draft, reconstruct each product, its proof, real blockers, deferred work and freedom to change the route. Repair any missing definition or plausible wrong result that could pass all checks. Keep this check private.
+Then use only the draft. Recover each deliverable, integration, restriction, open decision and real blocker. Match each shared rule's declared paths to its local checks in both directions. Try a plausible wrong result, such as a service hard-coded to its first consumer. Repair any gaps. Finally, trim repeated facts, commands and explanations. Preserve every ID, qualifier and path-specific observation. Keep this review private.
 
-An active plan applies only to the identified change. Keep a draft when scope or the first viable path is blocked. Never install the plan as standing project rules. For a saved file give its location and the next human command `/to-tickets <plan reference>` when ready. An inline plan is an exact-format technical artifact. Return the Markdown document alone, with no conversational text or closing marker. Never invoke the next skill yourself.
+**Ready to hand off when** all in-scope outcomes have evidence criteria and the first path is actionable. Mark a draft if scope or the first viable path is blocked. The plan expires with this change and stays out of standing project rules.
+
+Use the requested destination, the project's plan convention or `.scratch/<change>/plan.md`, in that order. Read existing content first. Preserve unrelated work and prior releases with a distinct change slug if needed. For a saved plan, report its path and suggest `/to-tickets <plan reference>` when ready. Leave invocation to the user. For a preview or read-only workspace, return just the Markdown document, with no conversational text or closing marker.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

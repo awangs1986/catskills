@@ -70,7 +70,7 @@ The agent keeps confirmed boundaries and chooses public interfaces that can prov
 
 **Can someone draft the tickets with only my plan?**
 
-Yes. Give them the complete file. They can quote limits, use the recorded baseline and trace each check to a commitment ID without opening the original chat. The implementation route and fallback go in separate notes. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
+Yes. Give them the complete file. The agent reads every deliverable and interaction, then applies shared rules to each affected path. It traces the checks to their IDs and keeps the implementation route and fallback in separate notes. Older plans with global tables still work. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
 
 **Will a prohibition survive if I put it under exclusions?**
 

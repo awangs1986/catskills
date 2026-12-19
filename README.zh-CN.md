@@ -207,7 +207,7 @@ npx skills@latest add awangs1986/catskills
 | Skill | 为什么原来缺它 |
 | --- | --- |
 | [`fresh-agent`](./skills/engineering/fresh-agent/SKILL.md) | 精简长期维护后变臃肿的 AGENTS.md：清理有证据表明已过时的内容、合并重复规则、整理结构，保留有效约束和审批要求。 |
-| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | 一次改动只写一份可独立交接的方案。换个 agent，仍能保留约定的结果、排除项与验收方法，具体做法可以调整。 |
+| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | 一份方案按交付内容分节，每节讲清代码现状、建议做法、依赖和验收方法。共用规则只定义一次，每条受影响的路径都要验证。 |
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | 对照当前代码更新过时 spec，提供来源证据，保留未实现需求并标明尚未解决的差异。 |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | 上游有个 `ask-matt`，二十七个 skill 全覆盖的路由器。一个人用不了那么多，这里换成一张小地图：每个岔路都有默认走法，再加一张 First run 卡片，和一段"隔两周回来，上次做到哪" |
 | [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | 不会写专业需求，也能讲一个人怎么使用产品的故事。双向讲故事先对齐体验，再把确认过的场景转成产品 SPEC 或待办 BACKLOG，不急着选技术栈 |
@@ -258,7 +258,7 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**：扫一遍代码库，找值得加深的模块，出一份看得懂的 HTML 报告，你挑一个，它追着你问到底。
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** 在发布工单前配置项目的 tracker、标签和领域文档。
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**：把别的 skill 要用的反馈回路(typecheck、lint、测试、格式化、冒烟测试、开发日志、浏览器、pre-commit 门禁)接好，每条都亲手弄红一次，命令记到 `docs/agents/feedback-loops.md`。每个仓库跑一次，换技术栈再跑。
-- **[to-plan](./skills/engineering/to-plan/SKILL.md)** 把讨论、代码和测试整理成一份技术执行方案。新 agent 拿到这份文件，无需原对话和仓库就能起草工单。
+- **[to-plan](./skills/engineering/to-plan/SKILL.md)** 把每项交付的决定和验收方法放在同一节。新 agent 只看这份方案，无需原对话和仓库就能起草工单。
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** 按需发布传统规格文档。
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** 对照方案复核工单，核实直接前置条件并选好测试边界。你只需决定是否按这个粒度发布。
 - **[implement](./skills/engineering/implement/SKILL.md)**：兼容旧调用；新开发优先使用 `/implement-spec`。

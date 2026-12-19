@@ -121,7 +121,7 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | Product alignment through a story: 1 you tell, 2 the agent tells from the workspace. Revise together, confirm, then optionally draft a product SPEC or BACKLOG. Works before setup |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
-| `/to-plan` | Writes one scoped plan with an adjustable route and binding checks for direct ticketing |
+| `/to-plan` | Checks scope before design and groups each deliverable with its route, dependencies and checks in one file |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
@@ -222,7 +222,7 @@ Type what you want. Because `tdd` is model-invoked, a well-behaved agent will wr
 Keep the discussion available through `/to-plan`. A fresh session can draft tickets with the resulting file alone.
 
 1. **`/grill-with-docs`**. If a question needs running code, take *The prototype detour* and return with the decision.
-2. **`/to-plan`**. Use the original decisions, code and tests. Save one plan with stable commitments, an adjustable route, likely failure cases and verification steps. It expires on delivery or supersession.
+2. **`/to-plan`**. Use the original decisions, code and tests. Give each deliverable and integration a section with current code, decisions, route, dependencies and checks. Define shared constraints once and verify them on every affected path. Save one plan. It expires on delivery or supersession.
 3. **`/to-tickets`**. The agent checks each slice against the plan and fixes technical gaps. Decide whether the ticket size works for publication. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
 4. **`/implement-spec .scratch/<feature>/plan.md`**. Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.
 5. Read the final evidence and **Checks run** record. Review, tracker close-out, and any PR readiness follow the quality loop and the project's existing approval requirements.

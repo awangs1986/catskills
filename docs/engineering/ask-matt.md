@@ -38,7 +38,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 
 | Prepared work or session | Route boundary |
 | --- | --- |
-| An agreed deliverable is missing from the execution plan | [to-plan](./to-plan.md) with the original decisions |
+| An agreed deliverable is missing from the execution plan | [to-plan](./to-plan.md) with the original decisions. Check each product and its interaction in the same handoff file |
 | The project needs a separate specification | [to-spec](./to-spec.md) |
 | A commitment has no ticket acceptance check | [to-tickets](./to-tickets.md) with the plan and existing tickets to review the gap |
 | A plan is ready to split | [to-tickets](./to-tickets.md) reviews the design, blockers and test boundaries. You decide whether to publish at the proposed size |
