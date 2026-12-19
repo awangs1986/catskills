@@ -30,7 +30,8 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | You need the PR body for a change | [pr](./pr.md), a standalone writing step before setup, with the router's existing offer/confirmation gate |
 | You want to learn from the current or a recorded session | [retro](./retro.md), a standalone retrospective before setup; you start it and choose which proposed changes to make |
 | The codebase feels harder to change than it should | `/improve-codebase-architecture`, and how the idea it produces goes back onto Build |
-| You've asked for the same change three times and it's still wrong | Not a fifth attempt. Discard, clear, write one input / expected / actual example; whether you can write it picks the lane |
+| A ticket stalls during an active build | Keep the worktrees and progress records. The coordinator skips isolated stalls or pauses to report affected tickets. Resume from the same plan after unblocking |
+| Outside a ticket run, you've asked for the same change three times and it's still wrong | Not a fifth attempt. Discard, clear, write one input / expected / actual example; whether you can write it picks the lane |
 | The session drifted, is about to move, or died on you | One of the three seam moves: [refocus](refocus.md) to stay, [handoff](../productivity/handoff.md) to leave on purpose, [takeover](../productivity/takeover.md) in the new window when the old one is gone |
 | A grill question only running code can settle | The prototype detour: `/handoff` the question, [prototype](prototype.md) in a fresh session, the decision comes back to the grill |
 | A greenfield product with decisions spanning several sessions | [wayfinder](./wayfinder.md), with story alignment first if the destination is still unclear |

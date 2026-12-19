@@ -51,6 +51,20 @@ The agent follows the ticket references and project conventions. For example, `.
 
 No. If 01 and 02 are independent and 03 needs both, the agent can start 01 and 02 together. Once both are integrated, it starts 03 automatically. A missing prerequisite or dependency cycle is reported with the affected IDs.
 
+**What does `Integrated 3/8 · #47 Export CSV` mean?**
+
+Ticket #47 was the third ticket to land on the integration branch. You get one message per integration, even when workers finish together. The eight tickets are the approved scope you asked to run, including any blocked or skipped ones. Resuming keeps earlier integrations in the count. Repairs never count twice. Even at 8/8, final checks can still be pending.
+
+**Will one stuck ticket hold up the rest?**
+
+By default the agent stops retrying the same obstacle after three consecutive failed attempts without progress, including the first. A slow check or an expected failing test during TDD does not use an attempt. You or the project can set a different limit.
+
+| What still needs the missing work? | What you see |
+| --- | --- |
+| Nothing else needs an isolated preview fix | The agent explains the skip and continues. If seven of eight tickets land, the result stays partial at 7/8. The preview ticket and its worktree stay available. |
+| A download needs the export job, and a report needs that download | The entire run pauses, including unrelated merges. You see the dependency chain, the failed attempts, evidence and the next step to unblock the job. |
+| The agent cannot establish whether a shared change is safe to skip | It pauses and names the uncertainty. Work is preserved for resumption. |
+
 **Does the name require a spec file?**
 
 No. Pass the same [execution plan](./to-plan.md) used to draft the tickets. Workers can adjust the proposed route and record why on the ticket. A change to scope, agreed behavior or promised compatibility needs your decision. A completed plan is historical.
@@ -81,6 +95,7 @@ The orchestrator computes progress from recorded integration commits as well as 
 - You can follow each product's requirements from ticket checks to evidence or a named outstanding item. Closing references cover only accepted work.
 - Independent ready tickets use separate worktrees and run concurrently when workers are available.
 - Newly integrated blockers unlock dependent tickets without restarting the coordinator.
+- Each progress update names the ticket that landed. Skips leave the total intact and blocking failures explain what needs to change before resuming.
 - The integrated result has verification evidence, readable Claims, and a review of its latest commits.
 - No known FAIL, audit repair, or review finding is hidden by a green test summary.
 - The checks ledger, integration commit, and tracker close-out agree, with preserved work reported honestly.

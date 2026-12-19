@@ -307,6 +307,10 @@ Docs drift too. `refocus` checks the code against the active plan mid-session, b
 
 ## When it keeps coming out wrong
 
+**During an active `/implement-spec` run, preserve the session and worktrees.** Each integration reports progress such as `3/8` with the ticket ID. After three attempts at the same obstacle without progress by default, the coordinator leaves a safely isolated ticket open and continues if no remaining work needs it. Otherwise the whole run pauses with a dependency report. Skips keep the total unchanged and the run incomplete.
+
+The following recovery advice applies only outside active ticket runs.
+
 You asked for a change, it came back wrong, you said "still wrong", and you are three or four attempts in. Stop. "Keeps coming out wrong" is not a bug symptom; it is the symptom of nobody having said what **right** is in a form that can be checked. Four different root causes produce it, and each has its own lane. Repeating "try again" in the same window is the one move that helps none of them: every failed attempt stays in context and the agent starts changing things at random.
 
 First, throw the attempts away (`git stash` or `git checkout .`), `/clear`, and write **one concrete example**:

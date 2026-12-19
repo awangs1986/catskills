@@ -19,7 +19,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `grill-with-docs` | kit | The product picture is shared and design decisions remain in a workspace |
 | `grilling` | kit | The interview primitive; normally used within an interview wrapper |
 | `handoff` | kit | The live session is handing work to another place or person |
-| `implement-spec` | kit | Find the current plan or spec, run all approved tickets for that change, then verify, audit and review the integration branch |
+| `implement-spec` | kit | Find the current plan or spec, report each integration, skip isolated stalls or pause on dependencies, then verify, audit and review the integration branch |
 | `pr` | kit | Write a PR body with a visual summary, before/after evidence, and merge impact; standalone before setup, with publication governed by existing authorization |
 | `retro` | kit | Reflect on a session to propose environment improvements; standalone before setup, with the user choosing candidates. Repair requests stay in Fix |
 | `implement` | full-map | Compatibility entry for an explicit old command or existing workflow; recommend implement-spec for new planned builds |

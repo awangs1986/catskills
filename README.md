@@ -99,7 +99,9 @@ For both sizes, approve the ticket breakdown before publication. Then run `/impl
 
 **Inside the recommended `/implement-spec` route:** workers use `tdd`; the orchestrator integrates their commits, runs typecheck and the full suite, then `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. FAILs, surviving mutants, and review findings return to red-test repairs. Read the Claims list closely: code and tests can share the same wrong business rule, which you can recognize even when both are green.
 
-**Wrong three times? Stop.** No fifth attempt. Discard it and write one sentence: *When I input ___, I expect ___, but I get ___*. Can't write it? It's not a bug, the requirement is misaligned: `/refocus` or `/grill-with-docs`. Can write it? Turn it into one failing test first.
+Each ticket that lands gets an update like `Integrated 3/8 · #47 Export CSV`. After three attempts without progress on the same obstacle, the agent skips an isolated ticket and keeps it open. If other tickets need its result or the impact is unclear, the whole run pauses with a blocker report. Skipped tickets stay in the total.
+
+**Wrong three times outside a ticket run? Stop.** No fifth attempt. Discard it and write one sentence: *When I input ___, I expect ___, but I get ___*. Can't write it? It's not a bug, the requirement is misaligned: `/refocus` or `/grill-with-docs`. Can write it? Turn it into one failing test first.
 
 **First time here?** Type `/vibe` in an empty repo. It hands back a First run card that walks the whole loop once in nine steps and checks each one with you.
 

@@ -27,6 +27,8 @@ The route most work travels. You have an idea and want it built.
    - **Run all approved tickets for one change** → **`/implement-spec`**. It can discover the active plan from tickets or project files, then fall back to a current spec. Pass through an explicit source. When several changes fit, help the user select one. Skip another planning interview.
    - **A tiny concrete behavior with no planning questions** → `tdd` directly remains enough.
 
+   Each integration gets an `integrated/total` update. A stalled ticket stays open. Skip it only when safely isolated and no remaining work needs it. Otherwise pause the run, preserve work and report the blocked chain.
+
    Workers use `tdd` and fast checks. The integrated result goes through typecheck and the full suite → `verify` → `test-audit` → `code-review` with conditional security review. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs; checks repeat on the latest integration tip. The user reads the evidence and Claims. Accepted work closes through the tracker with a final Checks run record. Read the current source for its exact contract.
 
    `/implement` remains a compatibility command for an explicit old invocation. Read its source and retain the user's arguments when they choose it; recommend `/implement-spec` for new planned work.
