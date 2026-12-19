@@ -30,6 +30,7 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 
 - **[pr](./pr/SKILL.md)**: Write a concise PR body with a visual summary, before/after evidence, and the reversibility and scope of the merge.
 - **[fresh-agent](./fresh-agent/SKILL.md)**: Streamline bloated AGENTS.md files: remove proven stale guidance, merge repeated rules, and reorganize instructions while preserving effective constraints and approvals.
+- **[fresh-code](./fresh-code/SKILL.md)** Revisit existing code, reproduce bugs and rank improvements for a separate planning pass.
 - **[fresh-spec](./fresh-spec/SKILL.md)**: Refresh an existing spec from current code evidence, retaining unmet requirements and flagging unresolved differences.
 - **[prototype](./prototype/SKILL.md)**: Build a throwaway prototype to answer a design question: a single shareable HTML file for state/logic, or several toggleable UI variations.
 

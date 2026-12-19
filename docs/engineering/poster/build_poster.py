@@ -383,8 +383,8 @@ node(1650, 575, 440, 170, "story", cmd="SPEC / BACKLOG", label="Both, or just th
 text(440, 678, "Tell → react → revise → confirm", F(28), fill=LANES["story"]["dark"])
 text(440, 730, "Code-backed facts and wishes stay separate. Drafts only; no code or published issues.", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
 
-# =================== INSTRUCTION AND SPEC MAINTENANCE ===================
-# Insert above the footer so both standalone skills are visible beside the map.
+# =================== PERIODIC MAINTENANCE ===================
+# Insert above the footer so all three maintenance skills are visible beside the map.
 MAINTENANCE_TOP, MAINTENANCE_HEIGHT = 3720 + STORY_HEIGHT, 410
 flow = img
 img = Image.new("RGB", (W, flow.height + MAINTENANCE_HEIGHT), BG)
@@ -392,15 +392,19 @@ img.paste(flow.crop((0, 0, W, MAINTENANCE_TOP)), (0, 0))
 img.paste(flow.crop((0, MAINTENANCE_TOP, W, flow.height)), (0, MAINTENANCE_TOP + MAINTENANCE_HEIGHT))
 d = ImageDraw.Draw(img)
 y = MAINTENANCE_TOP
-panel(80, y + 25, 1920, y + 355, "tidy", 'Maintain instructions and specs · When needed')
-d.line([(1000, y + 80), (1000, y + 270)], fill=LANES["tidy"]["fill"], width=4)
-text(120, y + 85, "/fresh-agent", MONO(36), fill=LANES["tidy"]["dark"])
-text(1040, y + 85, "/fresh-spec", MONO(36), fill=LANES["tidy"]["dark"])
-text(120, y + 142, 'AGENTS.md grown bloated over time?', F(28), maxw=820)
-text(1040, y + 142, 'The code changed, but the spec did not?', F(28), maxw=820)
-text(120, y + 198, 'Prune stale guidance. Merge duplicates. Organize the rules.\nKeep effective constraints and explicit approvals.', F(25, False), maxw=820, spacing=1.5)
-text(1040, y + 198, 'Refresh stale descriptions from current code evidence.\nKeep unmet requirements and unresolved gaps visible.', F(25, False), maxw=820, spacing=1.5)
-text(120, y + 300, 'Both commands can be typed or used automatically for matching tasks. Part of the full collection, outside the daily kit.', F(23, False), fill=GRAY, maxw=1760)
+panel(80, y + 25, 1920, y + 355, "tidy", 'Maintain instructions, specs and code · When needed')
+maintenance = [
+    ('/fresh-agent', 'AGENTS.md getting too long?', 'Prune stale guidance and merge repeats.\nKeep constraints and explicit approvals.'),
+    ('/fresh-spec', 'Has the code outgrown its spec?', 'Update stale facts from the code.\nKeep unmet requirements and open gaps.'),
+    ('/fresh-code', 'New model, old code?', 'Reproduce bugs and flag uncertainties.\nTake selected findings to /to-plan.'),
+]
+for x in (700, 1300):
+    d.line([(x, y + 80), (x, y + 270)], fill=LANES["tidy"]["fill"], width=4)
+for x, (command, question, detail) in zip((120, 730, 1330), maintenance):
+    text(x, y + 85, command, MONO(36), fill=LANES["tidy"]["dark"])
+    text(x, y + 142, question, F(28), maxw=550)
+    text(x, y + 198, detail, F(25, False), maxw=550, spacing=1.5)
+text(120, y + 300, 'Use these commands directly or let the agent match a maintenance request. All three sit outside the daily kit.', F(23, False), fill=GRAY, maxw=1760)
 
 # =================== BUILD AND CLOSE-OUT COMMANDS ===================
 # Put the current commands directly after the lanes, before session recovery.

@@ -12,6 +12,8 @@ Write one self-contained Markdown execution plan for this change. **A fresh agen
 
 Read the original request, decisions, corrections and relevant linked material. Treat summaries as indexes. A later focus on one product leaves the others in scope unless the user changed that decision.
 
+For a `fresh-code` report, carry only the user-selected findings into scope. Resolve an explicit filter to IDs. If selection is missing, ask which outcomes to plan. Recheck each selected ID against current behavior and preserve its evidence, affected products, regression and control cases. Keep unresolved claims in Open and proposed fixes adjustable. Account for stale or already resolved IDs explicitly.
+
 Privately list each promised product, capability and interaction. Record the source, duration, affected paths and any consequential reason for each decision. Classify each once. Only agreed decisions and applicable rules create requirements. Keep unaccepted suggestions out of the agreement.
 
 - **Commitments** include required results, compatibility, limits and binding technical choices.

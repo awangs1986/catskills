@@ -157,6 +157,7 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `ask-matt` | The full map, not the smaller solo kit | The work involves a team or a situation this kit deliberately leaves out |
 | `fresh-agent` | Periodic instruction maintenance outside the daily kit | AGENTS.md has grown bloated; prune stale guidance, consolidate rules, and preserve effective constraints and approvals |
 | `to-spec` | Optional published specification | Explicit requests and projects that require this format |
+| `fresh-code` | Periodic review outside the daily kit | Check unchanged code for real failures and worthwhile improvements. Bring selected IDs to `/to-plan` |
 | `fresh-spec` | Periodic spec maintenance outside the daily kit | Refresh an existing spec from current code evidence while preserving unmet requirements |
 | `implement` | Compatibility command outside the daily kit | The human explicitly names an old invocation; new planned builds use `/implement-spec` |
 | `wayfinder` | Dense multi-session planning for efforts too foggy for one head | You start a greenfield product, or you're splitting a grown project into packages (see *When the project gets big*) |
@@ -461,6 +462,7 @@ Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-plan`
 | Which library / how does this API work now | `research` |
 | Check the architecture | `/improve-codebase-architecture` |
 | Simplify AGENTS.md after months of accumulated instructions | `/fresh-agent`: edited instructions with stale guidance removed and duplicates merged, preserving explicit approvals |
+| Revisit the project with a new model | `/fresh-code` examines existing paths. `/fresh-code revisit` compares evidence with a prior report |
 | Refresh an outdated spec against current code | `/fresh-spec`: supported updates, source evidence, and remaining requirement gaps |
 | Get the agent back on track after a long session | `/refocus` |
 | Learn from repeated agent mistakes in a session | `/retro`: propose a check or standing rule for you to choose; use Fix to repair a live failure |

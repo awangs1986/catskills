@@ -14,6 +14,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `diagnosing-bugs` | kit | A real bug is hard to reproduce, flaky, slow, or has an unknown cause |
 | `domain-modeling` | kit | Domain terms or relationships need clarification and documentation |
 | `fresh-agent` | full-map | Periodic instruction cleanup sits outside the daily kit; use this standalone when AGENTS.md has grown bloated with repeated or stale guidance |
+| `fresh-code` | bring-back | Reassess existing code after a model upgrade or revisit earlier findings without needing a diff or a known bug |
 | `fresh-spec` | full-map | Periodic spec maintenance sits outside the daily kit; use this standalone to reconcile documentation with current code without erasing requirements |
 | `grill-me` | full-map | A patient, thorough design interview with no repository or persistent docs |
 | `grill-with-docs` | kit | The product picture is shared and design decisions remain in a workspace |

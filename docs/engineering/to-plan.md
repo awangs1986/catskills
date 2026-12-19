@@ -15,6 +15,7 @@ You invoke this by typing `/to-plan`. The agent won't reach for it on its own.
 | Your situation | Next step |
 | --- | --- |
 | The team can describe success and wants a technical approach | `/to-plan` in the discussion or with a reference to it |
+| You selected findings from [fresh-code](./fresh-code.md) | `/to-plan <report path> FC-01 FC-03` keeps the selected IDs and checks the evidence against current code |
 | People disagree about a result or a counterexample | [grill-with-docs](./grill-with-docs.md) to settle that question |
 | A current plan already covers the outcomes | [to-tickets](./to-tickets.md) with that plan |
 | The project explicitly requires a published [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](./to-spec.md) remains available |

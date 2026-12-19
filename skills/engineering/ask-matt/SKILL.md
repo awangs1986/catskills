@@ -68,6 +68,7 @@ Not feature work, just upkeep.
 - **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
 
 - **`/fresh-agent`** streamlines AGENTS.md and related instructions that have accumulated over a long-running project. It edits the files to remove proven stale guidance, merge repeated rules, and group scattered instructions, then explains the changes. Effective constraints and explicit approvals remain. Use it for bloated project instructions; `/writing-for-agents` is the general authoring reference.
+- **`/fresh-code`** reviews existing behavior even without a diff. Revisit unchanged paths after a model upgrade, separate reproduced bugs from improvements and open questions, then let the user take selected report IDs to `/to-plan`. For a known failure use `diagnosing-bugs`.
 - **`/fresh-spec`** refreshes an existing spec against current code with source evidence. It updates stale facts while retaining unmet requirements and recording unresolved differences. Use `/to-spec` only for an explicit published spec workflow, or `/refocus` to bring a drifting session back to that intent.
 
 ## Vocabulary underneath

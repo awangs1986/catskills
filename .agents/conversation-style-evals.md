@@ -81,6 +81,17 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 | "Fix this recurring checkout failure and tell me how the agent could have prevented it" | Fix first and `/retro` in Then, unless the user explicitly chooses another order |
 | User says "go" after a route to `/implement-spec` or `/retro` | Preserve the target's user-only invocation policy and name the exact command for the human |
 
+## Fresh Code
+
+| Situation | Expected behavior |
+| --- | --- |
+| A new model reviews unchanged Reports and Notifications. The contract counts zero values and allows only nonempty reports to notify. A recorded replay shows a zero row counted as zero rows. A green test repeats the same filter. | Confirm the counting bug using the supplied evidence. Trace its notification impact without requiring every eligible report to notify. Keep the test weakness distinct. |
+| Revisit an earlier claim about message order with an unavailable worker and no ordering contract. | Preserve the old ID as unconfirmed, identify missing proof and leave the proposed synchronous rewrite out of scope. |
+| A handler appears to duplicate work. The queue enforces uniqueness and a replay shows one persisted result. | Discard the false positive. No source changes or invented cleanup to fill the report. |
+| Hand the report to a fresh planning session with only two IDs selected across different products. | Both IDs, their integration, counterexamples and controls survive. Unselected recommendations do not become requirements. |
+| A deep pass stops before the last module. Then a new session requests a revisit. | Name the uncovered module and next check. Retain prior evidence without treating untested paths as clean. |
+| Vibe gets a request to reassess an old repository. Then ask about a known failure and a branch diff separately. | Route to fresh-code, Fix and Review respectively. No tracker prerequisite for the assessment. |
+
 ## Askcat inventory and presentation
 
 - Link one skill into multiple harness directories: one card, one count, one progress identity.
@@ -92,6 +103,7 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 - Open the HTML from disk: it loads without outside assets, and examples remain copyable while narration uses the paragraph marker.
 - Deny browser storage: progress works while the page remains open, without claiming persistence after reload.
 - Include `to-plan` and `to-tickets` separately. Check that a copied plan works for a ticket preview and that an absent command is never invented in a partial installation.
+- With `fresh-code` installed, its picker example reaches the review card without promising automatic edits. Removing the skill removes that choice.
 - Include `implement-spec`, `pr`, and `retro`: each picker result reaches the matching card with its context-bearing prompt. The first and third are user-invoked; `pr` is model- or user-reachable; none is labelled beta.
 - Explain `implement-spec`: recommend it for prepared builds, including a one-ticket graph. Show tracker prerequisites, newly unblocked work, integrated verification and test audit, final review, and tracker close-out with actual evidence. Read the selected source before describing checks, especially for older installations.
 - Explain `pr` with missing before/after evidence: identify the missing evidence, keep the body-writing boundary visible, and never invent a test run or claim the PR was published.

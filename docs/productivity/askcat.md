@@ -31,6 +31,8 @@ Chapters follow the workflow: start here, picture the product when that route is
 
 The picker separates five easy-to-confuse requests: align the product experience, design acceptance cases, run those cases, audit the existing tests, and research an external fact. It never recommends an unavailable command. A partial installation produces a smaller guide rather than invented cards.
 
+When [fresh-code](../engineering/fresh-code.md) is installed, its picker path starts with an existing project and no known failure. The card shows how a report separates reproduced errors from improvements and open questions. A specific failure goes to Fix and a branch diff goes to Review.
+
 With the current planning skills installed, the guide shows how to follow a promise from [to-plan](../engineering/to-plan.md) to a specific check in [to-tickets](../engineering/to-tickets.md). Each deliverable has its own section in the plan. The guide can show how a shared rule gets a different check on each affected path. The picker offers separate paths for writing the plan and drafting tickets when installed. A complete plan works in a fresh session without tracker setup. The ticket card explains that the agent checks dependencies and public test boundaries before asking whether the ticket size works for publication.
 
 The selected current files also determine these three routes when installed. Each must have a card and a reachable picker result, with a usable example and the right invocation label:
