@@ -13,9 +13,7 @@ No setup, code or tracker is required. Use the user's language in the conversati
 
 ## 1. Listen first
 
-With no story yet, invite the user to describe the finished product naturally:
-
-> Imagine your product is finished and someone starts using it. What does it do, how do they use it, and what should the experience be like?
+With no story yet, invite the user to describe the finished product, how someone uses it and what they should experience. Let the user supply the situation and vocabulary.
 
 If the user already told part of the story, capture it without asking them to repeat it. For a saved story, check the original entries and reuse confirmation of an unchanged scope and revision. If asked to tell a story from code instead, explain the user-only role and invite their own account. A legacy agent-written narrative can supply background only. Recover original user messages where possible.
 
@@ -32,7 +30,9 @@ Let the user finish. Use these lenses to index what they volunteer. When you can
 | Mental model | What the user expects the product to feel like or behave like, including useful analogies; ask only if it materially affects the experience. It may be irrelevant or intentionally unspecified. |
 | Version boundary | What belongs in this version, what is deferred, and which important choices are still open. |
 
-Let the user speak. Short, rough, mixed-language, technical or contradictory entries are valid source material. Do not demand a polished story or a complete technical design. Ask neutral questions, not leading fictional scenarios written by the agent. If options help, keep them explicitly outside the story until the user states their own decision. For a short answer such as "yes" or "the second one", preserve the exact user answer and link the exact question or option as clearly labeled provenance outside the user story body when the referent is unambiguous. Ask again only when the context cannot resolve a material decision. Never present agent-authored text as a user quotation.
+Accept rough, short, mixed-language and contradictory entries. Ask neutral questions using only the user's situation. Preserve a short answer exactly and keep the original question or option it refers to separately as labeled context. Ask again only when a material ambiguity remains.
+
+Preserve the user's illustrations and analogies verbatim. Use IDs and exact passage references to distinguish the intended comparison from incidental details. Never rewrite or omit source text to make that distinction. Keep suggestions separate from decisions. An illustration alone never commits the user to its approach.
 
 ## 3. Structure without rewriting
 
@@ -44,7 +44,7 @@ The index is navigation, not a second story. No assistant-written narrative, inf
 
 ## 4. Confirm and save
 
-For the first confirmation, show the complete original entries with the category index, scope, version and unresolved or deferred questions. Ask explicitly whether this is the intended product for the named scope. Do not treat "keep going", a format choice, partial approval or silence as confirmation. After approval, show only the verbatim additions and affected references for confirmation of a changed revision. Preserve the prior approved version until then.
+For the first confirmation, show the complete original entries with the category index, scope, version and unresolved or deferred questions. Ask explicitly whether this is the intended product for the named scope. Continuing the conversation, selecting a format, partial approval and silence do not confirm a revision. After approval, show only the verbatim additions and affected references for confirmation of a changed revision. Preserve the prior approved version until then.
 
 Read [OUTPUTS.md](OUTPUTS.md) for the exact structure and destination. On explicit story confirmation, save the confirmed `story.md`; no additional SPEC or BACKLOG is required. If the workspace is read-only, return the complete Markdown inline. If the user pauses earlier, offer or retain a clearly marked draft; only a confirmed revision is an acceptance reference.
 

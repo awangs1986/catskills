@@ -13,7 +13,9 @@ Check exactly what `/to-plan` needs from the user. They can describe what they w
 
 Honor the named story and version. Otherwise locate the matching `story.md` or original user conversation. If several fit, ask only which one governs. If the original is missing, identify the missing source and suggest `/tell-a-story`. A tracker, repository, separate spec and installed sibling skills are optional.
 
-Check who said what, the confirmed scope and revision, contextual answers and later corrections. A legacy agent-written scene or account of current behavior can explain the baseline. It cannot supply intended user commitments. Recover the original user entries where possible. Keep every unaffected promise when a correction replaces just one passage.
+Use the user's original entries, their context and the confirmed scope and revision. Apply later corrections only to the passages they change. Recover missing originals where possible. Earlier agent narratives and existing behavior can establish a baseline, never a promise.
+
+Use an illustration only for the point the user made. Carry forward explicit decisions, including those expressed within an illustration. Leave incidental details out of the requirements, questions and acceptance checks. If removing an incidental detail makes a supposed gap disappear, skip the question. Keep assumptions from other projects and sample material out of the handoff.
 
 ## 2. Check the whole experience
 
@@ -22,33 +24,29 @@ Privately trace each promised product, its consumers and their interactions for 
 | Check | What the agent must be able to establish for the plan |
 | --- | --- |
 | Coherent | Follow a person or caller from a real starting point through an action and the product's response to a useful result. The pieces connect, the constraints can coexist and the result solves the stated problem. |
-| Feasible | Identify a credible way to deliver that result within the intended product form, resources, authority and hard constraints. Distinguish a physical deliverable from software about it. An unknown implementation detail can go to planning with a proposed investigation. |
+| Feasible | Identify a credible way to deliver the intended result within the available capabilities, authority and hard constraints. An unresolved implementation detail can go to planning with a proposed investigation. |
 | Verifiable | Name an observation that would distinguish success from a plausible wrong result, including any promised absence of side effects. A person can judge an experience. Derive the check yourself without inventing thresholds or demanding a test script. |
 
 Use current agreements and accessible evidence to resolve facts. Check alternatives before treating one failed approach as an impossible product. Missing tools today can limit evidence without preventing a future check. When a fact genuinely blocks planning, identify the investigation needed. Never ask the user to research it for you.
 
 ## 3. Ask only for a missing product decision
 
-Before asking, identify the precise outcome or source ID that fails a check, the plan commitment or acceptance check you cannot write, and what different answers would change for the user. Ask only if the missing answer belongs to the user and the plan would otherwise guess the product, contradict a constraint or lack a way to tell success from failure. When several implementations deliver the same experience, choose among them during planning. An empty template field, an unspecified edge case or a desire for greater precision earns no question.
+Identify the affected source passage, which of the three checks fails, and the commitment or acceptance check that `/to-plan` would have to guess. Ask only when the answer belongs to the user and materially changes what they receive or how they judge it. Leave equivalent implementations, unspecified nonessential details and test design to planning.
 
-Ask **one short question in everyday terms**, then wait. Anchor it in the user's own situation. Let them answer by describing what happens next. Start with the earliest uncertainty that changes the rest. If the request cannot be delivered as stated, explain the specific limit and ask what the user actually wants to receive. Never silently narrow it to a convenient substitute.
+Ask **one short, neutral question** in the user's own terms, then wait. Start with the uncertainty that affects the rest. If delivery appears impossible, explain the specific limit and clarify the intended result. Do not suggest a different product as the default. If the confirmed result is still impossible, report the blocker once.
 
-- "Build me a rocket to the Moon." With no context, ask "I can build software here. What do you want to end up with, a game you can play, a simulation you can run, or something else?" Do not assume a game. If they confirm the goal is a physical rocket, state the delivery limit and stop.
-- "A player steers a lunar lander onto the marked pad and wins when it stops there." With no conflicting constraints, all three checks pass. Leave the engine, physics implementation and test tools to planning.
-- "Make search better." If the story leaves the goal unclear, ask what someone should find or experience that they cannot today. Avoid asking for a ranking algorithm or performance target.
-
-After an answer, recheck only affected promises and their interactions. Stop as soon as all three checks pass. Never ask a closing "anything else?" question. Carry explicit constraints forward. Honor delegated choices within their bounds. If the user defers or cannot answer, give the remaining scope once and stop. A contextual "yes" or "the second one" settles a clear choice. Clarify only if the referent is genuinely ambiguous and still blocks the plan.
+Accept a short reply when its meaning is clear from context. Respect delegated choices within their bounds. Recheck only affected promises and interactions. Stop when all three checks pass. If the user defers or cannot decide, name the affected scope and stop asking.
 
 ## 4. Preserve the source and hand off
 
 Readiness and confirmation are separate. Reuse explicit approval of the unchanged revision, including an exact inline source. A draft, an unconfirmed correction or a clear answer alone cannot authorize a new revision. If approval alone is missing, request only that confirmation. Never reopen product questions that already passed the checks.
 
-Keep secrets out of the record. If necessary, request a safe source before saving. Preserve every original entry verbatim. For additions, follow the existing record layout or append a stable ID and exact user text in chronological order. Keep question or option text for contextual replies like "the second one" as labeled context outside the user text. Update category references, passage-level corrections and open IDs. Show the change for explicit confirmation, or the full original if never confirmed. Only then save the matching story with its revision and exact confirmation, retaining earlier approval records. Use inline output if the source is inline or read-only. Never replace the story with a summary.
+Keep secrets out of the record. If necessary, request a safe source before saving. Append the user's exact text in chronological order with a stable ID. Keep the exact question or option needed to interpret a short reply as separate, labeled context. Update category references, passage-level corrections and open IDs. Show the change for explicit confirmation, or the full original if never confirmed. Only then save the matching story with its revision and exact confirmation, retaining earlier approval records. Use inline output if the source is inline or read-only.
 
 Return one short verdict for the requested scope. Include any pending confirmation in the affected scope. A first working path alone cannot make the whole product ready.
 
 - **READY** when all in-scope outcomes and interactions pass all three checks and the source is confirmed. Give the exact story reference and revision with `/to-plan`. Zero further questions.
-- **PARTIAL** when some confirmed work stands alone and other outcomes or integrations are blocked. Give a copyable handoff carrying the revision, ready IDs and every blocked ID with its reason. For example, `/to-plan story.md rev 3. Plan S01 independently. Keep S02 and integration S03 in Open until the cancellation outcome is settled.`
+- **PARTIAL** when some confirmed work stands alone and other outcomes or interactions are blocked. Give a copyable `/to-plan` handoff with the source, revision and ready IDs. Carry each blocked ID and its reason into Open. Use only IDs and outcomes from this story.
 - **BLOCKED** when no independent outcome can be planned faithfully. Name the missing source, decision, confirmation or external constraint and the smallest way forward. Do not issue a ready handoff.
 
 For inline material, include the exact applicable source and context in a cross-session handoff. Keep one story. The user starts the next command. No intermediate spec, tickets, implementation or acceptance claim.

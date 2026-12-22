@@ -18,14 +18,14 @@ Honor a `match-story` handoff. Plan each ready outcome and retain every blocked 
 
 For a `fresh-code` report, carry only the user-selected findings into scope. Resolve an explicit filter to IDs. If selection is missing, ask which outcomes to plan. Recheck each selected ID against current behavior and preserve its evidence, affected products, regression and control cases. Keep unresolved claims in Open and proposed fixes adjustable. Account for stale or already resolved IDs explicitly.
 
-Privately list each promised product, capability and interaction. Record the source, duration, affected paths and any consequential reason for each decision. Classify each once. Only agreed decisions and applicable rules create requirements. Keep unaccepted suggestions out of the agreement.
+Privately list each promised product, capability and interaction. Record the source, duration, affected paths and any consequential reason for each decision. Classify each once. Only agreed decisions and applicable rules create requirements. Use an illustration only to interpret the point it supports. Trace each binding detail to the current agreement. Never import incidental details from an analogy, sample plan, prior project or unaccepted suggestion.
 
 - **Commitments** include required results, compatibility, limits and binding technical choices.
 - **Forbidden effects** are outcomes that must never occur during use. They need evidence on every affected path.
 - **Deferred work** names features explicitly postponed and why.
 - **Open** identifies undecided behavior and exactly what it blocks.
 
-Assign an ID to every independently testable promise, even when the source has no number. Preserve existing IDs across revisions. Split compound clauses under their parent (`R6.1`, `R6.2`) and merge duplicates. Preserve exact qualifiers when safe. Use quotation marks only for contiguous source text. Cite corrections separately or paraphrase the final decision.
+Assign an ID to every independently testable promise, even when the source has no number. Preserve existing IDs across revisions. Split compound clauses into distinct IDs under their parent and merge duplicates. Preserve exact qualifiers when safe. Use quotation marks only for contiguous source text. Cite corrections separately or paraphrase the final decision.
 
 **Ready to design when** each deliverable and interaction has a section assigned and every decision, rejection, exception and approval is accounted for. Check earlier turns for omissions. Recover missing sources when available. Mark unresolved gaps against the affected work and continue with independent parts. Keep this inventory private.
 
@@ -35,15 +35,15 @@ Read the relevant project instructions, glossary, ADRs, implementation, tests an
 
 Compare the change with earlier plans and tests. Shipped or superseded plans are historical even if still labelled active. Explain conflicts with old tests, preserve continuing guarantees and respect explicit approvals. Surface uncertain rules before relying on them.
 
-**Ready to write when** each outcome has a current or proposed starting point, an observable check and the facts needed to interpret it. Choose a concrete route and explain the main trade-off. Resolve reversible details yourself. If plausible alternatives change visible behavior beyond the agreement, record the difference in Open. For example, "up to three pinned notes" bounds the count but leaves rejection versus replacement undecided.
+**Ready to write when** each outcome has a current or proposed starting point, an observable check and the facts needed to interpret it. Choose a concrete route and explain the main trade-off. Resolve reversible details yourself. If plausible alternatives change visible behavior beyond the agreement, record the difference in Open. A constraint alone does not specify how to handle every case outside it.
 
 ## 3. Write one section per deliverable
 
-Group by the result a user or caller can verify. Give a promised platform, its first application and their agreed integration separate sections. A small change may need just one section. Ticket count is decided later.
+Group by the result a user or caller can verify. Give each independently promised result and interaction its own section. Preserve the actual scope even when it differs from the structure of earlier plans. A small change may need just one section. Ticket count is decided later.
 
 Keep each outcome beside its code context, contracts, proposed route, dependencies and proof. Define each cross-cutting rule once in Shared. List exactly which commitment IDs it governs. Attach the local check to those IDs only.
 
-Keep each promise at the interface where it was made. An API returning an error does not decide the message or screen the user sees. Put unspecified behavior at the other interface in Open. Likewise a display limit only constrains the display.
+Keep each promise at the interface where it was made. Apply it elsewhere only when the agreement supports that extension. Record any unresolved product decision in Open.
 
 Keep every essential definition and decision in this file. A path or external reference helps later verification but cannot replace the underlying facts.
 
@@ -68,7 +68,7 @@ Current code: <entry point, present behavior, relevant tests and gaps>
 
 **Commitments**
 
-- <ID> <binding result and source, or shared ID> | <caller and setup → expected observation, failing example and evidence>
+- <ID> <binding result and source, or shared ID> | <caller and setup → expected observation, failure signal and evidence>
 
 **Forbidden effects**
 
@@ -84,18 +84,15 @@ Open: <decision → IDs blocked and what can proceed>
 
 Write each check once beside its ID. Keep prohibitions under Forbidden effects only. Verification adds only how to run the checks. State any duration that differs from the plan's scope. Identify missing evidence and separate planned checks from actual results.
 
-These checks illustrate how to preserve the actor and the evidence in a ticket.
-
-- When reuse is promised, assign a separate commitment even when the source gives it no number. For example, `Q1 Reusable queue | With the first app absent, a print client submits a job through the public API and sees it pending. Requiring app initialization fails.`
-- For a shared restriction, cite its ID with the local evidence. For example, `F8 on P1 | Open a draft preview with a recording sender. Expect zero send attempts. Any attempt fails.` Give P2 its own observation when F8 applies there too.
+When independent use is promised, give it its own ID and a check that exercises it independently. For a shared restriction, cite its ID on every affected path and specify how to observe compliance and detect a violation there.
 
 **A section is complete when** each promised actor in its outcome has a numbered check, and the section plus Shared identifies direct prerequisites, adjustable choices and what needs renewed agreement. Distinguish convenient order from real dependencies. Mark unknown commands, evidence and approvals as unknown.
 
 ## 4. Check the handoff
 
-Compare the plan with the original agreement in both directions. Check every quote verbatim. Revisit every limit, "only", "never", "keep" and approval. Account for each in the right section. Could a different implementation satisfy the agreement but fail a check? Narrow that check. Keep optional mechanisms in the proposed route.
+Compare the plan with the original agreement in both directions. Check every quote verbatim. Revisit every limit, "only", "never", "keep" and approval. Account for each in the right section. Could a different implementation satisfy the agreement but fail a check? Narrow that check. Keep optional mechanisms in the proposed route. Remove any acceptance condition supported only by incidental details in an illustration.
 
-Then use only the draft. Recover each deliverable, integration, restriction, open decision and real blocker. Match each shared rule's declared paths to its local checks in both directions. Try a plausible wrong result, such as a service hard-coded to its first consumer. Repair any gaps. Finally, trim repeated facts, commands and explanations. Preserve every ID, qualifier and path-specific observation. Keep this review private.
+Then use only the draft. Recover each deliverable, integration, restriction, open decision and real blocker. Match each shared rule's declared paths to its local checks in both directions. Check that a plausible violation of each promise would fail its acceptance check. Repair any gaps. Finally, trim repeated facts, commands and explanations. Preserve every ID, qualifier and path-specific observation. Keep this review private.
 
 **Ready to hand off when** all in-scope outcomes have evidence criteria and the first path is actionable. Mark a draft if scope or the first viable path is blocked. The plan expires with this change and stays out of standing project rules.
 

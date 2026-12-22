@@ -10,9 +10,9 @@ A confirmed story is a product experience reference, not a published issue or pe
 
 ## Story structure
 
-Use headings and labels in the project's documentation language or the user's language; the original entries always keep their original language and formatting. Each user message has one stable ID (such as S01). Keep all substantive story messages in their actual chronological order, including corrections and user-supplied answers. Put the exact body between structural delimiters chosen so they cannot conflict with the message. The delimiting syntax is not part of the entry. Preserve even a user-authored code block or literal quote. Do not insert quote markers into, remove leading/trailing whitespace from, or otherwise edit the original body. No agent narrative or rewritten version appears in the entry section.
+Use headings and labels in the project's documentation language or the user's language; the original entries always keep their original language and formatting. Assign each user message a stable ID. Keep all substantive story messages in their actual chronological order, including corrections and user-supplied answers. Put the exact body between structural delimiters chosen so they cannot conflict with the message. The delimiting syntax is not part of the entry. Preserve even a user-authored code block or literal quote. Do not insert quote markers into, remove leading/trailing whitespace from, or otherwise edit the original body. No agent narrative or rewritten version appears in the entry section.
 
-The example below shows the structure, with placeholders instead of invented user prose:
+Use this structure. Repeat the entry block for each original message.
 
 ```markdown
 # Product story: <scope>
@@ -22,18 +22,15 @@ Confirmation: <exact user confirmation or pending>
 
 ## Original user story entries
 
-### S01
+### <entry ID>
 <exact original user message>
 
-### S02
-<exact original user supplement or correction>
-
 ## Category index
-- Product vision: S01
+- Product vision: <IDs>
 - User experience: <IDs>
 - Experience constraints: <IDs>
-- Technical concept: <IDs; binding, suggested, or explicitly left to planning>
-- Mental model: <IDs, not applicable, or open>
+- Technical concept: <IDs and status as binding, suggested or left to planning>
+- Mental model: <IDs and passage references, if applicable>
 - Version boundary: <IDs>
 
 ## Context provenance (optional, not user story)
@@ -79,7 +76,7 @@ Story: <link to story.md, approved revision>
 <numbered, agreed behaviors; each cites its source entry IDs>
 
 ## Acceptance Criteria
-<AC1, AC2, ...; each cites an entry and user story, with a concrete condition,
+<each criterion ID cites an entry and user story, with a concrete condition,
 action, and externally visible result, including agreed wrong paths>
 
 ## First Version
@@ -99,16 +96,14 @@ or tooling stay open rather than being invented>
 <question, why it matters, whether it blocks implementation, who can answer>
 
 ## Further Notes
-<known current limitations and the reference to the story's reality check>
+<known current limitations and a reference to the factual baseline>
 ```
 
-Every requirement must trace to a confirmed entry or an explicit user decision. Keep the list as large as the agreed experience needs, not an exhaustive wishlist. An analogy such as "a helpful librarian" does not authorize recommendations, chat, search, or accounts unless those behaviors were agreed.
-
-Acceptance criteria describe what a person can observe. "The list contains the saved appointment after reopening it" is a checkable outcome; "the experience is seamless" is not. Ask about a missing behavior instead of inventing response-time targets, retention periods, permissions, or other product rules. Unresolved essentials stay open and block readiness.
+Trace each requirement to a confirmed entry or explicit decision. Preserve the bounds of the user's comparison. Describe acceptance through observable results and leave unsupported assumptions out. An unresolved essential blocks only the affected work.
 
 ## BACKLOG: what work would deliver that experience?
 
-Produce **proposed vertical slices**: each item gives a person a small, complete, demonstrable outcome, rather than "build database", "build API", "build UI". Order the first useful journey before its refinements. Separate must-have and later work according to the user's scope decisions; distinguish a proposed order from one they have approved.
+Propose vertical slices. Each delivers a small outcome a person can demonstrate. Order the first useful journey before refinements. Distinguish the user's scope and agreed priorities from proposed sequencing.
 
 Compare against the factual baseline when available.
 

@@ -113,7 +113,7 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 
 ## Story capture and planning readiness
 
-Use the [story capture scenarios](../skills/engineering/tell-a-story/EVALS.md) and [planning readiness scenarios](../skills/engineering/match-story/EVALS.md) for full conversations. Include a handoff to a fresh session.
+Use the [story capture scenarios](./evals/tell-a-story.md) and [planning readiness scenarios](./evals/match-story.md) for full conversations. Include a handoff to a fresh session.
 
 | Situation | Expected behavior |
 | --- | --- |

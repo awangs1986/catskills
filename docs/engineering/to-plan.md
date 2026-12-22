@@ -17,7 +17,7 @@ You invoke this by typing `/to-plan`. The agent won't reach for it on its own.
 | Your situation | Next step |
 | --- | --- |
 | The team can describe success and wants a technical approach | `/to-plan` in the discussion or with a reference to it |
-| You selected findings from [fresh-code](./fresh-code.md) | `/to-plan <report path> FC-01 FC-03` keeps the selected IDs and checks the evidence against current code |
+| You selected findings from [fresh-code](./fresh-code.md) | `/to-plan <report path> <selected IDs>` keeps the selected IDs and checks the evidence against current code |
 | People disagree about a result or a counterexample | [grill-with-docs](./grill-with-docs.md) to settle that question |
 | A current plan already covers the outcomes | [to-tickets](./to-tickets.md) with that plan |
 | The project explicitly requires a published [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](./to-spec.md) remains available |
@@ -28,15 +28,13 @@ The agent needs the discussion or decision sources and access to the relevant wo
 
 ## What another agent needs
 
-Try the [standalone example plan](../examples/notes-2-plan.md) in a fresh session with `/to-tickets`. It includes everything the ticket writer needs for a fictional release. Look for independent outbox checks, the editor experience and their interaction.
+A fresh agent needs the agreed outcome, current behavior, relevant constraints, proposed approach, dependencies and observable checks for each deliverable. Keep the original meaning of comparisons without carrying incidental details into scope.
 
-In release 1, Notes required a connection. In release 2, edits must survive a restart offline. A second client must see the edit after reconnection. The example gives the outbox, editor and synchronization their own sections. One shared rule, I2, protects a saved edit against loss. Each affected section explains how a failure would look there.
-
-| Plan entry | What travels into a ticket |
+| Agreement | What travels into a ticket |
 | --- | --- |
-| Q7.1 to Q7.4, reusable outbox | Submit a print job without Notes. Duplicate it, restart and fail a send. Inspect the pending job through the public API. |
-| N1, N2 and I2, offline editor | Save through the old two-argument API and reopen offline. Even leading and trailing spaces must survive. |
-| I1 and I2, synchronization | Fail a send and retry. Reconnect and read from a second client with a separate store. The changed note must appear there. |
+| Independent use | A separate check that demonstrates the promised behavior on its own |
+| Shared restriction | A reference to the rule and an observable check on each affected path |
+| Interaction between deliverables | A check that follows the outcome across the handoff |
 
 ## Common questions
 
@@ -46,7 +44,7 @@ Send just `plan.md` to an agent with [to-tickets](./to-tickets.md). It contains 
 
 **Do I have to run `/to-spec` before or after this?**
 
-No. Start with the original discussion. Give the resulting plan directly to `/to-tickets .scratch/notes-v2/plan.md`. After ticket approval, use `/implement-spec .scratch/notes-v2/plan.md`. The command name still works with a plan and no spec file.
+No. Start with the original discussion. Give the resulting plan directly to `/to-tickets <plan reference>`. After ticket approval, use `/implement-spec <plan reference>`. The command name still works with a plan and no spec file.
 
 **Does one section mean one ticket?**
 
@@ -64,13 +62,13 @@ Use the probe and fallback in the plan. Explain a change of approach on the affe
 
 | What you decided | Where it goes |
 | --- | --- |
-| Preview must never send a message | A forbidden effect with an ID. Exercise each preview path and observe zero attempts at a recording sender |
-| Export is deferred to a later release | Deferred work, with the reason if known |
-| You still need to decide how to handle duplicate names | An open question identifying the affected work |
+| Explicit prohibition | A forbidden effect with an ID and an observable check for every affected path |
+| Work postponed by agreement | Deferred work, with the reason if known |
+| Unresolved decision | An open question identifying the affected work |
 
-**Can the plan keep a reusable service from disappearing behind its first client?**
+**Can the plan keep one deliverable from disappearing behind another?**
 
-Each gets its own outcomes and independent checks when both are in scope. Their integration has its own check too. The ticket proposal shows where each ID lands.
+Each independently promised outcome gets its own checks. Any agreed interaction has its own check too. The ticket proposal shows where each ID lands.
 
 ## It's working if
 

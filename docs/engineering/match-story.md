@@ -15,15 +15,19 @@ Type `/match-story` to check an existing story. Only you can start it. Your own 
 | Situation | Next step |
 | --- | --- |
 | You want to tell the story in your own words | [tell-a-story](./tell-a-story.md) |
-| You want to catch gaps before planning | `/match-story .scratch/search/story.md` or supply the original conversation |
+| You want to catch gaps before planning | `/match-story <story reference>` or supply the original conversation |
 | You already know what to build and want a plan | [to-plan](./to-plan.md) directly |
 | You want to explore design trade-offs in depth | [grill-with-docs](./grill-with-docs.md) |
 
 ## What makes a story ready?
 
-Imagine you say, "Build me a rocket to the Moon." The most useful question is what you expect to receive. A playable mission, a simulation and physical hardware lead to different promises. The agent cannot deliver a physical rocket and cannot quietly substitute a game.
+The agent checks three things privately, using only the intended experience and its actual constraints.
 
-Now imagine you already described a game where a player steers a lander onto a marked pad and wins when it stops there. The agent can follow that journey, see a feasible software product and check that landing on the pad wins while missing it does not. You can leave the game engine and test tools to planning.
+- **Coherence.** The user can get from a starting point to a useful result. All promised interactions fit together.
+- **Feasibility.** There is a credible way to deliver the intended result. The agent can choose how to build it during planning.
+- **Verification.** Someone could observe the result and tell whether the promise was met.
+
+A comparison can clarify your intent. Only the part you actually adopt becomes a requirement. The agent asks one question at a time, and only when it cannot write a faithful plan without your decision.
 
 | Verdict | What happens next |
 | --- | --- |
@@ -39,11 +43,11 @@ Describe what someone does and what changes for them. The agent investigates fac
 
 **Will I have to tell the story twice?**
 
-No. A short answer like "the second one" works when the options are clear. The agent preserves the answer and records the options separately. Only a new or changed revision needs confirmation. It never rewrites your story to fit a proposed solution.
+No. A short answer works when its meaning is clear from context. The agent preserves the answer and records the options separately. Only a new or changed revision needs confirmation. It never rewrites your story to fit a proposed solution.
 
 **What if I cannot answer a question?**
 
-The agent records which outcome still depends on that decision and stops asking. It carries the gap in the handoff. It creates no extra planning document. For example, a registry can be usable on its own while cancellation across the registry and runner remains undecided. A partial handoff keeps the runner and the integration visible in the next plan.
+The agent identifies what still depends on the decision and stops asking. The handoff keeps the blocked scope visible while independent work can proceed. No extra planning document is needed.
 
 ## It's working if
 

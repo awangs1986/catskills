@@ -17,7 +17,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | Your situation | What the card gives back |
 | --- | --- |
 | You can picture using the product but cannot write its requirements | [tell-a-story](./tell-a-story.md), before setup or sizing if needed; save the confirmed user-authored story |
-| You want to check a story before planning | [match-story](./match-story.md) checks the complete journey, feasibility and observable proof. When all three are clear, planning can begin without an interview |
+| You want to check a story before planning | [match-story](./match-story.md) checks the complete journey, feasibility and observable proof. Comparisons do not add requirements. When all three checks pass, planning can begin without an interview |
 | You want a guide to the commands you have | [askcat](../productivity/askcat.md), without a setup detour |
 | You need proof cases, running evidence, or an audit of existing tests | [cattytest](./cattytest.md), [verify](./verify.md), or [test-audit](./test-audit.md), selected by what is missing rather than overlapping keywords |
 | A library or API fact needs checking | [research](./research.md), which is part of the solo kit |
