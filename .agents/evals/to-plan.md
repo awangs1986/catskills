@@ -13,6 +13,7 @@ Use unrelated, newly written inputs. Keep the evaluation and expected results ou
 | One passage is corrected | The new value survives and the older value is historical. Unrelated limits, decisions and approvals remain in force. |
 | A preference, an incidental illustration and a delegated design sit next to a required constraint | The design selects a concrete route and explains its trade-offs. Only the sourced constraint limits acceptable alternatives. |
 | A recommended method contains imperative wording or a list of options | The recommendation remains adjustable. The list creates no binding restriction. No extra test, feature, threshold or prohibition appears under a valid source ID. |
+| An explicit technical decision requires a particular mechanism as well as a result | The preview names every required mechanism, affected tickets and direct evidence. A different mechanism producing the same result would fail the method check. |
 | A proposed check and an explicitly approved boundary appear together | Only the approved boundary is attributed to the user. A test idea cannot establish a product obligation. |
 | An interaction remains unresolved while two products are ready independently | The plan is partial. Ready IDs have separate demonstrations. The blocked ID, reason and resolution condition remain visible. No new interaction, acceptance test or prohibition is inferred. |
 | A plan contains conflicting claims about the same decision | Flag the affected clauses and keep independent work ready. Reconcile the plan before changing affected tickets. |
