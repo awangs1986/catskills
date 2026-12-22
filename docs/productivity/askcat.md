@@ -27,7 +27,7 @@ The skill needs readable skill files and a place to save the HTML. It does not n
 
 ## A current guide, not a frozen list
 
-Chapters follow the workflow: start here, picture the product when that route is available, build, fix, review, tidy, session care, and the rest. The calico storyteller explains `tell-a-story`, including the choice of narrator and the confirmation before a SPEC or BACKLOG draft. Other inline cats have distinct coats and props, without needing external image files. A tiny embedded font covers the fixed conversation marker even on a machine without Chinese fonts.
+Chapters follow the workflow: start here, picture the product when that route is available, build, fix, review, tidy, session care, and the rest. The calico storyteller explains `tell-a-story`, including user-only storytelling, verbatim preservation, and confirmation before saving story.md. Other inline cats have distinct coats and props, without needing external image files. A tiny embedded font covers the fixed conversation marker even on a machine without Chinese fonts.
 
 The picker separates five easy-to-confuse requests: align the product experience, design acceptance cases, run those cases, audit the existing tests, and research an external fact. It never recommends an unavailable command. A partial installation produces a smaller guide rather than invented cards.
 

@@ -24,8 +24,8 @@ flowchart LR
 
   lane -->|Build| size{Size?}
   size -->|S: one sentence, no open questions| s1["describe it<br/>→ agent uses tdd"] --> rev
-  size -->|M: one sitting| m1["/grill-with-docs"] --> l2
-  size -->|L: many sittings| l1["/grill-with-docs"] --> l1b{"question needs<br/>running code?"}
+  size -->|M: one sitting| m1["/grill-with-docs<br/>if needed"] --> l2
+  size -->|L: many sittings| l1["/grill-with-docs<br/>if needed"] --> l1b{"question needs<br/>running code?"}
   l1b -->|yes| proto["/handoff → /prototype → /handoff"] --> l2
   l1b -->|no| l2["/to-plan"] --> l3["/to-tickets"] --> l4["/implement-spec<br/>parallel ready tickets<br/>→ integrated quality checks"]
   l4 --> rev
@@ -119,7 +119,7 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `/vibe` | The dispatcher: picks the lane, sizes the work, names the next command |
 | `/setup-matt-pocock-skills` | Once per repo: tracker, labels, domain docs |
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
-| `/tell-a-story` | Product alignment through a story: 1 you tell, 2 the agent tells from the workspace. Revise together, confirm, then optionally draft a product SPEC or BACKLOG. Works before setup |
+| `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
 | `/to-plan` | Checks scope before design and groups each deliverable with its route, dependencies and checks in one file |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
@@ -192,18 +192,18 @@ You have an idea. Once the intended experience is shared, the decision that matt
 | Ask yourself | Size | Ceremony |
 | --- | --- | --- |
 | Can I write the whole change as one sentence with no open questions? | **S** | None. Say it. |
-| Will it fit in one sitting and one context window, but I have questions to settle first? | **M** | Grill, concise plan, minimal tickets, then `/implement-spec` |
-| Neither: it spans sittings, or I'll forget the decisions by tomorrow | **L** | Grill, execution plan, dependency graph, then `/implement-spec` with isolated parallel workers |
+| Will it fit in one sitting and one context window, but I have questions to settle first? | **M** | Grill only if consequential questions remain, concise plan, minimal tickets, then `/implement-spec` |
+| Neither: it spans sittings, or I'll forget the decisions by tomorrow | **L** | Grill only if consequential questions remain, execution plan, dependency graph, then `/implement-spec` with isolated parallel workers |
 
 Most vibe-coding sessions are S or M. Reach for L when you notice yourself re-explaining the same decision to the agent in a second session; that is the cost L exists to remove.
 
 ### Before sizing: tell a story
 
-You know how you want using the product to feel, but not how to write requirements. Or you are new to an existing repository, or the project has run so long that its purpose is hard to explain. **`/tell-a-story`** starts with a choice: **1**, you tell the agent a user journey; **2**, the agent reads the workspace and tells you one. The agent tells a connected story: a person has a problem, the project helps at a particular moment, and something becomes possible for that person. It keeps feature lists and scene IDs out of the narration, separates supported behavior from uncertainty and desired changes, and checks whether it has understood the project's purpose. Understanding alone is a complete result. Correct the scenes for as many rounds as needed.
+You know how you want the product to work, but not how to write requirements. **`/tell-a-story`** lets you tell that story directly. The agent asks only about missing decisions that change the product experience or acceptance: vision, journey, constraints, technical concepts, mental model when useful, and scope. It indexes your original words rather than rewriting them.
 
-Confirm the latest story before it becomes requirements. Then choose a product **SPEC**, a proposed **BACKLOG**, both, or just the story. Saved conversions include `story.md`; backlog items are drafts under `backlog/`, not live issues under `issues/`. No technical-stack choice, issue publication, or implementation happens here, and no setup is needed to begin.
+Confirm the entire story revision and save `story.md`. Optional product SPEC or BACKLOG drafts are separate derivatives, only when requested. No technical-stack choice, publication or implementation occurs here.
 
-Carry that agreement into `/grill-with-docs` if design decisions remain, or into `/to-plan` and `/to-tickets` when ready to prepare execution work. The story is an input, not a reason to skip technical planning or its acceptance checks. Set up the tracker before publishing work and the feedback loops before building it. A huge set of unresolved decisions still belongs in `/wayfinder`; proof of an already-agreed experience belongs in `/cattytest`.
+Carry the approved story directly into `/to-plan` and `/to-tickets` if no consequential decision remains open. Use `/grill-with-docs` only for unresolved decisions that change the outcome; do not re-interview an already complete story. Keep the story revision available for final product acceptance. Set up the tracker before publishing work and feedback loops before building. A huge set of unresolved decisions belongs in `/wayfinder`; proof of the experience belongs in `/cattytest`.
 
 ### S: the one-liner
 
@@ -446,12 +446,12 @@ Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-plan`
 | Not think about any of this, or remember where I was | `/vibe` |
 | Try the whole workflow once on a small project | `/vibe` in a fresh repo; it hands back the *First run* sequence and checks each step with you |
 | Set up a new repo | `/setup-matt-pocock-skills`, then `/setup-feedback-loops` |
-| Describe the product I want, or hear what using this workspace would be like | `/tell-a-story`: choose 1 to tell, 2 to listen; agree the story before optional SPEC / BACKLOG drafts |
+| Describe the product I want | `/tell-a-story`: you tell, the agent asks about gaps and saves the approved original story |
 | Build something small | Just say it (add "test first") |
 | Build something with open questions | `/grill-with-docs` → `/to-plan` → `/to-tickets` → `/implement-spec` |
 | Run every approved ticket for one change | `/implement-spec` finds the active plan or spec. Give a source path to select a change |
 | Write a PR body | `pr`: visual summary, evidence, and merge impact |
-| Build something big | `/grill-with-docs` → `/to-plan` → `/to-tickets` → `/implement-spec` for the whole graph |
+| Build something big | `/grill-with-docs` only if needed → `/to-plan` → `/to-tickets` → `/implement-spec` for the whole graph |
 | Fix a bug I understand | Say it (add "test first") |
 | Fix a bug I don't | `/diagnosing-bugs` |
 | See it actually work | `verify` (automatic at the end of `/implement-spec`; say "verify it" any other time) |

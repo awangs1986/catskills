@@ -1,32 +1,60 @@
-# From a story to a product agreement
+# Save the user's story
 
-Read this only when saving an agreed story or converting it to SPEC, BACKLOG, or both. The story stays the source; the documents make it usable for planning without requiring the user to learn requirements-writing first.
+Read this for the required story artifact, and for a SPEC or BACKLOG only when the user explicitly requests that separate derivative. The original story remains the source of product intent.
 
-## Where the drafts live
+## Destination
 
-Use the project's established product-draft location if it has one. Otherwise use:
+Use the project's established product-story location, otherwise `.scratch/<feature>/story.md`. Show the path before writing. Read existing files first; preserve unrelated work. On a revisit, append new original entries and present the updated index and revision for confirmation. Never overwrite an approved source entry. If a different product occupies the path, choose a separate location with the user. Without a writable workspace, provide the full Markdown inline.
 
-```text
-.scratch/<feature>/story.md                    the agreed narrative and evidence
-.scratch/<feature>/spec.md                     only when SPEC was requested
-.scratch/<feature>/backlog.md                  only when BACKLOG was requested, an index
-.scratch/<feature>/backlog/<NN>-<slug>.md       one proposed work item per file
+A confirmed story is a product experience reference, not a published issue or permission to implement. Optional derivative documents live beside it as `spec.md`, `backlog.md` and `backlog/<NN>-<slug>.md`. Keep draft backlog files out of the tracker's `issues/` directory; no issue publication or triage changes.
+
+## Story structure
+
+Use headings and labels in the project's documentation language or the user's language; the original entries always keep their original language and formatting. Each user message has one stable ID (such as S01). Keep all substantive story messages in their actual chronological order, including corrections and user-supplied answers. Put the exact body between structural delimiters chosen so they cannot conflict with the message. The delimiting syntax is not part of the entry. Preserve even a user-authored code block or literal quote. Do not insert quote markers into, remove leading/trailing whitespace from, or otherwise edit the original body. No agent narrative or rewritten version appears in the entry section.
+
+The example below shows the structure, with placeholders instead of invented user prose:
+
+```markdown
+# Product story: <scope>
+Revision: <revision>
+Status: <draft or confirmed>
+Confirmation: <exact user confirmation or pending>
+
+## Original user story entries
+
+### S01
+<exact original user message>
+
+### S02
+<exact original user supplement or correction>
+
+## Category index
+- Product vision: S01
+- User experience: <IDs>
+- Experience constraints: <IDs>
+- Technical concept: <IDs; binding, suggested, or explicitly left to planning>
+- Mental model: <IDs, not applicable, or open>
+- Version boundary: <IDs>
+
+## Corrections and scope
+<later entry ID supersedes earlier entry ID or its exact passage; explicit scope>
+
+## Not this version
+<source IDs, or none agreed>
+
+## Open
+<missing or conflicting decision, related IDs, whether it blocks the scope>
+
+## Factual baseline (optional, not user story)
+<source evidence and uncertainty; distinguish code inspection from runtime proof>
+
+## Acceptance reference
+<approved revision and path; compare the complete intended experience with real product behavior>
 ```
 
-Show the intended paths before writing. Read existing files first; never replace a spec, story, or work item from another effort. If a destination is occupied, propose a separate draft name and ask before changing existing content. On a revisit, show the proposed revisions and get permission before applying them. With no writable workspace, return the same Markdown in the conversation instead; don't block on setup.
+For each heading, cite IDs rather than paraphrasing the content. Metadata and factual notes never introduce requirements. If an entry is ambiguous, ask for the user's own clarifying wording. A technical suggestion is not automatically a product constraint. The user can explicitly leave a field undecided or not applicable. In a draft, label missing decisions instead of inventing them.
 
-These are **product drafts**, not published issues. Keep backlog drafts out of the local tracker's `issues/` directory, don't apply triage labels such as `ready-for-agent`, and don't post or modify anything on an external issue tracker. Document status is `draft`, with blocking questions called out explicitly. Story approval is recorded separately from implementation readiness.
-
-## The story record
-
-`story.md` contains:
-
-- **Scope and frame:** which product or feature, current or intended experience, revision, and the user's explicit confirmation of that revision. Record the actual confirmation, not an invented quotation.
-- **Story:** the latest approved narrative in continuous paragraphs. Add a compact scene map with stable IDs below the narrative for requirement references; the identifiers do not turn the story into a numbered feature tour. Keep the vivid narrative here rather than copying it into every work item.
-- **Reality check:** the established project purpose and audience, their evidence or remaining uncertainty, and each consequential scene's supported baseline, source pointer where available, uncertainties, and agreed desired changes. No code yet means no implementation claim. Source inspection and runtime observation are distinct evidence.
-- **First version**, **Not this version**, and **Open:** scope boundaries and unanswered questions, with the ones blocking implementation marked.
-
-When the session changes a current-state story into a future one, retain the baseline in the reality check. A fictional persona or decorative detail does not become a requirement; a requested behavior or outcome does.
+Before saving, check each entry body against its source, including exact wording, punctuation, mixed languages, whitespace and multi-line formatting. Compare the ordered entries with the original conversation, not with any assistant summary. Confirm that the index covers all accepted outcomes and important constraints and that supersession links have an explicit basis. A source message that cannot be recovered exactly is a gap to disclose, not a passage to reconstruct. Do not claim confirmation for an inaccessible or incomplete source.
 
 ## SPEC: what experience are we agreeing to build?
 
@@ -45,10 +73,10 @@ Story: <link to story.md, approved revision>
 <the intended experience and its observable outcome, from the person's side>
 
 ## User Stories
-<numbered, agreed behaviors; each cites its source scene IDs>
+<numbered, agreed behaviors; each cites its source entry IDs>
 
 ## Acceptance Criteria
-<AC1, AC2, ...; each cites a scene and user story, with a concrete condition,
+<AC1, AC2, ...; each cites an entry and user story, with a concrete condition,
 action, and externally visible result, including agreed wrong paths>
 
 ## First Version
@@ -71,7 +99,7 @@ or tooling stay open rather than being invented>
 <known current limitations and the reference to the story's reality check>
 ```
 
-Every requirement must trace to an accepted scene or an explicit user decision. Keep the list as large as the agreed experience needs, not an exhaustive wishlist. An analogy such as "a helpful librarian" does not authorize recommendations, chat, search, or accounts unless those behaviors were agreed.
+Every requirement must trace to a confirmed entry or an explicit user decision. Keep the list as large as the agreed experience needs, not an exhaustive wishlist. An analogy such as "a helpful librarian" does not authorize recommendations, chat, search, or accounts unless those behaviors were agreed.
 
 Acceptance criteria describe what a person can observe. "The list contains the saved appointment after reopening it" is a checkable outcome; "the experience is seamless" is not. Ask about a missing behavior instead of inventing response-time targets, retention periods, permissions, or other product rules. Unresolved essentials stay open and block readiness.
 
@@ -92,7 +120,7 @@ Compare against the reality check first:
 # <NN>: <user-visible outcome>
 
 Status: draft (not a published issue)
-Story: <link and scene IDs>
+Story: <link and entry IDs>
 Spec: <link and criterion IDs, if a SPEC exists; otherwise omit>
 Scope: <first version or later, as agreed>
 
@@ -100,7 +128,7 @@ Scope: <first version or later, as agreed>
 <current baseline versus intended outcome; what the user gains>
 
 ## Acceptance Criteria
-- [ ] <observable result linked to its scene>
+- [ ] <observable result linked to its entry>
 - [ ] <agreed wrong path, where applicable>
 
 ## Blocked by
@@ -114,10 +142,10 @@ A dependency must explain why the outcome cannot be delivered first; mere prefer
 
 ## Check the translation before handing it back
 
-- Every in-scope behavior in the agreed story is covered by the chosen output's criteria or explicitly marked open. Deferred scenes remain deferred.
-- Every criterion and work item traces back to an accepted scene or decision. Remove invented scope.
+- Every in-scope behavior in the agreed story is covered by the chosen output's criteria or explicitly marked open. Deferred entries remain deferred.
+- Every criterion and work item traces back to a confirmed entry or decision. Remove invented scope.
 - If both outputs exist, every proposed slice references the relevant spec criteria, and every requested change is covered by a slice or named blocker. Existing supported behavior does not need fake implementation work.
 - Current behavior, desired changes, and uncertainty are distinguishable without reading code. Source pointers live in the story's reality check; implementation task bodies don't become brittle file-by-file plans.
 - A revision invalidating an earlier draft is called out. Propose updates to all affected outputs and get permission, rather than leaving conflicting versions or silently overwriting approved work.
 
-Return a short summary and ask whether the translation still matches the story. A correction returns to the story loop; update downstream drafts only from the newly confirmed version. Stop before coding or publication.
+Return a short summary and ask whether the translation still matches the story. A correction returns to the user-led story loop; update downstream drafts only from the newly confirmed version. Stop before coding or publication.

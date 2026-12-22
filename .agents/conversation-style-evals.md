@@ -99,7 +99,7 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 - Show only a repository checkout: visibly label a catalog, not a verified installation.
 - Install a new promoted skill: its inventory entry and card appear together; the old hard-coded count is never reused.
 - Install a partial kit: no unavailable picker target or first-run command is invented.
-- Include `tell-a-story`: show the calico storyteller, both narrator choices, revisions and confirmation, and the draft-only boundary.
+- Include `tell-a-story`: show the calico storyteller, user-only storytelling, exact source entries, revisions and confirmation, and the no-code/no-publication boundary.
 - Open the HTML from disk: it loads without outside assets, and examples remain copyable while narration uses the paragraph marker.
 - Deny browser storage: progress works while the page remains open, without claiming persistence after reload.
 - Include `to-plan` and `to-tickets` separately. Check that a copied plan works for a ticket preview and that an absent command is never invented in a partial installation.

@@ -47,7 +47,7 @@ The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-diction
 
 A starting situation that generates work, then merges onto the main flow.
 
-- **You can imagine using the product but cannot write its requirements, or need to understand what an unfamiliar or long-running project is for** → **`/tell-a-story`**. Choose **1** to tell the agent your intended experience, or **2** to first check the agent's factual project picture, then hear a continuous, source-grounded story of someone facing a problem, using the project, and reaching a useful outcome. Correct the shared understanding together; that can be the complete outcome. If further work is wanted, explicitly confirm the latest story, then optionally turn it into a local product SPEC, proposed BACKLOG, or both. No setup is needed; source-supported behavior, uncertainties, and desired changes stay separate.
+- **You can picture the product but cannot write its requirements** → **`/tell-a-story`**. The user tells the story; the agent asks only about consequential gaps and saves the exact original entries with a category index in `story.md` after confirmation. If the story is complete, proceed directly to `/to-plan`; use `/grill-with-docs` only for remaining decisions. No setup needed.
 
   This aligns **what experience to build**, not the stack or a multi-session decision map. Carry the agreed story and drafts into **`/grill-with-docs`** when design decisions remain, or **`/to-plan`** and **`/to-tickets`** when ready to prepare and publish execution work. Product drafts are not automatically ready-for-agent issues. For proof that an already-agreed experience actually works, use **`/cattytest`** instead.
 

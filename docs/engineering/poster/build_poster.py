@@ -231,7 +231,7 @@ s_box = node(250, 1260, 330, 150, "build", label="Just say it", note="“add --j
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="review the tiny change\nbefore merge")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="settle the outcome\nand its limits")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="only if decisions\nremain open")
 m2_cy = place_below(m1_box, 350, 130, cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
 m2_box = node(660, m2_cy, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
@@ -240,7 +240,7 @@ m3_box = node(660, m3_cy, 350, 130, "build", cmd="/implement-spec", cmd_size=30,
 arrow([(660, m2_box[3]), (660, m3_box[1])])
 arrow([(660, m3_box[3]), (660, 1920)])
 # L column
-l1_box = node(1050, 1220, 360, 110, "build", cmd="/grill-with-docs", cmd_size=32, note="stuck? try a prototype")
+l1_box = node(1050, 1220, 360, 110, "build", cmd="/grill-with-docs", cmd_size=32, note="if needed; or prototype")
 l2_cy = place_below(l1_box, 360, 100, cmd="/to-plan", note="code, route and checks")
 l2_box = node(1050, l2_cy, 360, 100, "build", cmd="/to-plan", note="code, route and checks")
 arrow([(1050, l1_box[3]), (1050, l2_box[1])])
@@ -364,24 +364,24 @@ d.ellipse((100, 410, 405, 715), fill=LANES["story"]["fill"])
 paste_cat(cat_storyteller, 105, 425)
 text(252, 725, "The calico storyteller", F(23), fill=LANES["story"]["dark"], align="center")
 text(440, 418, "/tell-a-story", MONO(38), fill=LANES["story"]["dark"])
-text(820, 430, "Choose 1 or 2. Change the story together.", F(25, False), fill=GRAY)
+text(820, 430, "Only you tell the story.", F(25, False), fill=GRAY)
 
 rbox(430, 495, 850, 655, LANES["story"]["fill"], LANES["story"]["edge"], r=22, width=3)
 d.ellipse((453, 516, 497, 560), fill=LANES["story"]["edge"])
 d.text((475, 538), "1", font=F(28), fill="white", anchor="mm")
 text(515, 514, "You tell", F(30), fill=LANES["story"]["dark"])
-text(455, 568, "A person, a goal,\nthe experience you want.", F(24, False), maxw=370, spacing=1.3)
+text(455, 568, "Product vision, journey,\nexperience and constraints.", F(24, False), maxw=370, spacing=1.3)
 
 rbox(885, 495, 1305, 655, LANES["story"]["fill"], LANES["story"]["edge"], r=22, width=3)
 d.ellipse((908, 516, 952, 560), fill=LANES["story"]["edge"])
 d.text((930, 538), "2", font=F(28), fill="white", anchor="mm")
-text(970, 514, "Agent tells", F(30), fill=LANES["story"]["dark"])
-text(910, 568, "Who needs this project?\nA story makes it clear.", F(24, False), maxw=370, spacing=1.3)
+text(970, 514, "Agent asks", F(30), fill=LANES["story"]["dark"])
+text(910, 568, "Fill material gaps;\nkeep your exact words.", F(24, False), maxw=370, spacing=1.3)
 
 arrow([(1325, 575), (1410, 575)], color=LANES["story"]["edge"], width=5, head=18)
-node(1650, 575, 440, 170, "story", cmd="SPEC / BACKLOG", label="Both, or just the story", note="Only after you confirm", cmd_size=29)
-text(440, 678, "Tell → react → revise → confirm", F(28), fill=LANES["story"]["dark"])
-text(440, 730, "Code-backed facts and wishes stay separate. Drafts only; no code or published issues.", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
+node(1650, 575, 440, 170, "story", cmd="story.md", label="Your original words", note="Only after you confirm", cmd_size=29)
+text(440, 678, "Tell → clarify → confirm → save", F(28), fill=LANES["story"]["dark"])
+text(440, 730, "Technical choices can change. The original story anchors final acceptance.", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
 
 # =================== PERIODIC MAINTENANCE ===================
 # Insert above the footer so all three maintenance skills are visible beside the map.

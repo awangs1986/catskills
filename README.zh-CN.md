@@ -33,7 +33,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 - **`/vibe`**：一条命令解决"我现在该干啥"。它看一眼你的仓库，告诉你走哪条道，下一步敲哪条命令。你不用背整张地图。
 - **`/tell-a-story`**：讲一个真人怎样使用产品的故事，或者通过一个连贯的人物故事，重新认识陌生或运行多年的项目到底有什么用。先对齐理解，需要时再整理成产品 SPEC 或待办 BACKLOG。不用先学会写专业需求。
-- **四步完成规划**。先聊想法，再用 `/grill-with-docs` 对齐关键决定，接着 `/to-plan` 写方案，最后 `/to-tickets` 拆票。换个会话，每个产品要交付什么、怎么验收，都能从方案里找到。
+- **规划开发**。先聊想法，只有关键决定未定时才用 `/grill-with-docs`，接着 `/to-plan` 写方案，最后 `/to-tickets` 拆票。换个会话，每个产品要交付什么、怎么验收，都能从方案里找到。
 - **定期维护**。用 `fresh-code` 重查存量代码，按价值排列改进建议。`fresh-agent` 精简长期变臃肿的 AGENTS.md，清理过时内容、合并重复规则；`fresh-spec` 对照当前代码更新过时规格，同时保留未实现需求。
 - **会话兜底**：`refocus`、`handoff`、`takeover`。聊偏了、要换地方、会话直接没了，都有招。
 - **`/askcat`**：一只猫在一个 HTML 页面上，把你装的每个 skill 用大白话讲一遍，说的是你的话。
@@ -48,7 +48,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 | 事情 | 以前哪里出错 | 你敲什么 | agent 做什么 |
 | --- | --- | --- | --- |
-| **把产品想明白** | 知道想要什么体验，却不会写需求；agent 只好猜产品该长什么样 | `/tell-a-story` | 你讲用户故事，或者 agent 讲一个人遇到问题、借助项目采取行动、处境发生变化的故事；一起修改、确认，再选产品 SPEC、待办 BACKLOG、两者都要，或者只保留故事 |
+| **把产品想明白** | 知道想要什么体验，却不会写需求；agent 只好猜产品该长什么样 | `/tell-a-story` | 只由你讲故事；agent 补问关键缺口、索引原文并保存确认过的故事，供最终产品验收使用 |
 | **把需求聊清楚** | 你讲一遍，agent 点头说懂了，做出来是另一个东西 | `/grill-with-docs` | 用例子、反例和范围限制问清什么算做对，可随时调整的技术细节交给 agent |
 | **拆成小块** | 拆票时漏掉了一整个产品 | `/to-plan` 然后 `/to-tickets` | agent 对照方案核查每个产品及联动的验收条件，修正依赖，选好测试边界。你只需决定是否按这个粒度发布 |
 | **实现并验证改动** | 多个 ticket 已就绪，手动逐个推进很慢 | `/implement-spec` | 在独立 worktrees 中并行实现就绪任务，合入一个集成分支，验证运行结果、审计测试、审查代码，再附证据完成 tracker 收尾 |
@@ -82,12 +82,12 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 **第 0 步，每个仓库做一次。** `/setup-matt-pocock-skills` 定两件事：issue 存哪(个人项目用本地 Markdown，想用 issue 和 PR 就用 GitHub)，词汇表存哪。`/setup-feedback-loops` 把 typecheck、lint、测试、冒烟测试、日志和浏览器串成一条命令，每条都亲手弄红一次给你看。开发和验证环节全指着这些回路干活；没有它们，agent 就是在蒙。
 
-**车道 1，Build：我有个想法。** 如果还说不清产品用起来该是什么体验，先 `/tell-a-story`，没初始化也能用。选 1 由你讲故事，选 2 听 agent 照着工作区讲；先对齐体验，再规划开发。可选的 SPEC 和 BACKLOG 是本地产品草稿，不是已经发布的 issue。
+**车道 1，Build：我有个想法。** 如果还说不清产品用起来该是什么体验，先 `/tell-a-story`，没初始化也能用。只由你讲故事，确认逐字保留的 `story.md`。故事已完整就直接规划；只有影响结果的未决问题才需要 Grill。
 
 产品画面对齐了，再掂掂开发的分量：
 
 - **S**，一句话说得清：直接说，再加一句"先写测试"。agent 自己会用 `tdd`。
-- **M** 一次能干完。先聊想法，用 `/grill-with-docs` 对齐没定的关键问题，接着 `/to-plan` 写方案，最后 `/to-tickets` 拆票。小功能可能一张票就够。
+- **M** 一次能干完。先聊想法，仅在关键问题未决时使用 `/grill-with-docs`，接着 `/to-plan` 写方案，最后 `/to-tickets` 拆票。小功能可能一张票就够。
 - **L** 跨多个会话，步骤一样。把 `plan.md` 单独交给新 agent，就可以用 `/to-tickets` 拆票。遇到只能靠运行代码回答的问题，先用 `prototype` 验证。
 
 两种规模都先审阅拆票方案，批准后才发布。开发时用 `/implement-spec`，它会沿着工单里的引用查找方案，也会在本地 `issues/` 目录旁查找 `.scratch/<change>/plan.md`。你也可以直接指定方案或已有的规格文档，例如 `/implement-spec .scratch/search/plan.md`。只有需要另行发布正式规格时才用 `/to-spec`。
@@ -168,7 +168,7 @@ npx skills@latest add awangs1986/catskills
 ```
 /vibe                       → 上次做到哪，现在走哪条道
 /vibe add CSV export        → 一张路线卡：车道、下一条命令、然后干啥
-/tell-a-story               → 你讲或听用户故事，把产品体验对齐
+/tell-a-story               → 你讲产品故事，逐字保存原文
 /askcat                     → 一只猫把装好的 skill 全讲一遍
 ```
 
@@ -196,7 +196,7 @@ npx skills@latest add awangs1986/catskills
 </table>
 
 - **老师**认路。不想动脑子就敲 `/vibe`；想一页看懂整套东西就敲 `/askcat`。
-- **讲故事的三花猫**先问谁来讲。你可以描述想要的使用体验，也可以听 agent 照着代码讲；多轮修改、确认后，再选 SPEC、BACKLOG，或者只留下故事。
+- **讲故事的三花猫**听你讲故事，追问关键缺口，将你的原话保存为确认过的 `story.md`，不改写。
 - **检查员**不信绿色。`verify` 把应用跑起来，一条条过验收，每条结论一张截图；`test-audit` 把测试翻译成业务话，再故意改坏代码，看测试是真报警还是装睡。
 - **侦探**不瞎猜。`diagnosing-bugs` 拿不到变红的命令就不开口，拿到了才按六步往下走。
 - **卫士**把 diff 看两遍，一遍看规范，一遍看约定的行为；改动碰到网上够得着的地方，就把安全清单带上。
@@ -214,7 +214,7 @@ npx skills@latest add awangs1986/catskills
 | [`fresh-code`](./skills/engineering/fresh-code/SKILL.md) | 用新模型重查长期未改的功能，区分可复现的错误、具体改进和待验证的疑点。把选中的编号交给 `/to-plan`。 |
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | 对照当前代码更新过时 spec，提供来源证据，保留未实现需求并标明尚未解决的差异。 |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | 上游有个 `ask-matt`，二十七个 skill 全覆盖的路由器。一个人用不了那么多，这里换成一张小地图：每个岔路都有默认走法，再加一张 First run 卡片，和一段"隔两周回来，上次做到哪" |
-| [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | 不会写专业需求，也能讲一个人怎么使用产品的故事。双向讲故事先对齐体验，再把确认过的场景转成产品 SPEC 或待办 BACKLOG，不急着选技术栈 |
+| [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | 记录用户原文中的产品体验、约束、技术构想及心智模型，不改写；保存确认过的故事供验收使用 |
 | [`setup-feedback-loops`](./skills/engineering/setup-feedback-loops/SKILL.md) | `tdd` 要跑测试，`verify` 要起应用，`diagnosing-bugs` 要读日志。原来没人管这些东西接没接好，更没人证明它们真会报警 |
 | [`verify`](./skills/engineering/verify/SKILL.md) | 测试全绿，应用不一定能用。总得有人把它跑起来，拿着证据一条条对验收标准 |
 | [`test-audit`](./skills/engineering/test-audit/SKILL.md) | agent 写的测试，写出来就是过的。翻译成业务话、再拿变异体去捅一捅，是不懂测试的人唯一能做的检查 |
@@ -257,7 +257,7 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：推荐用来执行方案和已批准工单的入口。按依赖关系并行执行就绪 tickets，合入一个集成分支，完成运行验证、测试审计、代码审查和 tracker 收尾，给出检查台账。
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**：拿不准用哪个 skill、走哪条流程，就问它。管着仓库里所有能敲的 skill 的路由器。
 - **[vibe](./skills/engineering/vibe/SKILL.md)**：一个人的调度：看你走四条道里的哪条(build、fix、review、tidy)，活有多大，下一条敲啥。整张地图里专给一个人挑出来的那部分。
-- **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**：你讲想要的使用体验，或 agent 用连贯的人物故事讲清陌生项目的用途；多轮修改、确认后，转成产品 SPEC 或待办 BACKLOG。不写代码，不自动发布 issue。
+- **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**：逐字记录用户产品故事，只追问关键缺口，确认后保存 `story.md`。不写代码，不自动发布 issue。
 - **[refocus](./skills/engineering/refocus/SKILL.md)**：长会话跑偏了，把它拉回来：当前方案、ticket、每个决定对照原始材料重读一遍，看做出来的东西对不对得上，偏了就报出来，材料里没写清的问一轮再接着干。
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** 只追问会改变结果或验收方式的决定。把长期有效的术语和难以撤销的决定记进术语表和 ADR。
 - **[triage](./skills/engineering/triage/SKILL.md)**：issue 按分诊角色的状态机往下走。

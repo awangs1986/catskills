@@ -34,7 +34,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `takeover` | kit | A fresh session must recover an old record, export, or handoff |
 | `tdd` | kit | Build one concrete behavior or known fix test-first |
 | `teach` | full-map | Learning a topic over time, rather than touring this skill kit |
-| `tell-a-story` | kit | Align the product experience: 1 user tells, 2 agent tells from source, then revise and confirm |
+| `tell-a-story` | kit | User tells the intended product story; ask about consequential gaps, confirm and save verbatim `story.md` |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
 | `to-plan` | kit | Group agreed outcomes, code and checks by deliverable in one execution plan for direct ticketing before tracker setup |

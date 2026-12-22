@@ -1,5 +1,5 @@
 interface:
   display_name: "Tell a Story"
-  short_description: "Understand a project through a human story and align its purpose"
+  short_description: "Capture and structure the user's verbatim product story"
 policy:
   allow_implicit_invocation: false
