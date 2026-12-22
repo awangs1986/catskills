@@ -36,6 +36,9 @@ Confirmation: <exact user confirmation or pending>
 - Mental model: <IDs, not applicable, or open>
 - Version boundary: <IDs>
 
+## Context provenance (optional, not user story)
+<entry ID → exact original question or option, labeled agent context, only as needed to interpret an unambiguous user answer>
+
 ## Corrections and scope
 <later entry ID supersedes earlier entry ID or its exact passage; explicit scope>
 
@@ -52,7 +55,7 @@ Confirmation: <exact user confirmation or pending>
 <approved revision and path; compare the complete intended experience with real product behavior>
 ```
 
-For each heading, cite IDs rather than paraphrasing the content. Metadata and factual notes never introduce requirements. If an entry is ambiguous, ask for the user's own clarifying wording. A technical suggestion is not automatically a product constraint. The user can explicitly leave a field undecided or not applicable. In a draft, label missing decisions instead of inventing them.
+For each heading, cite IDs rather than paraphrasing the content. Metadata and factual notes never introduce requirements. If the original question or option resolves the meaning of a short answer, keep the user answer verbatim and cite that context outside the entry body. Ask for clarification only if a material decision remains ambiguous. A technical suggestion is not automatically a product constraint. The user can explicitly leave a field undecided or not applicable. In a draft, label missing decisions instead of inventing them.
 
 Before saving, check each entry body against its source, including exact wording, punctuation, mixed languages, whitespace and multi-line formatting. Compare the ordered entries with the original conversation, not with any assistant summary. Confirm that the index covers all accepted outcomes and important constraints and that supersession links have an explicit basis. A source message that cannot be recovered exactly is a gap to disclose, not a passage to reconstruct. Do not claim confirmation for an inaccessible or incomplete source.
 

@@ -232,14 +232,14 @@ s_box = node(250, 1260, 330, 150, "build", label="直接说", note="“加 --jso
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="小改动完成后\n合并前检查")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="仅在关键问题\n仍未决定时")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/match-story", cmd_size=32, note="只补关键缺口\n完整故事直接通过")
 m2_box = node(660, 1470, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="一份方案直接拆票\n一个 ticket 也可以")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
 m3_box = node(660, 1700, 350, 130, "build", cmd="/implement-spec", cmd_size=30, note="推荐的实现入口\n整合到一个集成分支")
 arrow([(660, m2_box[3]), (660, m3_box[1])])
 arrow([(660, m3_box[3]), (660, 1920)])
 # L column
-l1_box = node(1050, 1210, 360, 110, "build", cmd="/grill-with-docs", cmd_size=32, note="按需提问或做原型")
+l1_box = node(1050, 1210, 360, 110, "build", cmd="/match-story", cmd_size=32, note="关键缺口才问")
 arrow([(1050, l1_box[3]), (1050, l1_box[3] + 28)])
 l2_box = node(1050, 1375, 360, 100, "build", cmd="/to-plan", note="读代码，写路线和验收条件")
 arrow([(1050, l2_box[3]), (1050, l2_box[3] + 28)])
@@ -339,7 +339,7 @@ text(1090, 3405, "写不出来 → 不是 bug，是需求没对上 → /refocus 
 # =================== FOOTER ===================
 d.line([(80, 3720), (1920, 3720)], fill=(210, 200, 185), width=3)
 text(80, 3745, "第一次来？空仓库里敲 /vibe：一张 First run 卡片带你九步走完整个闭环，每步都跟你确认。", F(27), fill=INK, maxw=1840)
-text(80, 3788, "完整手册：skills/engineering/vibe/WORKFLOW.md   ·   28 个精选 skill，16 个你来敲，12 个 agent 自己用   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
+text(80, 3788, "完整手册：skills/engineering/vibe/WORKFLOW.md   ·   29 个精选 skill，17 个你来敲，12 个 agent 自己用   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
 text(80, 3828, "对齐目标，写方案，拆工单。先变红，再变绿。跑起来，看 Claims，合并前做审查。跑偏了用 refocus，换会话用 takeover。", F(26), fill=LANES["build"]["dark"], maxw=1840)
 
 # =================== PRODUCT STORY ON-RAMP ===================

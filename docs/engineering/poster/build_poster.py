@@ -231,7 +231,7 @@ s_box = node(250, 1260, 330, 150, "build", label="Just say it", note="“add --j
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="review the tiny change\nbefore merge")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="only if decisions\nremain open")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/match-story", cmd_size=32, note="only material gaps\nzero questions if ready")
 m2_cy = place_below(m1_box, 350, 130, cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
 m2_box = node(660, m2_cy, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
@@ -240,7 +240,7 @@ m3_box = node(660, m3_cy, 350, 130, "build", cmd="/implement-spec", cmd_size=30,
 arrow([(660, m2_box[3]), (660, m3_box[1])])
 arrow([(660, m3_box[3]), (660, 1920)])
 # L column
-l1_box = node(1050, 1220, 360, 110, "build", cmd="/grill-with-docs", cmd_size=32, note="if needed; or prototype")
+l1_box = node(1050, 1220, 360, 110, "build", cmd="/match-story", cmd_size=32, note="only material gaps")
 l2_cy = place_below(l1_box, 360, 100, cmd="/to-plan", note="code, route and checks")
 l2_box = node(1050, l2_cy, 360, 100, "build", cmd="/to-plan", note="code, route and checks")
 arrow([(1050, l1_box[3]), (1050, l2_box[1])])
@@ -346,7 +346,7 @@ text(1090, 3405, "Can't write it → not a bug, misaligned requirements → /ref
 # =================== FOOTER ===================
 d.line([(80, 3720), (1920, 3720)], fill=(210, 200, 185), width=3)
 text(80, 3745, "First time? Type /vibe in an empty repo: a First run card walks 9 steps through the whole loop and checks each step with you.", F(27), fill=INK, maxw=1840)
-text(80, 3788, "Handbook: skills/engineering/vibe/WORKFLOW.md   ·   28 curated skills: 16 you type, 12 automatic   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
+text(80, 3788, "Handbook: skills/engineering/vibe/WORKFLOW.md   ·   29 curated skills: 17 you type, 12 automatic   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
 text(80, 3828, "Agree on goals. Plan, then split. Go red, then green. Run it. Read Claims. Review before merge. Recover with refocus or takeover.", F(26), fill=LANES["build"]["dark"], maxw=1840)
 
 # =================== PRODUCT STORY ON-RAMP ===================

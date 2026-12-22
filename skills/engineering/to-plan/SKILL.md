@@ -10,7 +10,7 @@ Write one self-contained Markdown execution plan for this change. **A fresh agen
 
 ## 1. Account for the agreement before designing
 
-Read the original request, decisions, corrections and relevant linked material. Treat summaries as indexes. A later focus on one product leaves the others in scope unless the user changed that decision.
+Read the original request, decisions, corrections and relevant linked material. Treat summaries as indexes. For a story-led change, read the confirmed original story entries and correction/context provenance; preserve the story path and approved revision in the plan header for final product acceptance. Include the actual accepted facts and checks in the plan, not merely pointers, so ticket drafting still works from the plan alone. A match-story verdict identifies readiness and unresolved IDs; it is not a substitute for the original story. Do not rewrite the approved story. A later focus on one product leaves the others in scope unless the user changed that decision.
 
 For a `fresh-code` report, carry only the user-selected findings into scope. Resolve an explicit filter to IDs. If selection is missing, ask which outcomes to plan. Recheck each selected ID against current behavior and preserve its evidence, affected products, regression and control cases. Keep unresolved claims in Open and proposed fixes adjustable. Account for stale or already resolved IDs explicitly.
 
@@ -49,6 +49,7 @@ Use the following shape in the project's document language, otherwise the user's
 # <change>
 Scope: <release or change> | Base: <branch, revision or observed state>
 Status: <active or draft> | Expires: <delivery or supersession, then historical>
+Story: <confirmed path and approved revision, or original source reference; omit when no story was supplied>
 Outcome: <who benefits from each deliverable and how they interact>
 Confirmed test boundaries: <explicit approvals and sources, or none recorded>
 Proposed test boundaries: <additional public interfaces only if needed for proof>

@@ -39,6 +39,7 @@ test("research is not described as excluded by the full router", () => {
 
 test("public build guidance maps plans directly to tickets and keeps existing implementation calls", () => {
   const routes = readFileSync(join(repo, "skills/engineering/vibe/ROUTES.md"), "utf8");
+  assert.match(routes, /^\| `match-story` \| kit \|/m);
   assert.match(routes, /^\| `to-plan` \| kit \|/m);
   assert.match(routes, /^\| `to-tickets` \| kit \|/m);
   assert.match(routes, /^\| `to-spec` \| full-map \|/m);

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Match Story"
+  short_description: "Check a story for material planning gaps only"
+policy:
+  allow_implicit_invocation: false

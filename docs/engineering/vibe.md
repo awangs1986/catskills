@@ -4,7 +4,7 @@
 
 It gives a short, considerate explanation and a route card, then stops. It does not tell the product story, grill, write a plan or [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or start coding; where a lane's first step is a model-invoked skill (`tdd`, `diagnosing-bugs`, `code-review`) it offers to fire that one on a "go", and otherwise you type what the card names.
 
-It is a curated subset, not the full map. The kit is twenty-eight skills chosen for solo work; `wayfinder`, `triage`, `to-questionnaire` and the rest are named as deliberately out, each with the moment to bring it back. The full map stays [ask-matt](ask-matt.md).
+It is a curated subset, not the full map. The kit is twenty-nine skills chosen for solo work; `wayfinder`, `triage`, `to-questionnaire` and the rest are named as deliberately out, each with the moment to bring it back. The full map stays [ask-matt](ask-matt.md).
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -17,6 +17,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | Your situation | What the card gives back |
 | --- | --- |
 | You can picture using the product but cannot write its requirements | [tell-a-story](./tell-a-story.md), before setup or sizing if needed; save the confirmed user-authored story |
+| Already told the product story; only planning gaps remain | [match-story](./match-story.md), then to-plan if ready |
 | You want a guide to the commands you have | [askcat](../productivity/askcat.md), without a setup detour |
 | You need proof cases, running evidence, or an audit of existing tests | [cattytest](./cattytest.md), [verify](./verify.md), or [test-audit](./test-audit.md), selected by what is missing rather than overlapping keywords |
 | A library or API fact needs checking | [research](./research.md), which is part of the solo kit |
@@ -80,7 +81,7 @@ Yes, and after a week you will. The card exists for the first few sessions, and 
 
 **It offered to start `tdd` for me. Is that safe?**
 
-It only fires model-invoked skills, and only after you say go. Every user-invoked step (`tell-a-story`, `grill-with-docs`, `to-plan`, `to-spec`, `to-tickets`, `implement-spec`, `improve-codebase-architecture`, `refocus`, `handoff`, `takeover`) stays yours to type; no skill in this repo can fire those for you.
+It only fires model-invoked skills, and only after you say go. Every user-invoked step (`tell-a-story`, `match-story`, `grill-with-docs`, `to-plan`, `to-spec`, `to-tickets`, `implement-spec`, `improve-codebase-architecture`, `refocus`, `handoff`, `takeover`) stays yours to type; no skill in this repo can fire those for you.
 
 ## It's working if
 
@@ -94,4 +95,4 @@ It only fires model-invoked skills, and only after you say go. Every user-invoke
 
 ## Where it fits
 
-A **run-first dispatcher**: the thing you type when you don't yet know which chain step you're at. It offers [tell-a-story](./tell-a-story.md) when the product experience needs aligning, then hands off to the main chain ([grill-with-docs](grill-with-docs.md) → [to-plan](to-plan.md) → [to-tickets](to-tickets.md) → [implement-spec](implement-spec.md) → [code-review](code-review.md)) at whichever step the size calls for, to [diagnosing-bugs](diagnosing-bugs.md) for a hard bug, and to [improve-codebase-architecture](improve-codebase-architecture.md) for upkeep. [ask-matt](ask-matt.md) remains the router over the whole set, because it covers the situations this one deliberately leaves out.
+A **run-first dispatcher**: the thing you type when you don't yet know which chain step you're at. It offers [tell-a-story](./tell-a-story.md) when the product experience needs aligning, then hands off to the main chain ([match-story](match-story.md) → [to-plan](to-plan.md) → [to-tickets](to-tickets.md) → [implement-spec](implement-spec.md) → [code-review](code-review.md)) at whichever step the size calls for, to [diagnosing-bugs](diagnosing-bugs.md) for a hard bug, and to [improve-codebase-architecture](improve-codebase-architecture.md) for upkeep. [ask-matt](ask-matt.md) remains the router over the whole set, because it covers the situations this one deliberately leaves out.

@@ -17,7 +17,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `fresh-code` | bring-back | Reassess existing code after a model upgrade or revisit earlier findings without needing a diff or a known bug |
 | `fresh-spec` | full-map | Periodic spec maintenance sits outside the daily kit; use this standalone to reconcile documentation with current code without erasing requirements |
 | `grill-me` | full-map | A patient, thorough design interview with no repository or persistent docs |
-| `grill-with-docs` | kit | The product picture is shared and design decisions remain in a workspace |
+| `grill-with-docs` | kit | Explicit broader design or architecture interview in a workspace; story readiness uses match-story |
 | `grilling` | kit | The interview primitive; normally used within an interview wrapper |
 | `handoff` | kit | The live session is handing work to another place or person |
 | `implement-spec` | kit | Find the current plan or spec, report each integration, skip isolated stalls or pause on dependencies, then verify, audit and review the integration branch |
@@ -35,6 +35,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `tdd` | kit | Build one concrete behavior or known fix test-first |
 | `teach` | full-map | Learning a topic over time, rather than touring this skill kit |
 | `tell-a-story` | kit | User tells the intended product story; ask about consequential gaps, confirm and save verbatim `story.md` |
+| `match-story` | kit | Existing user story needs a planning-readiness check; zero questions if complete, only consequential gaps otherwise |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
 | `to-plan` | kit | Group agreed outcomes, code and checks by deliverable in one execution plan for direct ticketing before tracker setup |

@@ -20,6 +20,7 @@ You invoke this by typing `/askcat`; the agent won't reach for it on its own. Pa
 | You want just the next command, not the tour | [vibe](../engineering/vibe.md) |
 | A message from the agent did not land | [wait-what](./wait-what.md) |
 | You need to describe the product experience itself | [tell-a-story](../engineering/tell-a-story.md) |
+| You have a story and want only material planning-readiness questions | [match-story](../engineering/match-story.md) |
 
 ## Prerequisites
 
@@ -82,4 +83,4 @@ Yes. The guide is a snapshot of the files read for that run. Rebuilding refreshe
 
 ## Where it fits
 
-A **standalone onboarding guide** over the available kit. [vibe](../engineering/vibe.md) gives the next command, [ask-matt](../engineering/ask-matt.md) maps the broader flows, and [tell-a-story](../engineering/tell-a-story.md) aligns the product itself. Regenerate this guide when the installed files change; it explains those skills without invoking them.
+A **standalone onboarding guide** over the available kit. [vibe](../engineering/vibe.md) gives the next command, [ask-matt](../engineering/ask-matt.md) maps the broader flows, and [tell-a-story](../engineering/tell-a-story.md) records the product itself and [match-story](../engineering/match-story.md) checks planning readiness. Regenerate this guide when the installed files change; it explains those skills without invoking them.

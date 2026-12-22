@@ -32,7 +32,7 @@ Use these lenses privately, not as a form to make the user fill in. One statemen
 | Mental model | What the user expects the product to feel like or behave like, including useful analogies; ask only if it materially affects the experience. It may be irrelevant or intentionally unspecified. |
 | Version boundary | What belongs in this version, what is deferred, and which important choices are still open. |
 
-Let the user speak. Short, rough, mixed-language, technical or contradictory entries are valid source material. Do not demand a polished story or a complete technical design. Ask neutral questions, not leading fictional scenarios written by the agent. If options help, keep them explicitly outside the story until the user states their own decision. For a short answer such as "yes" or "the second one" whose meaning depends on the question, ask the user to express the actual choice in their own words instead of turning agent-authored text into a user quotation.
+Let the user speak. Short, rough, mixed-language, technical or contradictory entries are valid source material. Do not demand a polished story or a complete technical design. Ask neutral questions, not leading fictional scenarios written by the agent. If options help, keep them explicitly outside the story until the user states their own decision. For a short answer such as "yes" or "the second one", preserve the exact user answer and link the exact question or option as clearly labeled provenance outside the user story body when the referent is unambiguous. Ask again only when the context cannot resolve a material decision. Never present agent-authored text as a user quotation.
 
 ## 3. Structure without rewriting
 
@@ -50,7 +50,7 @@ Read [OUTPUTS.md](OUTPUTS.md) for the exact structure and destination. On explic
 
 The story is independent of the technical execution plan and tickets. Keep it referenced by path and approved revision in later work so the final product can be compared with the complete story, not only the derived acceptance criteria. Only the user can authorize a changed product story. An implementation failure or an expired technical proposal is not a reason to rewrite it.
 
-If the user explicitly requests a product SPEC or draft BACKLOG, use the same approved original entries as sources for that separate derivative artifact; do not modify `story.md`. Go directly to `/to-plan` when the story has no consequential decision left open. Recommend `/grill-with-docs` only for unresolved decisions that materially change the product or its acceptance; do not ask again about agreed details or reversible technical choices. This skill does not select a stack, publish tickets, write product code, or claim the built product was verified.
+If the user explicitly requests a product SPEC or draft BACKLOG, use the same approved original entries as sources for that separate derivative artifact; do not modify `story.md`. Recommend `/match-story <story reference>` to check remaining planning-relevant ambiguity without another broad interview. A complete story can go straight to `/to-plan` when requested. This skill does not select a stack, publish tickets, write product code, or claim the built product was verified.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

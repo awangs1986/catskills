@@ -40,6 +40,7 @@ When present in the inventory, explain these boundaries in the picker instead of
 | User's need | Route |
 | --- | --- |
 | Describe the intended product experience | `tell-a-story`: the user tells, the agent asks about consequential gaps and saves exact confirmed entries in `story.md` |
+| Check an already told story before planning | `match-story`: check consequential planning gaps; a complete story passes with zero questions, no rewritten story or mandatory Grill |
 | Design cases that prove the agreed outcome | `cattytest` |
 | Run already-agreed cases and collect evidence | `verify` |
 | Understand what existing tests claim and whether they can detect faults | `test-audit` |
@@ -60,7 +61,7 @@ For the current `implement-spec` card, show a progress example like `Integrated 
 
 Use observable tells: planned work advances newly unblocked tickets, validates the integration branch, and ends with accepted tracker close-out and actual check evidence; PR writing shows evidence or labels it missing without inventing a run; a retrospective ties ranked candidates to session evidence and pauses for the user's choice. Treat closing tickets with a known FAIL, claiming unrun checks, `pr` merging the branch, or `/retro` silently installing hooks as broken guidance. Reconcile these tells with the selected current source before writing them, especially when describing an older installed version.
 
-When installed, give `to-plan` and `to-tickets` separate picker results. Show `/to-plan` and `/to-tickets .scratch/search/plan.md` as examples. A fresh agent should be able to assign each commitment to a ticket check from the plan alone. Treat a forced extra spec, a proposed technique turned into a requirement, or a shared product missing behind a client demo as broken guidance. An expired plan is history. `to-spec` remains available for explicit spec workflows. Check the selected installed versions before describing this route.
+When installed, give `match-story`, `to-plan` and `to-tickets` separate picker results. Match-story checks readiness; do not route a complete story through a broad Grill. Show `/to-plan` and `/to-tickets .scratch/search/plan.md` as examples. A fresh agent should be able to assign each commitment to a ticket check from the plan alone. Treat a forced extra spec, a proposed technique turned into a requirement, or a shared product missing behind a client demo as broken guidance. An expired plan is history. `to-spec` remains available for explicit spec workflows. Check the selected installed versions before describing this route.
 
 ## 3. Validate and build
 
@@ -74,7 +75,7 @@ When installed, give `to-plan` and `to-tickets` separate picker results. Show `/
    It checks inventory/card equality, invocation and beta flags, unique anchors, labels, source-link safety, important picker routes, unreachable questions and cycles, and the depth limit. It inserts JSON safely, including escaping `<` so a source string cannot terminate the script element. It refuses to overwrite an existing output; use `--force` only after the user approves that replacement.
 3. If Node.js is unavailable, perform the same checks yourself and replace only the **standalone** `/*ASKCAT_DATA*/` line with `window.ASKCAT = <serialized JSON>;`. Escape `<` as `\u003c` and the Unicode line/paragraph separators as `\u2028` / `\u2029`. Do not use raw interpolation or a blanket replacement of every marker mention. State which validation was manual rather than claiming the helper ran.
 4. Resolve each source link from the output file's location, not from the current working directory; URL-encode spaces. Use a real repository URL only when known. Confirm local targets exist. Ask before changing an existing output file, regardless of which build path you use.
-5. Open the result and check a search, a picker path, and a progress tick when a browser is available. Check `tell-a-story`'s card and picker result specifically when installed. For installed `fresh-code`, `to-plan`, `to-tickets`, `implement-spec`, `pr`, and `retro`, also walk each picker path and check its example, invocation label, prerequisites, and working/broken tells against the selected source. The guide must open from disk with no runtime network requests. If browser checking is unavailable, say so.
+5. Open the result and check a search, a picker path, and a progress tick when a browser is available. Check `tell-a-story`'s card and picker result specifically when installed. For installed `fresh-code`, `match-story`, `to-plan`, `to-tickets`, `implement-spec`, `pr`, and `retro`, also walk each picker path and check its example, invocation label, prerequisites, and working/broken tells against the selected source. The guide must open from disk with no runtime network requests. If browser checking is unavailable, say so.
 6. If an initial skill name was supplied, link to `#skill-<name>` only if it is in the inventory. Otherwise explain that it was not found and offer the full tour. Use the host's file viewer when available, otherwise give the path.
 
 ## 4. Hand it back

@@ -371,3 +371,35 @@ for (let mask = 1; mask < 2 ** workflowCards.length; mask++) {
     }
   });
 }
+
+
+test("match-story stays a distinct installed route with a zero-question ready case", () => {
+  const { data, inventory } = fixture();
+  const card = {
+    name: "match-story", invoke: "you", beta: false,
+    oneLiner: "Check an original story for consequential planning gaps.",
+    when: "You already told the product story and want to know whether planning can begin.",
+    see: "READY with zero questions if complete, or the smallest consequential question for a blocked outcome.",
+    example: "/match-story .scratch/search/story.md",
+    tip: "Do not rewrite the story or ask the user to choose reversible technical details.",
+    working: "A complete story passes without questions.",
+    broken: "The agent repeats an already answered product decision or asks about an irrelevant library.",
+    file: "skills/engineering/match-story/SKILL.md",
+  };
+  data.chapters[0].skills.push(card);
+  inventory.skills.push({ name: card.name, invoke: card.invoke, beta: card.beta });
+  const research = data.picker.questions[0].options.pop();
+  data.picker.questions[0].options.push({ label: "Story readiness or research", next: "q2" });
+  data.picker.questions.push({ id: "q2", text: "What is needed?", options: [
+    research, { label: card.when, skill: card.name, prompt: card.example },
+  ] });
+  assert.deepEqual(validateGuide(data, inventory), []);
+  const { document, window } = mount(data, inventory);
+  [...document.querySelectorAll("#pk button")].find((b) => b.textContent === "Story readiness or research").dispatchEvent(new window.Event("click"));
+  [...document.querySelectorAll("#pk button")].find((b) => b.textContent === card.when).dispatchEvent(new window.Event("click"));
+  assert.equal(document.querySelector(".picker .result .ex").textContent, card.example);
+  assert.equal(document.querySelector(".picker .result a").getAttribute("href"), "#skill-match-story");
+  assert.ok(document.querySelector("#skill-match-story .tells .ok").textContent.includes("without questions"));
+  data.picker.questions[1].options[1] = research;
+  assert.ok(validateGuide(data, inventory).some((error) => error.includes("important installed route: match-story")));
+});

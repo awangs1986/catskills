@@ -8,6 +8,8 @@ The file must be sufficient for a fresh agent to draft tickets without the conve
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
 <!-- cat-skills:conversation-doc:end -->
 
+For a story-led change, the approved story path and revision stay referenced in the plan for later acceptance. The plan still contains the full facts and checks for ticket drafting without opening another file. [match-story](./match-story.md) resolves only genuine planning gaps before this step when used.
+
 ## When to reach for it
 
 You invoke this by typing `/to-plan`. The agent won't reach for it on its own.

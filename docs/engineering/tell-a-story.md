@@ -57,4 +57,4 @@ Add your corrections as original entries, and confirm a new revision. Do not rew
 
 ## Where it fits
 
-An optional product-alignment on-ramp before [to-plan](./to-plan.md). Use [grill-with-docs](./grill-with-docs.md) only when consequential decisions remain unclear. The story survives the technical plan and ticket lifecycle and remains available to [verify](./verify.md) and [cattytest](./cattytest.md). [ask-matt](./ask-matt.md) routes the broader collection.
+An optional product-alignment on-ramp before [match-story](./match-story.md), which asks only about consequential planning gaps, then [to-plan](./to-plan.md). A complete story can go straight to planning when requested. The story survives the technical plan and ticket lifecycle and remains available to [verify](./verify.md) and [cattytest](./cattytest.md). [ask-matt](./ask-matt.md) routes the broader collection.

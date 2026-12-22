@@ -24,8 +24,8 @@ flowchart LR
 
   lane -->|Build| size{Size?}
   size -->|S: one sentence, no open questions| s1["describe it<br/>→ agent uses tdd"] --> rev
-  size -->|M: one sitting| m1["/grill-with-docs<br/>if needed"] --> l2
-  size -->|L: many sittings| l1["/grill-with-docs<br/>if needed"] --> l1b{"question needs<br/>running code?"}
+  size -->|M: one sitting| m1["/match-story<br/>story readiness"] --> l2
+  size -->|L: many sittings| l1["/match-story<br/>only material questions"] --> l1b{"question needs<br/>running code?"}
   l1b -->|yes| proto["/handoff → /prototype → /handoff"] --> l2
   l1b -->|no| l2["/to-plan"] --> l3["/to-tickets"] --> l4["/implement-spec<br/>parallel ready tickets<br/>→ integrated quality checks"]
   l4 --> rev
@@ -83,7 +83,7 @@ Trying the workflow for the first time, on a small project, new or existing. Thi
 | 1 | `/setup-matt-pocock-skills` (Local markdown) | `docs/agents/issue-tracker.md` and `domain.md` exist; `CLAUDE.md` has an `## Agent skills` block | It asked about triage labels at length, or wrote nothing |
 | 2 | `/setup-feedback-loops` | You saw **every** loop go red on a deliberate fault before it was declared wired; `docs/agents/feedback-loops.md` has a duration beside each command | It declared a loop done on a green run; a "present" test script that runs zero tests was left alone |
 | 3 | `/vibe <a small feature>` | One route card: lane, size, next command, context rule. It stopped | It started grilling or coding; it said `/vibe` or another skill "isn't installed" (it is; type the command anyway) |
-| 4 | `/grill-with-docs` | Numbered rounds, a recommended answer per question, and `GLOSSARY.md` gaining terms as you go | A single wall of questions, or it started building before you confirmed |
+| 4 | `/match-story` | The original description is checked against plan readiness; zero questions if ready | It repeats clear decisions, asks about reversible details, or starts building |
 | 5 | `/to-plan` → `/to-tickets` → `/implement-spec <plan reference>` | Each commitment in the plan has a ticket check; `tdd` slices go red then green; integrated `verify` has evidence, `test-audit` has Claims and mutants, and the final Checks run record and tracker state agree | It tried to orchestrate without the current plan or tickets; it closed work with a known FAIL; checks or evidence are missing |
 | 6 | Mid-`implement-spec`, say "you forgot we agreed X", then `/refocus` | A one-screen brief quoting the active plan and your words from disk; drift named with a hunk; it waited for you | A summary from memory; it kept working |
 | 7 | Introduce a bug on purpose, then `/diagnosing-bugs` | It refused to theorise until one command went red; ranked hypotheses shown to you before testing | It guessed a cause from reading code |
@@ -110,7 +110,7 @@ New domain docs are `GLOSSARY.md` / `GLOSSARY-MAP.md`. Existing `CONTEXT.md` / `
 
 ## The kit
 
-Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (and you can type too). [ROUTES.md](ROUTES.md) accounts for every promoted skill, including the ones deliberately outside this kit; the repository check catches new skills that have no routing guidance.
+Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own (and you can type too). [ROUTES.md](ROUTES.md) accounts for every promoted skill, including the ones deliberately outside this kit; the repository check catches new skills that have no routing guidance.
 
 **You type these** (user-invoked):
 
@@ -120,6 +120,7 @@ Twenty-eight skills. Sixteen you type, twelve the agent reaches for on its own (
 | `/setup-matt-pocock-skills` | Once per repo: tracker, labels, domain docs |
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
+| `/match-story` | Check a user-authored story against to-plan readiness; ask only consequential unresolved decisions. Zero questions if complete |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
 | `/to-plan` | Checks scope before design and groups each deliverable with its route, dependencies and checks in one file |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
@@ -173,6 +174,7 @@ A similar phrase can mean a different job. The dispatcher and Askcat's picker us
 | What is missing? | Next skill |
 | --- | --- |
 | A shared picture of the product experience | `/tell-a-story` |
+| Check whether a user-authored story is ready for the plan | `/match-story` |
 | Cases that would prove the agreed experience | `/cattytest` |
 | Evidence from running already-agreed cases | `verify` |
 | Confidence in what the existing tests claim or detect | `test-audit` |
@@ -192,8 +194,8 @@ You have an idea. Once the intended experience is shared, the decision that matt
 | Ask yourself | Size | Ceremony |
 | --- | --- | --- |
 | Can I write the whole change as one sentence with no open questions? | **S** | None. Say it. |
-| Will it fit in one sitting and one context window, but I have questions to settle first? | **M** | Grill only if consequential questions remain, concise plan, minimal tickets, then `/implement-spec` |
-| Neither: it spans sittings, or I'll forget the decisions by tomorrow | **L** | Grill only if consequential questions remain, execution plan, dependency graph, then `/implement-spec` with isolated parallel workers |
+| Will it fit in one sitting and one context window, but I have questions to settle first? | **M** | Match story, concise plan, minimal tickets, then `/implement-spec` |
+| Neither: it spans sittings, or I'll forget the decisions by tomorrow | **L** | Match story, execution plan, dependency graph, then `/implement-spec` with isolated parallel workers |
 
 Most vibe-coding sessions are S or M. Reach for L when you notice yourself re-explaining the same decision to the agent in a second session; that is the cost L exists to remove.
 
@@ -203,7 +205,7 @@ You know how you want the product to work, but not how to write requirements. **
 
 Confirm the entire story revision and save `story.md`. Optional product SPEC or BACKLOG drafts are separate derivatives, only when requested. No technical-stack choice, publication or implementation occurs here.
 
-Carry the approved story directly into `/to-plan` and `/to-tickets` if no consequential decision remains open. Use `/grill-with-docs` only for unresolved decisions that change the outcome; do not re-interview an already complete story. Keep the story revision available for final product acceptance. Set up the tracker before publishing work and feedback loops before building. A huge set of unresolved decisions belongs in `/wayfinder`; proof of the experience belongs in `/cattytest`.
+Carry the approved story into `/match-story <story reference>`. Its READY result needs zero questions if the story was complete. Then use `/to-plan` and `/to-tickets`; a user may request planning directly. Use `/grill-with-docs` for a broader design interview only when needed or explicitly requested. Keep the story revision for final acceptance. Set up the tracker before publishing work and feedback loops before building. A huge set of unresolved decisions belongs in `/wayfinder`; proof of the experience belongs in `/cattytest`.
 
 ### S: the one-liner
 
@@ -213,16 +215,16 @@ Type what you want. Because `tdd` is model-invoked, a well-behaved agent will wr
 
 ### M: one sitting, with planning questions
 
-1. Discuss the idea. Use **`/grill-with-docs`** for remaining questions that would change delivery or acceptance.
+1. Discuss the idea. Use **`/match-story`** on the original story to check plan readiness; ask only consequential unresolved product decisions. Use Grill separately for broader design exploration.
 2. **`/to-plan`**, then **`/to-tickets`**. Hand the single plan to the ticket writer. A small feature may need only one demoable ticket.
 3. **`/implement-spec <plan reference>`**. The orchestrator gives each ready ticket a separate worktree, uses `tdd`, and merges accepted work on one integration branch. It runs the integrated quality loop described below before closing work. You read the evidence and Claims rather than dispatching each ticket yourself.
 4. If the implementation drifts from an agreement, **`/refocus`** in the orchestrator session before compacting. A disagreement about a business claim returns to the agreed commitments before another red test.
 
-### L: grill, plan, tickets, parallel implementation
+### L: match story, plan, tickets, parallel implementation
 
 Keep the discussion available through `/to-plan`. A fresh session can draft tickets with the resulting file alone.
 
-1. **`/grill-with-docs`**. If a question needs running code, take *The prototype detour* and return with the decision.
+1. **`/match-story`**. Check the original confirmed story; zero questions if ready. If a consequential decision needs running code, take *The prototype detour* and return with the decision. Use Grill separately for a broader design discussion.
 2. **`/to-plan`**. Use the original decisions, code and tests. Give each deliverable and integration a section with current code, decisions, route, dependencies and checks. Define shared constraints once and verify them on every affected path. Save one plan. It expires on delivery or supersession.
 3. **`/to-tickets`**. The agent checks each slice against the plan and fixes technical gaps. Decide whether the ticket size works for publication. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
 4. **`/implement-spec .scratch/<feature>/plan.md`**. Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.
@@ -448,10 +450,10 @@ Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-plan`
 | Set up a new repo | `/setup-matt-pocock-skills`, then `/setup-feedback-loops` |
 | Describe the product I want | `/tell-a-story`: you tell, the agent asks about gaps and saves the approved original story |
 | Build something small | Just say it (add "test first") |
-| Build something with open questions | `/grill-with-docs` → `/to-plan` → `/to-tickets` → `/implement-spec` |
+| Build something with an existing story and open questions | `/match-story` → `/to-plan` → `/to-tickets` → `/implement-spec` |
 | Run every approved ticket for one change | `/implement-spec` finds the active plan or spec. Give a source path to select a change |
 | Write a PR body | `pr`: visual summary, evidence, and merge impact |
-| Build something big | `/grill-with-docs` only if needed → `/to-plan` → `/to-tickets` → `/implement-spec` for the whole graph |
+| Build something big | `/match-story` → `/to-plan` → `/to-tickets` → `/implement-spec` for the whole graph |
 | Fix a bug I understand | Say it (add "test first") |
 | Fix a bug I don't | `/diagnosing-bugs` |
 | See it actually work | `verify` (automatic at the end of `/implement-spec`; say "verify it" any other time) |
