@@ -231,7 +231,7 @@ s_box = node(250, 1260, 330, 150, "build", label="Just say it", note="“add --j
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="review the tiny change\nbefore merge")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/match-story", cmd_size=32, note="only material gaps\nzero questions if ready")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/match-story", cmd_size=32, note="check the story\nopt into design")
 m2_cy = place_below(m1_box, 350, 130, cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
 m2_box = node(660, m2_cy, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="one plan, clear checks\none ticket can be enough")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
@@ -240,7 +240,7 @@ m3_box = node(660, m3_cy, 350, 130, "build", cmd="/implement-spec", cmd_size=30,
 arrow([(660, m2_box[3]), (660, m3_box[1])])
 arrow([(660, m3_box[3]), (660, 1920)])
 # L column
-l1_box = node(1050, 1220, 360, 110, "build", cmd="/match-story", cmd_size=32, note="only material gaps")
+l1_box = node(1050, 1220, 360, 110, "build", cmd="/match-story", cmd_size=32, note="optional design round")
 l2_cy = place_below(l1_box, 360, 100, cmd="/to-plan", note="code, route and checks")
 l2_box = node(1050, l2_cy, 360, 100, "build", cmd="/to-plan", note="code, route and checks")
 arrow([(1050, l1_box[3]), (1050, l2_box[1])])
@@ -381,7 +381,7 @@ text(910, 568, "Fill material gaps;\nkeep your exact words.", F(24, False), maxw
 arrow([(1325, 575), (1410, 575)], color=LANES["story"]["edge"], width=5, head=18)
 node(1650, 575, 440, 170, "story", cmd="story.md", label="Your original words", note="Only after you confirm", cmd_size=29)
 text(440, 678, "Tell → clarify → confirm → save", F(28), fill=LANES["story"]["dark"])
-text(440, 730, "Technical choices can change. The original story anchors final acceptance.", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
+text(440, 730, "After the story check, choose whether to discuss the design. It must fit your story.", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
 
 # =================== PERIODIC MAINTENANCE ===================
 # Insert above the footer so all three maintenance skills are visible beside the map.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Match Story"
-  short_description: "Check a story for feasibility and observable outcomes"
+  short_description: "Check story readiness and offer an optional design discussion"
 policy:
   allow_implicit_invocation: false

@@ -101,7 +101,7 @@ Check the changelog for a rename before assuming it is gone. `writing-great-skil
 
 ## Fork integration
 
-For solo work, [vibe](./vibe.md) keeps a curated route map. [tell-a-story](./tell-a-story.md) records the user's intended experience, [match-story](./match-story.md) checks whether the whole journey makes sense, can be delivered and can be verified, [cattytest](./cattytest.md) designs proof cases, and [verify](./verify.md) / [test-audit](./test-audit.md) inspect outcomes and tests. [fresh-agent](./fresh-agent.md) and [fresh-spec](./fresh-spec.md) maintain instructions and specs; [refocus](./refocus.md), [takeover](../productivity/takeover.md), and [askcat](../productivity/askcat.md) support sessions and discovery.
+For solo work, [vibe](./vibe.md) keeps a curated route map. [tell-a-story](./tell-a-story.md) records the user's intended experience, [match-story](./match-story.md) checks readiness and offers an optional technical discussion grounded in the story, [cattytest](./cattytest.md) designs proof cases, and [verify](./verify.md) / [test-audit](./test-audit.md) inspect outcomes and tests. [fresh-agent](./fresh-agent.md) and [fresh-spec](./fresh-spec.md) maintain instructions and specs; [refocus](./refocus.md), [takeover](../productivity/takeover.md), and [askcat](../productivity/askcat.md) support sessions and discovery.
 
 ## Where it fits
 

@@ -20,7 +20,7 @@ You invoke this by typing `/askcat`; the agent won't reach for it on its own. Pa
 | You want just the next command, not the tour | [vibe](../engineering/vibe.md) |
 | A message from the agent did not land | [wait-what](./wait-what.md) |
 | You need to describe the product experience itself | [tell-a-story](../engineering/tell-a-story.md) |
-| You want to check whether the story makes sense, can be built and can be verified | [match-story](../engineering/match-story.md) |
+| You want to check a story before planning, with the option to discuss the technical approach | [match-story](../engineering/match-story.md) |
 
 ## Prerequisites
 

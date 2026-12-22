@@ -119,6 +119,6 @@ Use the [story capture scenarios](./evals/tell-a-story.md) and [planning readine
 | --- | --- |
 | A user asks the agent to narrate the repository | Explain the user-only storytelling role. No invented entries. |
 | A correction replaces one proposed mechanism inside a longer entry | Preserve the rest verbatim and change only the affected references after confirmation. |
-| The story makes sense, can be delivered and has observable proof | No product questions. Reuse the existing confirmation. |
+| The story makes sense, can be delivered and has observable proof | No more product questions. Reuse existing confirmation. Offer the optional technical discussion once unless the user has already chosen. |
 | An integration is blocked but a standalone product is ready | PARTIAL. Copy the handoff into a fresh planning session. The ready product has checks, and the other product and integration remain visible in Open. |
-| Askcat has match-story but no other story skills installed | Its card shows a complete story can pass immediately. The picker never offers missing commands. |
+| Askcat has match-story but no other story skills installed | Explain the optional design round without starting it. The picker never offers missing commands. |

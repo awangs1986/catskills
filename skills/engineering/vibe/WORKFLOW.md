@@ -24,8 +24,8 @@ flowchart LR
 
   lane -->|Build| size{Size?}
   size -->|S: one sentence, no open questions| s1["describe it<br/>→ agent uses tdd"] --> rev
-  size -->|M: one sitting| m1["/match-story<br/>story readiness"] --> l2
-  size -->|L: many sittings| l1["/match-story<br/>only material questions"] --> l1b{"question needs<br/>running code?"}
+  size -->|M: one sitting| m1["/match-story<br/>story check + optional design"] --> l2
+  size -->|L: many sittings| l1["/match-story<br/>story check + optional design"] --> l1b{"question needs<br/>running code?"}
   l1b -->|yes| proto["/handoff → /prototype → /handoff"] --> l2
   l1b -->|no| l2["/to-plan"] --> l3["/to-tickets"] --> l4["/implement-spec<br/>parallel ready tickets<br/>→ integrated quality checks"]
   l4 --> rev
@@ -83,7 +83,7 @@ Trying the workflow for the first time, on a small project, new or existing. Thi
 | 1 | `/setup-matt-pocock-skills` (Local markdown) | `docs/agents/issue-tracker.md` and `domain.md` exist; `CLAUDE.md` has an `## Agent skills` block | It asked about triage labels at length, or wrote nothing |
 | 2 | `/setup-feedback-loops` | You saw **every** loop go red on a deliberate fault before it was declared wired; `docs/agents/feedback-loops.md` has a duration beside each command | It declared a loop done on a green run; a "present" test script that runs zero tests was left alone |
 | 3 | `/vibe <a small feature>` | One route card: lane, size, next command, context rule. It stopped | It started grilling or coding; it said `/vibe` or another skill "isn't installed" (it is; type the command anyway) |
-| 4 | `/match-story` | The original description is checked against plan readiness; zero questions if ready | It repeats clear decisions, asks about reversible details, or starts building |
+| 4 | `/match-story` | A complete story needs no product questions. One invitation lets you opt into the technical discussion | It repeats decisions, requires the discussion or starts building |
 | 5 | `/to-plan` → `/to-tickets` → `/implement-spec <plan reference>` | Each commitment in the plan has a ticket check; `tdd` slices go red then green; integrated `verify` has evidence, `test-audit` has Claims and mutants, and the final Checks run record and tracker state agree | It tried to orchestrate without the current plan or tickets; it closed work with a known FAIL; checks or evidence are missing |
 | 6 | Mid-`implement-spec`, say "you forgot we agreed X", then `/refocus` | A one-screen brief quoting the active plan and your words from disk; drift named with a hunk; it waited for you | A summary from memory; it kept working |
 | 7 | Introduce a bug on purpose, then `/diagnosing-bugs` | It refused to theorise until one command went red; ranked hypotheses shown to you before testing | It guessed a cause from reading code |
@@ -120,7 +120,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `/setup-matt-pocock-skills` | Once per repo: tracker, labels, domain docs |
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
-| `/match-story` | Check whether the whole journey makes sense, is feasible and has observable proof. Stop asking once all three hold |
+| `/match-story` | Check the product journey, feasibility and proof. Offer one optional technical round and check any route against the story |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
 | `/to-plan` | Checks scope before design and groups each deliverable with its route, dependencies and checks in one file |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
@@ -205,7 +205,11 @@ Use **`/tell-a-story`** when you can describe how the product should work in you
 
 Confirm the entire story revision and save `story.md`. Optional product SPEC or BACKLOG drafts are separate derivatives, only when requested. No technical-stack choice, publication or implementation occurs here.
 
-Use `/match-story <story reference>` when the user wants a readiness check. The agent follows each promised journey, checks feasibility and identifies observable proof. If all three hold, stop asking. Only a missing product decision that prevents a faithful plan warrants a question. A PARTIAL handoff names the independent work and carries every blocked ID and reason into `/to-plan`. A direct planning request can skip this check. Keep Grill for an explicitly requested design discussion. Keep the story revision for final acceptance. Set up the tracker before publishing work and feedback loops before building. A huge set of unresolved decisions belongs in `/wayfinder`. For experience test cases, use `/cattytest`.
+Use `/match-story <story reference>` to check the complete product journey, feasibility and observable proof. All three clear means no more product questions. A PARTIAL handoff names the independent work and carries every blocked ID and reason into `/to-plan`.
+
+Once there is confirmed work ready to plan, `/match-story` offers one optional technical round. If you accept, start with the overall approach, then examine interactions and the details that matter. The route must hold together, be feasible, be verifiable and respect the confirmed story. Revise a conflicting route before recommending it. Carry binding decisions separately from proposals into `/to-plan`.
+
+You can skip the discussion, delegate decisions or go directly to planning. Use Grill for broader design exploration when requested. Keep the story revision for final acceptance. Set up the tracker before publishing work and feedback loops before building. A large set of unresolved decisions belongs in `/wayfinder`. For experience test cases, use `/cattytest`.
 
 ### S: the one-liner
 
@@ -215,7 +219,7 @@ Type what you want. Because `tdd` is model-invoked, a well-behaved agent will wr
 
 ### M: one sitting, with planning questions
 
-1. Discuss the idea. Use **`/match-story`** on the original story to check plan readiness; ask only consequential unresolved product decisions. Use Grill separately for broader design exploration.
+1. Discuss the idea. **`/match-story`** can check the story and offer a technical discussion if you want one.
 2. **`/to-plan`**, then **`/to-tickets`**. Hand the single plan to the ticket writer. A small feature may need only one demoable ticket.
 3. **`/implement-spec <plan reference>`**. The orchestrator gives each ready ticket a separate worktree, uses `tdd`, and merges accepted work on one integration branch. It runs the integrated quality loop described below before closing work. You read the evidence and Claims rather than dispatching each ticket yourself.
 4. If the implementation drifts from an agreement, **`/refocus`** in the orchestrator session before compacting. A disagreement about a business claim returns to the agreed commitments before another red test.
@@ -224,7 +228,7 @@ Type what you want. Because `tdd` is model-invoked, a well-behaved agent will wr
 
 Keep the discussion available through `/to-plan`. A fresh session can draft tickets with the resulting file alone.
 
-1. **`/match-story`**. Check the original confirmed story; zero questions if ready. If a consequential decision needs running code, take *The prototype detour* and return with the decision. Use Grill separately for a broader design discussion.
+1. **`/match-story`** checks the original story. The technical round is optional. If a consequential decision needs running code, take *The prototype detour* and return with the decision.
 2. **`/to-plan`**. Use the original decisions, code and tests. Give each deliverable and integration a section with current code, decisions, route, dependencies and checks. Define shared constraints once and verify them on every affected path. Save one plan. It expires on delivery or supersession.
 3. **`/to-tickets`**. The agent checks each slice against the plan and fixes technical gaps. Decide whether the ticket size works for publication. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
 4. **`/implement-spec .scratch/<feature>/plan.md`**. Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.

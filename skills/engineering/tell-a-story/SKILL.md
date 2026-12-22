@@ -19,7 +19,7 @@ If the user already told part of the story, capture it without asking them to re
 
 ## 2. Help the user finish their account
 
-Let the user finish. Use these lenses to index what they volunteer. When you cannot follow their intended experience, invite them to fill the next meaningful gap in their own words, one question at a time. Once you can follow the journey, show it for confirmation. Leave planning readiness to `/match-story`. Never ask the user to design the implementation, supply test cases or fill every category.
+Let the user finish. Use these lenses to index what they volunteer. When you cannot follow their intended experience, invite them to fill the next meaningful gap in their own words, one question at a time. Once you can follow the journey, show it for confirmation. Leave the readiness check and the single invitation to discuss technology to `/match-story`. Here, capture any technical ideas the user volunteers without requiring a design, test cases or a filled category list.
 
 | Lens | What to listen for |
 | --- | --- |

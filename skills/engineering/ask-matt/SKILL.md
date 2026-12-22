@@ -48,9 +48,9 @@ The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-diction
 A starting situation that generates work, then merges onto the main flow.
 
 - **You can picture the product but cannot write its requirements** → **`/tell-a-story`**. The user tells the story; the agent asks only about consequential gaps and saves the exact original entries with a category index in `story.md` after confirmation. Use `/match-story` for a focused readiness check, or go directly to `/to-plan` when requested. No setup needed.
-- **You already told the story and want only planning gaps checked** → **`/match-story <story reference>`**. Stop asking as soon as the complete journey makes sense, can be delivered and has observable proof. Ask only about a missing product decision. Preserve blocked outcomes and reasons in a partial handoff.
+- **You have a story and want to check readiness or discuss its technical approach** → **`/match-story <story reference>`**. Once the whole journey makes sense, can be delivered and has observable proof, product questions stop. Let `match-story` offer the technical round once. Preserve a choice already made. If accepted, the discussion moves from overall design to details and checks the route against the story. Carry the decisions and any blocked outcomes into `/to-plan`.
 
-  This aligns **what experience to build**, not the stack or a multi-session decision map. Carry the agreed story and drafts into **`/grill-with-docs`** when design decisions remain, or **`/to-plan`** and **`/to-tickets`** when ready to prepare and publish execution work. Product drafts are not automatically ready-for-agent issues. For proof that an already-agreed experience actually works, use **`/cattytest`** instead.
+  For broader design exploration beyond the story, offer **`/grill-with-docs`** when requested. Go directly to **`/to-plan`** when the user wants the plan. Product drafts do not authorize ticket publication. Use **`/cattytest`** for designing proof cases.
 
 - **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues, which feed a current plan and its execution graph for **`/implement-spec`**. Retain or prepare that plan pointer before orchestration.
 

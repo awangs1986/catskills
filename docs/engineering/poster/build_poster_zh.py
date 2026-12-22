@@ -232,14 +232,14 @@ s_box = node(250, 1260, 330, 150, "build", label="直接说", note="“加 --jso
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="小改动完成后\n合并前检查")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/match-story", cmd_size=32, note="只补关键缺口\n完整故事直接通过")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/match-story", cmd_size=32, note="先检查故事\n自选是否讨论技术路线")
 m2_box = node(660, 1470, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="一份方案直接拆票\n一个 ticket 也可以")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
 m3_box = node(660, 1700, 350, 130, "build", cmd="/implement-spec", cmd_size=30, note="推荐的实现入口\n整合到一个集成分支")
 arrow([(660, m2_box[3]), (660, m3_box[1])])
 arrow([(660, m3_box[3]), (660, 1920)])
 # L column
-l1_box = node(1050, 1210, 360, 110, "build", cmd="/match-story", cmd_size=32, note="关键缺口才问")
+l1_box = node(1050, 1210, 360, 110, "build", cmd="/match-story", cmd_size=32, note="技术讨论可跳过")
 arrow([(1050, l1_box[3]), (1050, l1_box[3] + 28)])
 l2_box = node(1050, 1375, 360, 100, "build", cmd="/to-plan", note="读代码，写路线和验收条件")
 arrow([(1050, l2_box[3]), (1050, l2_box[3] + 28)])
@@ -374,7 +374,7 @@ text(910, 568, "补齐关键缺口，\n原话一字不改。", F(24, False), max
 arrow([(1325, 575), (1410, 575)], color=LANES["story"]["edge"], width=5, head=18)
 node(1650, 575, 440, 170, "story", cmd="story.md", label="保留用户原话", note="你确认后才保存", cmd_size=29)
 text(440, 678, "先讲 → 补足 → 确认 → 保存", F(28), fill=LANES["story"]["dark"])
-text(440, 730, "技术方案可以调整，最终产品必须对齐用户故事。", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
+text(440, 730, "故事确认后，只邀请一次讨论技术路线。你愿意才从整体谈到细节，方案必须符合原始故事。", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
 
 # =================== PERIODIC MAINTENANCE ===================
 # Insert above the footer so all three maintenance skills are visible beside the map.

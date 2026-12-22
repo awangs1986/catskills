@@ -57,4 +57,4 @@ Add your corrections as original entries, and confirm a new revision. Do not rew
 
 ## Where it fits
 
-An optional product-alignment on-ramp before [match-story](./match-story.md), which asks only about consequential planning gaps, then [to-plan](./to-plan.md). A complete story can go straight to planning when requested. The story survives the technical plan and ticket lifecycle and remains available to [verify](./verify.md) and [cattytest](./cattytest.md). [ask-matt](./ask-matt.md) routes the broader collection.
+[match-story](./match-story.md) can check your confirmed story and offer one optional technical discussion before [to-plan](./to-plan.md). A complete story can go straight to planning when requested. The story survives the technical plan and ticket lifecycle and remains available to [verify](./verify.md) and [cattytest](./cattytest.md). [ask-matt](./ask-matt.md) routes the broader collection.

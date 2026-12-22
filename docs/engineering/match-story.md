@@ -1,8 +1,8 @@
 ## What it does
 
-`match-story` checks whether someone can turn your story into a faithful plan. Once the whole experience makes sense, can be delivered and has a visible way to tell whether it worked, **the questions stop**. A confirmed story can pass immediately.
+`match-story` checks whether your product story is coherent, feasible and verifiable. A complete, confirmed story needs **zero product questions**. You get a readiness verdict and a handoff you can use immediately.
 
-The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) works out the technical details. You only need to decide what the product should do when the missing answer changes the result.
+The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) offers once to discuss how to build the product. If you opt in, you can shape the technical approach from the overall design down to the details that matter to you. The approach must also respect the confirmed story.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -17,7 +17,8 @@ Type `/match-story` to check an existing story. Only you can start it. Your own 
 | You want to tell the story in your own words | [tell-a-story](./tell-a-story.md) |
 | You want to catch gaps before planning | `/match-story <story reference>` or supply the original conversation |
 | You already know what to build and want a plan | [to-plan](./to-plan.md) directly |
-| You want to explore design trade-offs in depth | [grill-with-docs](./grill-with-docs.md) |
+| You want a say in how this story is implemented | Request the technical round in `/match-story` or accept its invitation |
+| You want a broader design discussion outside the story | [grill-with-docs](./grill-with-docs.md) |
 
 ## What makes a story ready?
 
@@ -35,11 +36,25 @@ A comparison can clarify your intent. Only the part you actually adopt becomes a
 | PARTIAL | Independent work can proceed. The handoff names the ready parts and keeps the remaining IDs and reasons in Open. |
 | BLOCKED | No part can be planned faithfully yet. The agent identifies the specific missing source, decision, confirmation or delivery constraint. |
 
+## The optional technical round
+
+| Your choice | What happens |
+| --- | --- |
+| You want to discuss the approach | The agent recommends an overall direction and explains the trade-offs. Together you work through how the parts interact, then the decisions and checks that matter. |
+| You want the agent to decide, decline or go straight to planning | Use the existing handoff. There is no second invitation. |
+| You want to stop partway through | Carry your decisions into planning and leave remaining choices to the agent. Unresolved blockers stay visible. |
+
+The agent checks whether the design holds together, can be built, can be verified and **respects the confirmed story**. If the design would change a promised outcome, the agent identifies the conflict and revises the approach. Changing the product requires your explicit decision and confirmation of the affected story revision.
+
 ## Common questions
 
 **What if I know what I want but cannot explain how to build it?**
 
-Describe what someone does and what changes for them. The agent investigates facts and proposes the engineering approach during planning. A human observation can be enough to check an experience. You need no test script.
+You can skip the whole technical round. The first round already gives you the next step. The invitation alone never blocks planning.
+
+**Does discussing an approach make it mandatory?**
+
+Only choices you explicitly make binding become constraints. The handoff distinguishes them from preferences, recommendations and open risks. The discussion stays separate from the original story.
 
 **Will I have to tell the story twice?**
 
@@ -52,7 +67,8 @@ The agent identifies what still depends on the decision and stops asking. The ha
 ## It's working if
 
 - The agent asks about the result you want in words you can answer.
-- A complete, confirmed story goes straight to planning without a technical interview.
+- You can start planning immediately or accept one invitation to discuss the technical approach.
+- The agent checks the design against the original experience before recommending it.
 - A working first feature never hides another blocked product.
 - The next agent can identify the confirmed revision and every unresolved outcome.
 

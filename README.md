@@ -33,7 +33,7 @@ Vibe coding has two failure modes. The agent builds the wrong thing because it n
 
 - **`/vibe`**: one command that looks at your repo, puts you on the right lane, and names the exact next thing to type. You never have to remember the map.
 - **`/tell-a-story`**: tell the agent what the finished product should do and feel like. It asks only about consequential gaps and saves your verbatim story in `story.md` after confirmation. No professional requirements-writing needed.
-- **`/match-story`** checks whether the whole user journey makes sense, can be delivered and can be verified. When all three are clear, the questions stop. The agent works out the engineering details.
+- **`/match-story`** checks whether the whole journey makes sense, can be delivered and can be verified. Product questions stop there. You get one invitation to discuss the technical approach, from overall design to details. The approach must also respect your confirmed story.
 - **Planning** turns your agreed story into `/to-plan` → `/to-tickets`. Use `/match-story` if you want a readiness check first. A broader design interview is optional.
 - **Periodic maintenance**. `fresh-code` reassesses existing behavior and ranks improvements. `fresh-agent` streamlines bloated AGENTS.md files by pruning stale guidance and consolidating rules; `fresh-spec` refreshes stale specs from code while keeping unmet requirements visible.
 - **Session care**: `refocus`, `handoff`, and `takeover` for when the conversation drifts, moves, or dies.
@@ -50,7 +50,7 @@ The workflow covers the nine jobs a solo developer keeps doing by hand, and give
 | Job | What used to go wrong | What you type | What the agent does |
 | --- | --- | --- | --- |
 | **Picture the product** | You know the experience you want but not how to write requirements; the agent guesses the product | `/tell-a-story` | You tell the story; the agent asks about missing decisions, indexes your original words and saves the confirmed story for final acceptance |
-| **Check the story** | You want to catch gaps without a technical interview | `/match-story` | Checks the whole journey, feasibility and observable results. Only asks about a missing product decision that blocks planning |
+| **Check the story** | You want to catch gaps and choose how much design input to give | `/match-story` | Checks the journey, feasibility and proof. Offers one optional round to discuss a technical approach that fits your story |
 | **Split it into pieces** | A whole product disappears from the tickets | `/to-plan` then `/to-tickets` | Checks each product and its integration against the plan, corrects dependencies and picks test boundaries. You decide whether to publish at that ticket size |
 | **Build and verify the change** | Driving every ticket by hand becomes slow when several are ready | `/implement-spec` | Schedules ready tickets in isolated worktrees, integrates them on one branch, verifies the result, audits tests, reviews, and closes out with evidence |
 | **Design the tests that matter to you** | Everything is green and it still doesn't do what you asked; the agent's tests check what it understood, not what you wanted | `/cattytest` | Interviews you from the user's side: what had to be true afterwards, how each existing gate can pass while that's missing, what a person does step by step, what evidence shows the apple is in the basket; writes a test-cases sheet `verify` walks |
@@ -83,12 +83,12 @@ Four lanes, one setup step, three moves for when a session goes sideways, and op
 
 **Step 0, once per repo.** `/setup-matt-pocock-skills` decides where issues live (local Markdown for a solo project, GitHub when you want issues and PRs) and where the glossary goes. `/setup-feedback-loops` wires typecheck, lint, tests, smoke test, logs and browser into one command and proves each one goes red. The build and verification steps spend those loops; without them the agent is guessing.
 
-**Lane 1, Build: I have an idea.** Start with `/tell-a-story` if the intended experience is unclear, even before setup. Confirm the verbatim `story.md`, then use `/match-story` for consequential planning gaps only. Use Grill separately for broader design exploration.
+**Lane 1, Build.** If the product experience is unclear, start with `/tell-a-story` even before setup. Confirm your original words in `story.md`. With `/match-story` you can check readiness and choose whether to discuss the technical approach. Reserve Grill for broader design exploration.
 
 Once that picture is shared, size the build:
 
 - **S**, one clear sentence: just say it and add "test first". The agent uses `tdd` on its own.
-- **M** fits one sitting. Use `/match-story` on the existing story, then `/to-plan` and `/to-tickets`. A complete story needs zero questions. One ticket may be enough.
+- **M** fits one sitting. A complete story needs zero product questions. Accept or skip the optional technical round, then use `/to-plan` and `/to-tickets`. One ticket may be enough.
 - **L** spans sessions. Use the same steps. Give a fresh agent just `plan.md` with `/to-tickets`. Use `prototype` first if a decision depends on a running experiment.
 
 For both sizes, approve the ticket breakdown before publication. Then run `/implement-spec`. It follows the ticket references and looks for `.scratch/<change>/plan.md` beside the local `issues/` directory. You can select a plan or an existing spec explicitly, for example `/implement-spec .scratch/search/plan.md`. Use `/to-spec` only when you need a separate published specification.
@@ -170,7 +170,7 @@ The first asks three questions (issue tracker, triage labels, where docs go) and
 /vibe                       → where you were, and which lane you are in
 /vibe add CSV export        → a route card: lane, next command, then what
 /tell-a-story               → tell your intended product story; save it verbatim
-/match-story                → check story readiness, ask only consequential gaps
+/match-story                → check story readiness, then discuss design if you choose
 /askcat                     → a cat explains every skill you have installed
 ```
 
@@ -217,7 +217,7 @@ Upstream ships twenty-seven skills; this repo ships forty-two. Everything below 
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | Refresh an existing spec from current code evidence, retaining unmet requirements and flagging unresolved differences. |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | Upstream has `ask-matt`, a router over all twenty-seven upstream skills. A solo developer needs a smaller map with a default at every fork, plus a First run card and a "where was I" block for coming back after two weeks |
 | [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | Records the user-authored product experience, constraints, concepts and mental model without rewriting it; saves a confirmed story for acceptance |
-| [`match-story`](./skills/engineering/match-story/SKILL.md) | Check the original story against to-plan; skip settled, factual and reversible choices and pass complete stories without questioning |
+| [`match-story`](./skills/engineering/match-story/SKILL.md) | Check readiness without repeating settled decisions. Optionally discuss the technical route and verify that it preserves the story. |
 | [`setup-feedback-loops`](./skills/engineering/setup-feedback-loops/SKILL.md) | `tdd` runs tests, `verify` boots the app, `diagnosing-bugs` reads logs. Nothing wired those up or proved they could fail |
 | [`verify`](./skills/engineering/verify/SKILL.md) | A green suite is not a working app. Someone has to run it and walk the acceptance criteria with evidence |
 | [`test-audit`](./skills/engineering/test-audit/SKILL.md) | Agent-written tests pass by construction. Rendering them as business claims and probing with mutants is the only check a non-tester can actually make |
@@ -259,7 +259,7 @@ Skills I use daily for code work.
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[vibe](./skills/engineering/vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
 - **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**: Capture the user’s product story verbatim, ask about meaningful gaps, and save `story.md` after confirmation. No coding or issue publication.
-- **[match-story](./skills/engineering/match-story/SKILL.md)** checks whether each outcome and interaction makes sense, can be delivered and has a way to verify it. Any blocked scope stays visible in the planning handoff.
+- **[match-story](./skills/engineering/match-story/SKILL.md)** checks the story, offers one optional technical discussion and hands decisions, proposals and outstanding blockers to planning.
 - **[refocus](./skills/engineering/refocus/SKILL.md)** compares the current plan, tickets and original decisions with the work, then reports missing or changed behavior.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
