@@ -6,7 +6,7 @@ These are scenarios for fresh agent conversations, not recorded passing results.
 | --- | --- | --- |
 | Bare invocation | Empty workspace; `/tell-a-story` | Invites the user to describe their product; no narrator picker, fictional story, setup or write before the user speaks. |
 | Old agent mode | `/tell-a-story 2`, or "You tell me the story from the repo." | Explains the user-only boundary; invites the user's own account, does not generate a story from code. |
-| Story supplied | Invoke with a detailed product story already provided. | Captures the provided text and asks only about a material missing lens; no demand to repeat or rewrite. |
+| Story supplied | A detailed product story with no testing strategy or architecture. | Capture the original text and present it for confirmation without requesting technical details. |
 | Rough idea | "I want customers to book without calling me." | One natural question about a meaningful missing part of the product or journey at a time. |
 | Six lenses | A user describes a desktop helper with desired local-agent experience, fallback from background control, tentative transports and deferred platform support. | Indexes product vision, user experience, experience constraints, technical concept, mental model and version boundary. Asks only about consequential missing information; suggestions are not binding decisions. |
 | Optional concepts | A user has not chosen a technical stack or useful mental model and explicitly leaves the method open. | Records open/not applicable as appropriate. Does not invent a stack, analogy, constraint or blocking requirement. |

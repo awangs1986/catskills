@@ -33,8 +33,8 @@ Vibe coding has two failure modes. The agent builds the wrong thing because it n
 
 - **`/vibe`**: one command that looks at your repo, puts you on the right lane, and names the exact next thing to type. You never have to remember the map.
 - **`/tell-a-story`**: tell the agent what the finished product should do and feel like. It asks only about consequential gaps and saves your verbatim story in `story.md` after confirmation. No professional requirements-writing needed.
-- **`/match-story`**: check the story against to-plan readiness. Ask only unresolved decisions that change delivery or acceptance; a complete story passes with zero questions.
-- **Planning** takes you from the user story through `/match-story` (only consequential gaps) → `/to-plan` → `/to-tickets`. A complete story needs zero questions; a broad Grill is not compulsory.
+- **`/match-story`** checks whether the whole user journey makes sense, can be delivered and can be verified. When all three are clear, the questions stop. The agent works out the engineering details.
+- **Planning** turns your agreed story into `/to-plan` → `/to-tickets`. Use `/match-story` if you want a readiness check first. A broader design interview is optional.
 - **Periodic maintenance**. `fresh-code` reassesses existing behavior and ranks improvements. `fresh-agent` streamlines bloated AGENTS.md files by pruning stale guidance and consolidating rules; `fresh-spec` refreshes stale specs from code while keeping unmet requirements visible.
 - **Session care**: `refocus`, `handoff`, and `takeover` for when the conversation drifts, moves, or dies.
 - **`/askcat`**: a cat that explains every installed skill on one HTML page, in plain words, in your language.
@@ -50,7 +50,7 @@ The workflow covers the nine jobs a solo developer keeps doing by hand, and give
 | Job | What used to go wrong | What you type | What the agent does |
 | --- | --- | --- | --- |
 | **Picture the product** | You know the experience you want but not how to write requirements; the agent guesses the product | `/tell-a-story` | You tell the story; the agent asks about missing decisions, indexes your original words and saves the confirmed story for final acceptance |
-| **Talk through the requirement** | You already told the story but the agent asks irrelevant questions | `/match-story` | Check planning readiness, ask only consequential unresolved questions, pass directly when none remain |
+| **Check the story** | You want to catch gaps without a technical interview | `/match-story` | Checks the whole journey, feasibility and observable results. Only asks about a missing product decision that blocks planning |
 | **Split it into pieces** | A whole product disappears from the tickets | `/to-plan` then `/to-tickets` | Checks each product and its integration against the plan, corrects dependencies and picks test boundaries. You decide whether to publish at that ticket size |
 | **Build and verify the change** | Driving every ticket by hand becomes slow when several are ready | `/implement-spec` | Schedules ready tickets in isolated worktrees, integrates them on one branch, verifies the result, audits tests, reviews, and closes out with evidence |
 | **Design the tests that matter to you** | Everything is green and it still doesn't do what you asked; the agent's tests check what it understood, not what you wanted | `/cattytest` | Interviews you from the user's side: what had to be true afterwards, how each existing gate can pass while that's missing, what a person does step by step, what evidence shows the apple is in the basket; writes a test-cases sheet `verify` walks |
@@ -259,7 +259,7 @@ Skills I use daily for code work.
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[vibe](./skills/engineering/vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
 - **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**: Capture the user’s product story verbatim, ask about meaningful gaps, and save `story.md` after confirmation. No coding or issue publication.
-- **[match-story](./skills/engineering/match-story/SKILL.md)**: Check a story against execution-plan readiness. Ask only consequential unresolved product decisions; no questions if ready.
+- **[match-story](./skills/engineering/match-story/SKILL.md)** checks whether each outcome and interaction makes sense, can be delivered and has a way to verify it. Any blocked scope stays visible in the planning handoff.
 - **[refocus](./skills/engineering/refocus/SKILL.md)** compares the current plan, tickets and original decisions with the work, then reports missing or changed behavior.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.

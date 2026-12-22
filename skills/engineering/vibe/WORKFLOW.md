@@ -120,7 +120,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `/setup-matt-pocock-skills` | Once per repo: tracker, labels, domain docs |
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
-| `/match-story` | Check a user-authored story against to-plan readiness; ask only consequential unresolved decisions. Zero questions if complete |
+| `/match-story` | Check whether the whole journey makes sense, is feasible and has observable proof. Stop asking once all three hold |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
 | `/to-plan` | Checks scope before design and groups each deliverable with its route, dependencies and checks in one file |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
@@ -201,11 +201,11 @@ Most vibe-coding sessions are S or M. Reach for L when you notice yourself re-ex
 
 ### Before sizing: tell a story
 
-You know how you want the product to work, but not how to write requirements. **`/tell-a-story`** lets you tell that story directly. The agent asks only about missing decisions that change the product experience or acceptance: vision, journey, constraints, technical concepts, mental model when useful, and scope. It indexes your original words rather than rewriting them.
+Use **`/tell-a-story`** when you can describe how the product should work in your own words. The agent listens for the journey, constraints, technical ideas, mental model and scope. It helps you finish an unclear account, then indexes your original words. There is no requirement to know how to implement or test the product.
 
 Confirm the entire story revision and save `story.md`. Optional product SPEC or BACKLOG drafts are separate derivatives, only when requested. No technical-stack choice, publication or implementation occurs here.
 
-Carry the approved story into `/match-story <story reference>`. Its READY result needs zero questions if the story was complete. Then use `/to-plan` and `/to-tickets`; a user may request planning directly. Use `/grill-with-docs` for a broader design interview only when needed or explicitly requested. Keep the story revision for final acceptance. Set up the tracker before publishing work and feedback loops before building. A huge set of unresolved decisions belongs in `/wayfinder`; proof of the experience belongs in `/cattytest`.
+Use `/match-story <story reference>` when the user wants a readiness check. The agent follows each promised journey, checks feasibility and identifies observable proof. If all three hold, stop asking. Only a missing product decision that prevents a faithful plan warrants a question. A PARTIAL handoff names the independent work and carries every blocked ID and reason into `/to-plan`. A direct planning request can skip this check. Keep Grill for an explicitly requested design discussion. Keep the story revision for final acceptance. Set up the tracker before publishing work and feedback loops before building. A huge set of unresolved decisions belongs in `/wayfinder`. For experience test cases, use `/cattytest`.
 
 ### S: the one-liner
 

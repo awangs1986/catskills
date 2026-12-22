@@ -40,7 +40,7 @@ When present in the inventory, explain these boundaries in the picker instead of
 | User's need | Route |
 | --- | --- |
 | Describe the intended product experience | `tell-a-story`: the user tells, the agent asks about consequential gaps and saves exact confirmed entries in `story.md` |
-| Check an already told story before planning | `match-story`: check consequential planning gaps; a complete story passes with zero questions, no rewritten story or mandatory Grill |
+| Check an already told story before planning | `match-story` checks the whole journey, feasibility and observable proof. A complete story passes without questions. Missing engineering details stay with the agent |
 | Design cases that prove the agreed outcome | `cattytest` |
 | Run already-agreed cases and collect evidence | `verify` |
 | Understand what existing tests claim and whether they can detect faults | `test-audit` |

@@ -8,7 +8,7 @@ The file must be sufficient for a fresh agent to draft tickets without the conve
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
 <!-- cat-skills:conversation-doc:end -->
 
-For a story-led change, the approved story path and revision stay referenced in the plan for later acceptance. The plan still contains the full facts and checks for ticket drafting without opening another file. [match-story](./match-story.md) resolves only genuine planning gaps before this step when used.
+For a story-led change, keep the confirmed source and revision in the plan. A [match-story](./match-story.md) PARTIAL handoff keeps every blocked product and interaction under Open with its IDs and reasons. The ready work includes the facts and checks a ticket writer will need without reopening the story.
 
 ## When to reach for it
 

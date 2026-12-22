@@ -2,4 +2,4 @@
 "cat-skills": minor
 ---
 
-Add match-story to check the user's original story against to-plan readiness, ask only consequential unanswered product decisions, and pass complete stories without questioning. Keep story entries verbatim and preserve question provenance for clear contextual answers. Route story-led work through the new readiness gate while retaining general-purpose grilling for explicit design exploration.
+Add `match-story` to check the whole user journey, feasibility and observable proof before planning. Stop asking product questions when all three are clear. Preserve original entries, confirmation and context for short answers. Carry independent and blocked outcomes into `to-plan` with their IDs and reasons.

@@ -1,64 +1,57 @@
 ---
 name: match-story
-description: "Check a user-authored story against to-plan's readiness criteria. Ask only consequential unresolved questions, preserve the original story, and hand off the confirmed revision; a complete story needs zero questions."
+description: "Check whether the whole product story makes sense, can be delivered and has observable proof. Ask only what blocks a faithful plan."
 disable-model-invocation: true
 argument-hint: "A confirmed story.md, product scope, or the original story conversation"
 ---
 
 # Match Story
 
-This is a planning-readiness check, not a broad discovery interview or a second storytelling session. The user already described the product. Read the source and ask only for decisions that prevent a faithful execution plan. Zero questions is a successful run.
+Check exactly what `/to-plan` needs from the user. They can describe what they want without knowing how to build or test it. **Once the requested experience makes sense, is feasible and can be verified, stop asking product questions.** Do the reasoning privately. Never run a general Grill or require a technical questionnaire.
 
-Do not invoke grilling by default. Never manufacture questions to satisfy a checklist, force the user to decide reversible implementation details, create a duplicate spec, or turn a preference into a requirement.
+## 1. Identify the intended product
 
-## 1. Match the source and the next step
+Honor the named story and version. Otherwise locate the matching `story.md` or original user conversation. If several fit, ask only which one governs. If the original is missing, identify the missing source and suggest `/tell-a-story`. A tracker, repository, separate spec and installed sibling skills are optional.
 
-Read the current [to-plan](../to-plan/SKILL.md), especially its readiness gates and output structure. If that skill is not readable, say the version could not be checked and use the readiness criteria below; do not invent a mandatory prerequisite. Honor the named story and scope. Otherwise locate the matching `story.md` or original user-authored conversation. A confirmed story revision takes precedence over old plans, summaries and inferred intent; later explicit corrections still apply. If multiple stories fit, identify them and ask only which one governs. If no original story is available, recommend `/tell-a-story` rather than writing one for the user. Do not require a file when the complete original story is accessible inline.
+Check who said what, the confirmed scope and revision, contextual answers and later corrections. A legacy agent-written scene or account of current behavior can explain the baseline. It cannot supply intended user commitments. Recover the original user entries where possible. Keep every unaffected promise when a correction replaces just one passage.
 
-Read relevant project instructions, code, tests, existing decisions and linked primary sources where they can answer facts. Treat current implementation as the baseline, not authority over the user's desired product. No repository, setup, tracker or full test suite is a prerequisite just to check a new product story.
+## 2. Check the whole experience
 
-## 2. Find only load-bearing gaps
+Privately trace each promised product, its consumers and their interactions for this release. Include requirements stated early, constraints, forbidden effects, compatibility and approvals. Keep deferred items outside the check. Apply these three checks to each outcome and to the complete journey.
 
-Privately map each agreed product, actor, complete journey, observable ending, binding constraint, prohibited effect, compatibility promise, version boundary, exclusion and integration to the eventual plan section. Preserve exact qualifiers, correction precedence and source entry IDs. A reusable capability and its first consumer are distinct outcomes if both are promised.
-
-Evaluate each candidate gap against this test:
-
-1. Which specific source entry or promise is ambiguous, missing or contradictory?
-2. What two or more plausible interpretations would cause a materially different observable outcome, product scope, compatibility, approval or acceptance check?
-3. Can the question be answered from current code, existing decisions, primary sources, or a reversible technical choice the planning agent can make?
-4. Which deliverable or first end-to-end path actually cannot be planned faithfully without the answer? What independent work remains possible?
-
-Only ask the user if question 2 has a concrete consequence, question 3 cannot resolve it, and question 4 identifies affected scope. A vague word is not a blocker by itself. Do not ask about languages, frameworks, storage, architecture or tooling simply because they were not specified. If a technology is explicitly required, or alternatives change the product, compatibility or an approval boundary, treat that as a substantive decision.
-
-| Candidate | Treatment |
+| Check | What the agent must be able to establish for the plan |
 | --- | --- |
-| Already settled or unambiguous in source | Carry it forward without asking again. |
-| Factual or repository uncertainty | Investigate independently if possible; otherwise report the evidence gap and affected scope. |
-| Reversible engineering choice | Leave it to `to-plan`, with relevant evidence or suggested experiment. Do not turn it into a user question. |
-| Explicitly deferred or nonessential unknown | Preserve it as Open/deferred as applicable; do not block independent work. |
-| Genuine user decision affecting the product | Ask the single smallest consequential question. |
+| Coherent | Follow a person or caller from a real starting point through an action and the product's response to a useful result. The pieces connect, the constraints can coexist and the result solves the stated problem. |
+| Feasible | Identify a credible way to deliver that result within the intended product form, resources, authority and hard constraints. Distinguish a physical deliverable from software about it. An unknown implementation detail can go to planning with a proposed investigation. |
+| Verifiable | Name an observation that would distinguish success from a plausible wrong result, including any promised absence of side effects. A person can judge an experience. Derive the check yourself without inventing thresholds or demanding a test script. |
 
-Example: "up to three pinned notes" is a clear maximum. If a fourth attempt could replace an old note or be rejected and the behavior matters to the promised experience, ask which result the user wants. Do not ask about database representation, helper names or how to implement the cap.
+Use current agreements and accessible evidence to resolve facts. Check alternatives before treating one failed approach as an impossible product. Missing tools today can limit evidence without preventing a future check. When a fact genuinely blocks planning, identify the investigation needed. Never ask the user to research it for you.
 
-## 3. Ask only when the check fails
+## 3. Ask only for a missing product decision
 
-If there is no material gap, return READY immediately, no confirmation ritual or additional interview. A question is not required just because a lens from `tell-a-story` is empty.
+Before asking, identify the precise outcome or source ID that fails a check, the plan commitment or acceptance check you cannot write, and what different answers would change for the user. Ask only if the missing answer belongs to the user and the plan would otherwise guess the product, contradict a constraint or lack a way to tell success from failure. When several implementations deliver the same experience, choose among them during planning. An empty template field, an unspecified edge case or a desire for greater precision earns no question.
 
-For a true gap, cite the exact source passage or ID, name the visible difference, and ask one focused question. Offer two or three concrete possibilities only when they help; clearly distinguish suggestions from decisions. Prefer one turn for one consequential issue, with questions grouped only when their answers actually depend on each other. Do not repeat answers already given. An unambiguous contextual "yes" or "the second one" is enough: preserve that exact user answer and label the original question/option as provenance outside the user's story body. Ask again only if the context is unavailable or materially ambiguous.
+Ask **one short question in everyday terms**, then wait. Anchor it in the user's own situation. Let them answer by describing what happens next. Start with the earliest uncertainty that changes the rest. If the request cannot be delivered as stated, explain the specific limit and ask what the user actually wants to receive. Never silently narrow it to a convenient substitute.
 
-Capture responses as new verbatim entries using [the story record format](../tell-a-story/OUTPUTS.md); never rewrite original text, translate, normalize or replace old entries. Preserve source context separately. Show only the consequential revision delta for confirmation, not a second complete interview; an explicit confirmation of that revision is sufficient. Save changes to the matching story only when confirmed, or return the proposed additions inline if read-only. Do not turn a suggested option or unresolved assumption into a story commitment.
+- "Build me a rocket to the Moon." With no context, ask "I can build software here. What do you want to end up with, a game you can play, a simulation you can run, or something else?" Do not assume a game. If they confirm the goal is a physical rocket, state the delivery limit and stop.
+- "A player steers a lunar lander onto the marked pad and wins when it stops there." With no conflicting constraints, all three checks pass. Leave the engine, physics implementation and test tools to planning.
+- "Make search better." If the story leaves the goal unclear, ask what someone should find or experience that they cannot today. Avoid asking for a ranking algorithm or performance target.
 
-Re-evaluate only affected scope after an answer. Stop immediately when the next plan is actionable. If the user leaves a material question open, identify which IDs are blocked and what can proceed independently. Do not hold unrelated deliverables hostage or require a definitive answer to all design choices.
+After an answer, recheck only affected promises and their interactions. Stop as soon as all three checks pass. Never ask a closing "anything else?" question. Carry explicit constraints forward. Honor delegated choices within their bounds. If the user defers or cannot answer, give the remaining scope once and stop. A contextual "yes" or "the second one" settles a clear choice. Clarify only if the referent is genuinely ambiguous and still blocks the plan.
 
-## 4. Hand off
+## 4. Preserve the source and hand off
 
-Return a short verdict:
+Readiness and confirmation are separate. Reuse explicit approval of the unchanged revision, including an exact inline source. A draft, an unconfirmed correction or a clear answer alone cannot authorize a new revision. If approval alone is missing, request only that confirmation. Never reopen product questions that already passed the checks.
 
-- **READY:** confirmed story path/revision (or exact inline source), no unresolved material decision blocks the first path. Recommend `/to-plan <story reference>`.
-- **PARTIAL:** named IDs or outcomes are blocked, independent scope can be planned. Include the smallest pending question and recommend `/to-plan <story reference>` only for ready scope, with open IDs carried as open.
-- **BLOCKED:** no faithful first path or source available. State exactly why and what one decision or source would unblock it.
+Keep secrets out of the record. If necessary, request a safe source before saving. Preserve every original entry verbatim. For additions, follow the existing record layout or append a stable ID and exact user text in chronological order. Keep question or option text for contextual replies like "the second one" as labeled context outside the user text. Update category references, passage-level corrections and open IDs. Show the change for explicit confirmation, or the full original if never confirmed. Only then save the matching story with its revision and exact confirmation, retaining earlier approval records. Use inline output if the source is inline or read-only. Never replace the story with a summary.
 
-Keep one story, not another planning document. Do not produce a new spec, ticket list, implementation plan, test result or claim of product acceptance. The user starts the next command. A complete story needs zero questions even if a later implementation strategy is still undecided; `to-plan` owns that strategy.
+Return one short verdict for the requested scope. Include any pending confirmation in the affected scope. A first working path alone cannot make the whole product ready.
+
+- **READY** when all in-scope outcomes and interactions pass all three checks and the source is confirmed. Give the exact story reference and revision with `/to-plan`. Zero further questions.
+- **PARTIAL** when some confirmed work stands alone and other outcomes or integrations are blocked. Give a copyable handoff carrying the revision, ready IDs and every blocked ID with its reason. For example, `/to-plan story.md rev 3. Plan S01 independently. Keep S02 and integration S03 in Open until the cancellation outcome is settled.`
+- **BLOCKED** when no independent outcome can be planned faithfully. Name the missing source, decision, confirmation or external constraint and the smallest way forward. Do not issue a ready handoff.
+
+For inline material, include the exact applicable source and context in a cross-session handoff. Keep one story. The user starts the next command. No intermediate spec, tickets, implementation or acceptance claim.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

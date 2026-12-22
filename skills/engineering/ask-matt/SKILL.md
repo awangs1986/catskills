@@ -16,7 +16,7 @@ A **flow** is a path through the skills. Most paths run along one **main flow**,
 
 The route most work travels. You have an idea and want it built.
 
-1. Discuss the idea. Use **`/grill-with-docs`** for decisions that affect delivery, acceptance, compatibility or approvals. Keep release-specific choices in the discussion. Lasting vocabulary and qualifying architectural decisions go into `GLOSSARY.md` and ADRs. Without a workspace, use `/grill-me`.
+1. For a story-led change, offer **`/match-story`** if the user wants a readiness check. Go straight to **`/to-plan`** when requested. Reserve **`/grill-with-docs`** for broader design discussions, or **`/grill-me`** without a workspace. Keep release-specific choices in the discussion. Lasting vocabulary and qualifying architectural decisions go into `GLOSSARY.md` and ADRs.
 2. If a decision needs running code, try a prototype. Use **`/handoff`** to carry the question and answer between sessions.
    - **`/handoff`** out, then open a fresh session against that file,
    - **`/prototype`** to answer the question with throwaway code,
@@ -48,7 +48,7 @@ The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-diction
 A starting situation that generates work, then merges onto the main flow.
 
 - **You can picture the product but cannot write its requirements** → **`/tell-a-story`**. The user tells the story; the agent asks only about consequential gaps and saves the exact original entries with a category index in `story.md` after confirmation. Use `/match-story` for a focused readiness check, or go directly to `/to-plan` when requested. No setup needed.
-- **You already told the story and want only planning-relevant gaps checked** → **`/match-story <story reference>`**. Check the current story against to-plan, investigate facts independently, ask only consequential unresolved decisions, and return READY with zero questions if complete. Keep `/grill-with-docs` for broader design discussion.
+- **You already told the story and want only planning gaps checked** → **`/match-story <story reference>`**. Stop asking as soon as the complete journey makes sense, can be delivered and has observable proof. Ask only about a missing product decision. Preserve blocked outcomes and reasons in a partial handoff.
 
   This aligns **what experience to build**, not the stack or a multi-session decision map. Carry the agreed story and drafts into **`/grill-with-docs`** when design decisions remain, or **`/to-plan`** and **`/to-tickets`** when ready to prepare and publish execution work. Product drafts are not automatically ready-for-agent issues. For proof that an already-agreed experience actually works, use **`/cattytest`** instead.
 

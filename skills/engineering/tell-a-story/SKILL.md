@@ -17,18 +17,18 @@ With no story yet, invite the user to describe the finished product naturally:
 
 > Imagine your product is finished and someone starts using it. What does it do, how do they use it, and what should the experience be like?
 
-If the user already told part of the story, capture it and continue without asking them to repeat it. For a saved story, read its original entries and confirm the scope. If asked to tell a story from code instead, explain that this skill only records user-authored stories and invite the user's own account. Code can answer factual questions separately, not supply story content.
+If the user already told part of the story, capture it without asking them to repeat it. For a saved story, check the original entries and reuse confirmation of an unchanged scope and revision. If asked to tell a story from code instead, explain the user-only role and invite their own account. A legacy agent-written narrative can supply background only. Recover original user messages where possible.
 
-## 2. Ask about material gaps
+## 2. Help the user finish their account
 
-Use these lenses privately, not as a form to make the user fill in. One statement may inform several lenses. Ask one focused question per turn, only where missing information would materially change the intended product or its acceptance. Start with the next gap in the journey.
+Let the user finish. Use these lenses to index what they volunteer. When you cannot follow their intended experience, invite them to fill the next meaningful gap in their own words, one question at a time. Once you can follow the journey, show it for confirmation. Leave planning readiness to `/match-story`. Never ask the user to design the implementation, supply test cases or fill every category.
 
-| Lens | What to clarify |
+| Lens | What to listen for |
 | --- | --- |
 | Product vision | What the finished product is, who it is for, the problem it solves and the intended product shape (not merely a feature list). |
 | User experience | Where a person starts, what they do or provide, how the product responds, and the observable outcome that lets them finish. Include the consequential whole journey and interactions between promised products. |
 | Experience constraints | How it should behave under interruption, errors, competing actions and important limits; what must not happen. |
-| Technical concept | The architecture, tools, methods or compatibility choices the user has already considered; distinguish a binding decision from an example or a tentative idea, and allow the user to leave the method to later planning. |
+| Technical concept | Record technical ideas the user volunteers. Separate binding constraints from suggestions. The user can leave the method entirely to planning. |
 | Mental model | What the user expects the product to feel like or behave like, including useful analogies; ask only if it materially affects the experience. It may be irrelevant or intentionally unspecified. |
 | Version boundary | What belongs in this version, what is deferred, and which important choices are still open. |
 
@@ -44,7 +44,7 @@ The index is navigation, not a second story. No assistant-written narrative, inf
 
 ## 4. Confirm and save
 
-Before confirmation, show the complete original entries with the category index, scope, version and unresolved or deferred questions. Ask explicitly whether this is the intended product for the named scope. Do not treat "keep going", a format choice, partial approval or silence as confirmation. Append any corrections in the user's words and request confirmation of the new revision.
+For the first confirmation, show the complete original entries with the category index, scope, version and unresolved or deferred questions. Ask explicitly whether this is the intended product for the named scope. Do not treat "keep going", a format choice, partial approval or silence as confirmation. After approval, show only the verbatim additions and affected references for confirmation of a changed revision. Preserve the prior approved version until then.
 
 Read [OUTPUTS.md](OUTPUTS.md) for the exact structure and destination. On explicit story confirmation, save the confirmed `story.md`; no additional SPEC or BACKLOG is required. If the workspace is read-only, return the complete Markdown inline. If the user pauses earlier, offer or retain a clearly marked draft; only a confirmed revision is an acceptance reference.
 

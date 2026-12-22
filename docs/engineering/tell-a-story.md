@@ -26,7 +26,7 @@ No issue tracker or setup is needed. The confirmed story goes in the project's s
 
 ## The story stays yours
 
-The interviewer looks for the product vision, user experience, experience constraints, technical concepts, mental model where useful, and version boundary. It asks one meaningful follow-up at a time. You can leave technical choices to planning; you need not have every detail decided.
+The agent listens for your product vision, the steps someone takes, important limits, technical ideas, mental model and release scope. These guide how it indexes your words. It invites you to fill gaps that make the experience hard to follow. You can leave the entire implementation and test strategy to the agent.
 
 The file preserves your original messages in chronological order. A category index links to them. Earlier decisions remain visible when you correct them, with the newer entry identified as governing the relevant part. Factual code notes, if needed, are separate. After you explicitly confirm it, the original story is saved and remains a reference for final acceptance.
 

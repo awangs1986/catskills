@@ -4,7 +4,7 @@ Read this for the required story artifact, and for a SPEC or BACKLOG only when t
 
 ## Destination
 
-Use the project's established product-story location, otherwise `.scratch/<feature>/story.md`. Show the path before writing. Read existing files first; preserve unrelated work. On a revisit, append new original entries and present the updated index and revision for confirmation. Never overwrite an approved source entry. If a different product occupies the path, choose a separate location with the user. Without a writable workspace, provide the full Markdown inline.
+Use the project's established product-story location, otherwise `.scratch/<feature>/story.md`. Show the path before writing. Read existing files first; preserve unrelated work. On a revisit, preview new entries, affected references and the proposed revision. Append only after explicit confirmation. Keep earlier approval records tied to their original revisions. Never overwrite an approved source entry. If a different product occupies the path, choose a separate location with the user. Without a writable workspace, provide the full Markdown inline.
 
 A confirmed story is a product experience reference, not a published issue or permission to implement. Optional derivative documents live beside it as `spec.md`, `backlog.md` and `backlog/<NN>-<slug>.md`. Keep draft backlog files out of the tracker's `issues/` directory; no issue publication or triage changes.
 
@@ -110,7 +110,7 @@ Acceptance criteria describe what a person can observe. "The list contains the s
 
 Produce **proposed vertical slices**: each item gives a person a small, complete, demonstrable outcome, rather than "build database", "build API", "build UI". Order the first useful journey before its refinements. Separate must-have and later work according to the user's scope decisions; distinguish a proposed order from one they have approved.
 
-Compare against the reality check first:
+Compare against the factual baseline when available.
 
 - **Already supported and unchanged:** baseline, not a new build item.
 - **Agreed new or changed behavior:** proposed work, with its story source.
@@ -148,7 +148,7 @@ A dependency must explain why the outcome cannot be delivered first; mere prefer
 - Every in-scope behavior in the agreed story is covered by the chosen output's criteria or explicitly marked open. Deferred entries remain deferred.
 - Every criterion and work item traces back to a confirmed entry or decision. Remove invented scope.
 - If both outputs exist, every proposed slice references the relevant spec criteria, and every requested change is covered by a slice or named blocker. Existing supported behavior does not need fake implementation work.
-- Current behavior, desired changes, and uncertainty are distinguishable without reading code. Source pointers live in the story's reality check; implementation task bodies don't become brittle file-by-file plans.
+- Current behavior, desired changes, and uncertainty are distinguishable without reading code. Keep source pointers in the factual baseline and describe the observable result in each task.
 - A revision invalidating an earlier draft is called out. Propose updates to all affected outputs and get permission, rather than leaving conflicting versions or silently overwriting approved work.
 
 Return a short summary and ask whether the translation still matches the story. A correction returns to the user-led story loop; update downstream drafts only from the newly confirmed version. Stop before coding or publication.

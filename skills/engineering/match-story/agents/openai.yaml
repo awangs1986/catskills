@@ -1,5 +1,5 @@
 interface:
   display_name: "Match Story"
-  short_description: "Check a story for material planning gaps only"
+  short_description: "Check a story for feasibility and observable outcomes"
 policy:
   allow_implicit_invocation: false

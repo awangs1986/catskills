@@ -10,7 +10,11 @@ Write one self-contained Markdown execution plan for this change. **A fresh agen
 
 ## 1. Account for the agreement before designing
 
-Read the original request, decisions, corrections and relevant linked material. Treat summaries as indexes. For a story-led change, read the confirmed original story entries and correction/context provenance; preserve the story path and approved revision in the plan header for final product acceptance. Include the actual accepted facts and checks in the plan, not merely pointers, so ticket drafting still works from the plan alone. A match-story verdict identifies readiness and unresolved IDs; it is not a substitute for the original story. Do not rewrite the approved story. A later focus on one product leaves the others in scope unless the user changed that decision.
+Read the original request, decisions, corrections and relevant linked material. Treat summaries as indexes. A later focus on one product leaves the others in scope unless the user changed that decision.
+
+For story-led work, read the original user entries, their context and passage-level corrections. Check the supplied revision against its confirmation. Keep an unconfirmed change or missing source open for the affected scope. An earlier narrative about the current product cannot establish intended behavior. Preserve the confirmed story reference and revision in the header. Leave the story unchanged.
+
+Honor a `match-story` handoff. Plan each ready outcome and retain every blocked product and interaction under Open with its IDs, reason and affected scope. Check the source for omissions, even when the handoff mentions only one product. A partial handoff never silently drops or defers the rest. Include the accepted facts and checks in the plan itself. Choose engineering methods and derive verification steps yourself. An observable outcome that can be built and checked needs no further interview.
 
 For a `fresh-code` report, carry only the user-selected findings into scope. Resolve an explicit filter to IDs. If selection is missing, ask which outcomes to plan. Recheck each selected ID against current behavior and preserve its evidence, affected products, regression and control cases. Keep unresolved claims in Open and proposed fixes adjustable. Account for stale or already resolved IDs explicitly.
 
@@ -49,7 +53,7 @@ Use the following shape in the project's document language, otherwise the user's
 # <change>
 Scope: <release or change> | Base: <branch, revision or observed state>
 Status: <active or draft> | Expires: <delivery or supersession, then historical>
-Story: <confirmed path and approved revision, or original source reference; omit when no story was supplied>
+Story: <path or original inline reference, confirmed revision and any pending scope, omit if absent>
 Outcome: <who benefits from each deliverable and how they interact>
 Confirmed test boundaries: <explicit approvals and sources, or none recorded>
 Proposed test boundaries: <additional public interfaces only if needed for proof>

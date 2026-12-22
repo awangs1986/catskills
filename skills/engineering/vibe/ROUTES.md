@@ -35,7 +35,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `tdd` | kit | Build one concrete behavior or known fix test-first |
 | `teach` | full-map | Learning a topic over time, rather than touring this skill kit |
 | `tell-a-story` | kit | User tells the intended product story; ask about consequential gaps, confirm and save verbatim `story.md` |
-| `match-story` | kit | Existing user story needs a planning-readiness check; zero questions if complete, only consequential gaps otherwise |
+| `match-story` | kit | Check the whole user journey, feasibility and observable proof. Ask only about a product decision that blocks planning |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
 | `to-plan` | kit | Group agreed outcomes, code and checks by deliverable in one execution plan for direct ticketing before tracker setup |

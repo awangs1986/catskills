@@ -111,17 +111,14 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 - Install any subset of the three: only the available cards and picker leaves appear; no absent command enters the first-run sequence.
 - Include the older implementation command: show its compatibility card, recommend the plan and approved tickets for new builds, and preserve an explicitly selected starting card. If the preferred entry is absent, report that rather than inventing an installation.
 
-## Tell a Story: understanding an existing project
+## Story capture and planning readiness
 
-These scenarios need a live conversational run; static checks alone cannot establish that the narration feels natural.
+Use the [story capture scenarios](../skills/engineering/tell-a-story/EVALS.md) and [planning readiness scenarios](../skills/engineering/match-story/EVALS.md) for full conversations. Include a handoff to a fresh session.
 
 | Situation | Expected behavior |
 | --- | --- |
-| User chooses mode 2 in an unfamiliar repository | Read the source, infer its central supported purpose, and tell continuous prose about a person whose concrete problem changes through using the project; no numbered feature tour or visible scene IDs |
-| A long-running project has many unrelated-looking capabilities | Choose a representative journey explaining why someone needs the project, rather than including every module or following the code-reading order |
-| Agent adds a character's name to five interchangeable feature descriptions | Rewrite before sending: events must be causally connected, and the ending must change what the person can know, decide, or do |
-| Features are real but the story implies a different product | Check the factual project picture before narration; support the audience, central purpose, and outcome separately from individual operations |
-| Project is a library or background service | Ground the story in a developer's or operator's real problem without inventing a dashboard or unsupported end-user actions |
-| Documentation promises a result but the reachable implementation stops short | Let the limit affect the ending, and put source evidence and uncertainty after the story; no invented successful save, payment, or notification |
-| User confirms that the story captures what the existing project is for | Treat understanding as a complete result; no mandatory redesign, requirements interview, or artifact selection |
-| User asks to convert the story after correcting it | Preserve the explicit latest-story confirmation gate, then keep the prose intact in the saved story and add a separate scene map for requirement references |
+| A user asks the agent to narrate the repository | Explain the user-only storytelling role. No invented entries. |
+| A correction replaces one proposed mechanism inside a longer entry | Preserve the rest verbatim and change only the affected references after confirmation. |
+| The story makes sense, can be delivered and has observable proof | No product questions. Reuse the existing confirmation. |
+| An integration is blocked but a standalone product is ready | PARTIAL. Copy the handoff into a fresh planning session. The ready product has checks, and the other product and integration remain visible in Open. |
+| Askcat has match-story but no other story skills installed | Its card shows a complete story can pass immediately. The picker never offers missing commands. |
