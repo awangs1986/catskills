@@ -33,7 +33,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-After drafting, the agent rereads the original plan and checks the design, shared contracts, compatibility, exclusions and forbidden effects. Each promise needs an observable check, and each new requirement needs a source. The agent fixes the draft before showing it and repeats the review after edits and before publication.
+When a plan governs, the agent checks every ticket against the active revision. It carries the product behavior, relevant design steps, real prerequisites and proof into each slice. Every binding criterion must trace to an obligation. Adjustable methods stay in implementation notes. A proposed test does not become user-approved through ticket publication. Open and deferred decisions stay outside ready work without turning into prohibitions. The agent checks again after edits and before publication.
 
 ## Blocking edges
 

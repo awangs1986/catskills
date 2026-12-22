@@ -19,7 +19,7 @@ The requirements were written at the start of the window, where attention is wea
 
 In this order. Read the full text of each one that exists.
 
-1. **The current plan and ticket.** Follow the supplied reference or the active ticket's source, otherwise match `.scratch/*/plan.md`, a current spec or an issue to this change. Read its scope, commitments, exclusions and acceptance checks. A completed plan is historical. Flag changed behavior and expired assumptions separately. An explained implementation change that preserves all commitments is allowed.
+1. **The current plan and ticket.** Follow the supplied reference or the active ticket's source, otherwise match `.scratch/*/plan.md`, a current spec or an issue to this change. Compare the ticket with the active plan revision, including its design, IDs, scope, constraints and acceptance. For story-led work, check the referenced original entries and corrections when available. An obsolete ticket cannot override the plan. A completed plan is historical. Flag changed behavior and expired assumptions separately. An explained implementation change that preserves all commitments is allowed.
 2. **Decisions made in this conversation missing from the plan.** Scroll back through the session for every place the user chose, corrected, or forbade something: "don't touch the auth module", "use the existing hook", "skip the migration for now", "actually, make it per-user". These live only in context, which makes them the most commonly dropped. Quote each one.
 3. **`CONTEXT.md`** for the terms in play, and any **ADR** in the area the diff touches.
 
@@ -43,7 +43,7 @@ Three questions, each answered by pointing at a source line and a diff hunk, nev
 
 While answering, some items will not resolve: the sources are silent, or they disagree, or you can't tell whether the user meant it. Do not guess and do not bury them in a verdict. Collect them as **open questions** for step 4. An item is an open question when, and only when:
 
-- a criterion could be satisfied two ways and the diff picked one without the sources saying which;
+- the choice between approaches materially changes an agreed outcome and the sources leave that decision open;
 - two sources disagree (plan vs. a conversation decision, conversation vs. an ADR);
 - a conversation decision's scope is unclear ("don't touch auth": does the session middleware count?);
 - something in the diff is unrequested and you cannot tell whether to keep it or revert it;
@@ -102,9 +102,10 @@ Then ask. With no open questions: **"Is this right? Correct anything before I co
 
 ## 5. After the user answers
 
-- Every answer, and every correction to the brief, is now a binding decision. Restate each in one line so it is on the record at the end of the window.
-- **Write the answers back to the source they clarify**, so the next session (or the next `/refocus`) finds them on disk instead of in a context that will be gone. A clarified criterion goes onto the active ticket or planning source: on a local tracker, append under its `## Comments` heading; on GitHub, as an issue comment. A clarified term goes into `CONTEXT.md`. A hard-to-reverse choice that will be re-argued is an ADR: offer it, don't just write it. Show what you are about to write, then write it.
-- If the source itself is wrong, report the conflict. Point the user to `/grill-with-docs` for an unresolved product decision or `/to-plan` for a revised execution plan. Stop before changing the agreement.
+- Restate each answer with its actual scope. Keep a preference, delegation, proposal or deferral distinct from a binding decision. Confirmation of the brief alone does not approve a change to the story.
+- If a decision changes a commitment, identify the affected IDs. Point to `/to-plan` to revise the plan and `/to-tickets` to reconcile affected tickets before resuming that work. A ticket comment alone cannot change the agreement.
+- **Write clarifications back to the source they clarify.** For an existing criterion, append to the local ticket comments or the configured tracker within existing authorization. Keep any adjustment to a proposed method distinct from a change in scope. A clarified term goes into `CONTEXT.md`. Offer an ADR for hard-to-reverse choices. Show the proposed update before writing it. Preserve all existing approval rules.
+- If a source contradicts the confirmed story or the agreement is unresolved, report the conflict. Point to `/match-story` for a gap in product intent, `/grill-with-docs` for broader design work or `/to-plan` for a revised execution plan. Stop before changing the agreement.
 - One round is the budget. If the answers raise a second round of questions, that is the same signal: the agreement is incomplete. Escalate as above rather than loop.
 - Reverting drift is work. Put it under **Remaining**; never undo it silently.
 - Pick the **Context** line honestly. If the session still reasons sharply, continue: the brief has done its job in place. If it is near the end of its smart zone, say so and recommend `/compact` seeded with the brief's path, or `/handoff` if the work is moving. Do not push on degraded just because the brief looked tidy.

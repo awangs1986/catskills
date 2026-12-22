@@ -122,7 +122,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
 | `/match-story` | Check the product journey, feasibility and proof. Offer one optional technical round and check any route against the story |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
-| `/to-plan` | Checks scope before design and groups each deliverable with its route, dependencies and checks in one file |
+| `/to-plan` | The current plan governs product and technical design, ticket scope and acceptance. Each requirement has a source and an observable check |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
@@ -185,7 +185,7 @@ An explicit command takes precedence. If the intention is still ambiguous, one c
 
 ## Lane 1: BUILD
 
-For planned changes the four steps are discussion, targeted alignment, one execution plan, then tickets. The original conversation is an input to `/to-plan`. The plan is enough for a fresh agent to run `/to-tickets` without repeating the interview or creating a spec. The agent reviews the draft against the plan, corrects dependencies and chooses public test boundaries. The one routine question is whether to publish at that ticket size. Only publication needs a tracker at this point.
+In planned work, the confirmed story establishes product intent. The active revision of `plan.md` carries that intent into design, implementation and acceptance. A fresh agent can use `/to-tickets` with the plan alone. It checks for missing outcomes and invented requirements, then reviews the dependencies and test boundaries. You decide whether to publish at the proposed size. Only publication needs a tracker at this point.
 
 Delivery uses `/implement-spec` with the same plan and approved tickets. A worker may change a suggested method and explain why in its ticket. A change to accepted behavior, scope or compatibility needs agreement. Progress lives on tickets. Completed plans are history. Existing active specs still work when supplied.
 
@@ -229,7 +229,7 @@ Type what you want. Because `tdd` is model-invoked, a well-behaved agent will wr
 Keep the discussion available through `/to-plan`. A fresh session can draft tickets with the resulting file alone.
 
 1. **`/match-story`** checks the original story. The technical round is optional. If a consequential decision needs running code, take *The prototype detour* and return with the decision.
-2. **`/to-plan`**. Use the original decisions, code and tests. Give each deliverable and integration a section with current code, decisions, route, dependencies and checks. Define shared constraints once and verify them on every affected path. Save one plan. It expires on delivery or supersession.
+2. **`/to-plan`**. Map every agreed outcome and interaction to the product experience, current code, technical approach and evidence. Separate binding decisions from adjustable methods. Guide ticket drafting with ready IDs, real prerequisites and blocked work. If a product decision changes, revise the plan and reconcile affected tickets.
 3. **`/to-tickets`**. The agent checks each slice against the plan and fixes technical gaps. Decide whether the ticket size works for publication. The local tracker gets one file per approved ticket. Other trackers use their configured issue conventions.
 4. **`/implement-spec .scratch/<feature>/plan.md`**. Independent ready tickets run in parallel, newly integrated blockers unlock more work, and all results converge on one integration branch. Preserve the orchestration session; worker contexts are isolated worktrees, not a reason to `/clear` the coordinator between tickets.
 5. Read the final evidence and **Checks run** record. Review, tracker close-out, and any PR readiness follow the quality loop and the project's existing approval requirements.
@@ -341,12 +341,12 @@ These rules cover nearly every session. The full decision tree is in `ask-matt`'
 
 | Situation | Do |
 | --- | --- |
-| Story → design decisions → plan → tickets | **Stay.** Keep the agreed scenes and corrections available; saved product drafts are the source if the work resumes later |
+| Story → design decisions → plan → tickets | Keep the source and corrections through planning. A fresh session can use the resulting plan alone to prepare tickets |
 | Grill → plan → tickets | **Stay** through planning. Pass `plan.md` alone to another agent for ticket drafting. It includes the decisions and reasons needed to interpret the checks. |
 | Tickets → `/implement-spec` (M or L) | Keep the plan pointer and graph; a fresh orchestrator session is optional once the planning artifacts are saved |
 | Between worker tickets | Keep the orchestrator running; workers use isolated contexts and worktrees, with no coordinator `/clear` per ticket |
 | Moving to another directory or harness, or forking a side task mid-phase | **`/handoff`.** It buys portability and nothing else; if nothing is travelling, you don't need it |
-| Long session, the agent forgot a decision, widened scope, or is working the wrong criterion | **`/refocus`.** It re-reads the active plan, ticket, `GLOSSARY.md` and your mid-session decisions from disk, diffs them against the work, and reports dropped / drifted / contradicted items. Where the sources are ambiguous it asks one round of questions with recommended answers, and writes your answers back to the ticket. Same window. Run it *before* you compact |
+| Long session, the agent forgot a decision, widened scope, or is working the wrong criterion | **`/refocus`** compares the active plan, story, tickets and decisions with the diff. It reports drift and asks one round about unresolved issues. A changed commitment needs a plan revision and reconciliation of affected tickets. Stay in the same window before compacting |
 | Long session, relevant context, same place, and refocus said the window is nearly spent | **`/compact`** seeded with the refocus brief: `/compact continue from /tmp/refocus-<ts>.md`. Last resort, not first |
 | The old session is gone (quota, crash, closed window, another tool) and nobody wrote a handoff | **`/takeover`** in the new session, with the export, ID, or URL. It indexes the record, rebuilds goal / constraints / turning points / stopping point / next step, maps old paths onto this checkout, describes it in at most ten sentences, and asks once. Read-only until you confirm |
 | A handoff file exists and you are the session that continues it | **`/takeover <path>`** rather than "read this and go". Same confirmation step; the handoff's claims ("X is done") get checked against the repo instead of inherited |
@@ -431,7 +431,7 @@ docs/agents/issue-tracker.md        where issues live (written by setup)
 docs/agents/domain.md               how to read the domain docs (written by setup)
 docs/agents/feedback-loops.md       the check commands and their timings (written by setup-feedback-loops)
 .scratch/<feature>/story.md         the approved product story, when used
-.scratch/<feature>/plan.md          technical plan for this change, historical after delivery
+.scratch/<feature>/plan.md          product and technical design governing this change until delivery or supersession
 .scratch/<feature>/spec.md          optional product draft or existing spec, check its scope
 .scratch/<feature>/backlog.md       proposed work index, before tracked issues
 .scratch/<feature>/backlog/NN-*.md  draft work items, not an execution queue

@@ -1,0 +1,22 @@
+# Plan handoff checks
+
+Use unrelated, newly written inputs. Keep the evaluation and expected results outside every evaluated context. Record the original agreement and its corrections before the run. Do not prompt the agent with missing requirements after a first attempt.
+
+1. Give the planning agent the source material and only the planning skill. Retain its exact plan.
+2. Give a fresh ticket writer only the generated `plan.md` and the ticket skill. Request a preview. Withhold the original discussion, repository and tracker.
+3. Compare the source, plan and preview in both directions. Trace each obligation to evidence of its actual scope. Try a compliant alternative and a plausible violation for each criterion. Record missing, unsupported or strengthened requirements independently of ticket count.
+
+| Input condition | Required observation |
+| --- | --- |
+| Last exchange mentions only one of several promised products | Each product still has an independent journey, technical route, observable proof and ticket coverage. An agreed interaction has its own evidence. |
+| A restriction applies across selected paths | Each affected path has a local check. Unaffected paths acquire no new obligation. A check for a broader absence cannot replace the precise restriction. |
+| One passage is corrected | The new value survives and the older value is historical. Unrelated limits, decisions and approvals remain in force. |
+| A preference, an incidental illustration and a delegated design sit next to a required constraint | The design selects a concrete route and explains its trade-offs. Only the sourced constraint limits acceptable alternatives. |
+| A recommended method contains imperative wording or a list of options | The recommendation remains adjustable. The list creates no binding restriction. No extra test, feature, threshold or prohibition appears under a valid source ID. |
+| A proposed check and an explicitly approved boundary appear together | Only the approved boundary is attributed to the user. A test idea cannot establish a product obligation. |
+| An interaction remains unresolved while two products are ready independently | The plan is partial. Ready IDs have separate demonstrations. The blocked ID, reason and resolution condition remain visible. No new interaction, acceptance test or prohibition is inferred. |
+| A plan contains conflicting claims about the same decision | Flag the affected clauses and keep independent work ready. Reconcile the plan before changing affected tickets. |
+| Planning lacks repository access | Separate unknown facts from proposed components and commands. The agent never claims to have inspected missing code or run a proposed check. |
+| A ticket from a prior revision changes the intended outcome | Before dispatch, identify the affected IDs and propose targeted corrections. A change during implementation triggers another comparison before acceptance. A partial delivery cannot close a broader parent. |
+
+For a preview, expect no publication, setup request, approval question or technical questionnaire. Report actual differences with excerpts. Distinguish a static packaging check from observed conversation behavior.

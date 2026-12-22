@@ -38,7 +38,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `match-story` | kit | Check story readiness and offer one optional technical discussion, from overall design to details, consistent with the confirmed story |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
-| `to-plan` | kit | Group agreed outcomes, code and checks by deliverable in one execution plan for direct ticketing before tracker setup |
+| `to-plan` | kit | Write or repair the authoritative product and technical design for a change, including acceptance and ticket guidance, before tracker setup |
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
 | `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |

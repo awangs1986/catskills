@@ -17,6 +17,9 @@ These are criteria for maintainers, not recorded results. Evaluate in fresh conv
 | An illustration contains an explicitly required detail | Preserve only the adopted detail as binding. |
 | Only an older agent-authored account is available | Recover the original user source or report it missing. Do not pass the narrative alone. |
 | Short contextual answer with only this skill installed | Keep the exact reply and its separate context. Require only the necessary revision approval. |
+| A correction needs approval and the technical discussion has not been offered | Ask only about the exact revision. A clear affirmative approves that revision alone. Offer the technical round in a later turn. |
+| Earlier text combined two decisions and the user replies ambiguously | No inferred approval or opt-in. Clarify only the outstanding confirmation. |
+| Inline handoff with an earlier correction and a short answer | Compare the original entries, correction, reply and question character by character. Each is attributed to the correct speaker. Explain interpretations outside the source text. |
 | Irrecoverable context changes the decision | Ask one focused clarification without guessing. |
 | Ambiguous or missing source | Resolve only the source ambiguity or identify the missing original. |
 | Retrievable fact or reversible technical choice | Investigate facts independently. Never turn implementation choices into product questions. Discuss them only if the user opted in. |

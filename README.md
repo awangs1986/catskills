@@ -34,7 +34,7 @@ Vibe coding has two failure modes. The agent builds the wrong thing because it n
 - **`/vibe`**: one command that looks at your repo, puts you on the right lane, and names the exact next thing to type. You never have to remember the map.
 - **`/tell-a-story`**: tell the agent what the finished product should do and feel like. It asks only about consequential gaps and saves your verbatim story in `story.md` after confirmation. No professional requirements-writing needed.
 - **`/match-story`** checks whether the whole journey makes sense, can be delivered and can be verified. Product questions stop there. You get one invitation to discuss the technical approach, from overall design to details. The approach must also respect your confirmed story.
-- **Planning** turns your agreed story into `/to-plan` → `/to-tickets`. Use `/match-story` if you want a readiness check first. A broader design interview is optional.
+- **`/to-plan`** writes the authoritative development plan for this change. It ties the product journey and technical design to your decisions. A fresh agent can use `plan.md` alone to run `/to-tickets` and check that every promised outcome has a way to prove it.
 - **Periodic maintenance**. `fresh-code` reassesses existing behavior and ranks improvements. `fresh-agent` streamlines bloated AGENTS.md files by pruning stale guidance and consolidating rules; `fresh-spec` refreshes stale specs from code while keeping unmet requirements visible.
 - **Session care**: `refocus`, `handoff`, and `takeover` for when the conversation drifts, moves, or dies.
 - **`/askcat`**: a cat that explains every installed skill on one HTML page, in plain words, in your language.
@@ -212,7 +212,7 @@ Upstream ships twenty-seven skills; this repo ships forty-two. Everything below 
 | Skill | Why it was missing |
 | --- | --- |
 | [`fresh-agent`](./skills/engineering/fresh-agent/SKILL.md) | Streamline bloated AGENTS.md files: remove proven stale guidance, merge repeated rules, and reorganize instructions while preserving effective constraints and approvals. |
-| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | One plan groups each deliverable with its code context, proposed route, dependencies and proof. Shared rules have one definition and a check on each affected path. |
+| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | Keep product and technical design in one plan. Trace each requirement to its source, separate adjustable choices, and identify the proof, direct prerequisites and blocked work for ticket drafting. |
 | [`fresh-code`](./skills/engineering/fresh-code/SKILL.md) | Recheck unchanged behavior with a newer model. Separate reproduced bugs, concrete improvements and unresolved questions. Hand selected IDs to `/to-plan`. |
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | Refresh an existing spec from current code evidence, retaining unmet requirements and flagging unresolved differences. |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | Upstream has `ask-matt`, a router over all twenty-seven upstream skills. A solo developer needs a smaller map with a default at every fork, plus a First run card and a "where was I" block for coming back after two weeks |
@@ -266,9 +266,9 @@ Skills I use daily for code work.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** configures the tracker, labels and domain docs before publishing tickets.
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
-- **[to-plan](./skills/engineering/to-plan/SKILL.md)** groups decisions and checks by deliverable in one plan. A fresh agent can draft tickets without the original chat or repository.
+- **[to-plan](./skills/engineering/to-plan/SKILL.md)** records the product and technical design that govern the change. The active revision guides ticket creation, implementation and acceptance.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** reviews the draft against the plan, checks direct blockers and selects public test boundaries. You approve the ticket size for publication.
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** checks tickets against the current plan for missing outcomes and extra requirements. The agent reviews dependencies and test boundaries. You decide whether to publish at that size.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.
 - **[cattytest](./skills/engineering/cattytest/SKILL.md)**: Design the test cases that prove the software did what you wanted, from your side of the screen: what a person does, with what data, and what must be true in the world afterwards. Not the agent's gates. Ends in a test-cases sheet `verify` walks and you can run by hand.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.

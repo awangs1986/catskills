@@ -24,9 +24,9 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | An idea with unresolved questions | Discuss it, use `/grill-with-docs` for consequential choices, then `/to-plan` and `/to-tickets`. A tiny clear change can go directly to `tdd` |
 | Something broke, flaky, or slow | Fix lane, split on whether you already know the cause: `tdd` straight in, or the gated `diagnosing-bugs` loop |
 | A branch you want checked | `/code-review main`, and what to do with each axis of findings |
-| The outcome is clear and needs a technical route | [to-plan](./to-plan.md) groups the code, proposed route and checks by deliverable in one file, even without a tracker |
+| The outcome is clear and needs a technical route | [to-plan](./to-plan.md) records the product and technical design, evidence and ticket guidance in one authoritative plan, even without a tracker |
 | A plan is ready for ticket drafting | [to-tickets](./to-tickets.md) with the file, even in a fresh session. The agent reviews the plan, dependencies and test boundaries. You decide whether to publish at the proposed size |
-| A product is missing | Repair the plan from original decisions with `/to-plan` or repair incomplete ticket checks with `/to-tickets` |
+| An outcome is missing or an assumption became a requirement | Use `/to-plan` if the plan drifted from the story. Use `/to-tickets` if the tickets drifted from the plan |
 | You want to execute every approved ticket for one change | [implement-spec](./implement-spec.md) can find the plan or current spec. Supply a path if several changes fit. You start it once |
 | You need the PR body for a change | [pr](./pr.md), a standalone writing step before setup, with the router's existing offer/confirmation gate |
 | You want to learn from the current or a recorded session | [retro](./retro.md), a standalone retrospective before setup; you start it and choose which proposed changes to make |

@@ -36,7 +36,7 @@ Story and planning cards use the command alone or a reference you supplied. You 
 
 When [fresh-code](../engineering/fresh-code.md) is installed, its picker path starts with an existing project and no known failure. The card shows how a report separates reproduced errors from improvements and open questions. A specific failure goes to Fix and a branch diff goes to Review.
 
-With the current planning skills installed, the guide shows how to follow a promise from [to-plan](../engineering/to-plan.md) to a specific check in [to-tickets](../engineering/to-tickets.md). Each deliverable has its own section in the plan. The guide can show how a shared rule gets a different check on each affected path. The picker offers separate paths for writing the plan and drafting tickets when installed. A complete plan works in a fresh session without tracker setup. The ticket card explains that the agent checks dependencies and public test boundaries before asking whether the ticket size works for publication.
+With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise from the story to a specific [to-tickets](../engineering/to-tickets.md) check and see which methods can change. The picker separates planning from ticket drafting. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
 
 The selected current files also determine these three routes when installed. Each must have a card and a reachable picker result, with a usable example and the right invocation label:
 

@@ -22,7 +22,7 @@ You invoke this by typing `/refocus`; the agent won't reach for it on its own.
 
 ## Prerequisites
 
-A current [plan](to-plan.md) and [tickets](to-tickets.md) make useful anchors. The agent checks scope and ignores expired decisions from earlier releases. When only the conversation is available, it says so.
+The agent compares [tickets](to-tickets.md) with the active [plan](to-plan.md) revision and checks the confirmed story when available. It flags stale tickets and ignores expired decisions from earlier releases. When only the conversation is available, it says so.
 
 ## Drift
 
@@ -42,7 +42,8 @@ The questions are bounded on purpose: at most five, one round, only what blocks 
 
 | What comes back | What happens to it |
 | --- | --- |
-| An answer that clarifies a criterion | Appended to the active ticket or planning source (local `## Comments`, or a GitHub issue comment) |
+| An answer that clarifies an existing criterion | Recorded against its ticket or planning source |
+| A change to a promised result | Identify the affected IDs and revise the plan before reconciling the tickets |
 | An answer that sharpens a term | Written into `CONTEXT.md` |
 | A hard-to-reverse choice | Offered as an ADR |
 | The underlying agreement needs more work | Revisit the disputed behavior with [grill-with-docs](grill-with-docs.md) and update the plan with [to-plan](to-plan.md) |
@@ -55,7 +56,7 @@ No, and the order matters. `/compact` is lossy: it summarises the session, and a
 
 **Why does it make me confirm before continuing?**
 
-Because a correction you make to the brief is the highest-value line in the session: it is a binding decision, stated at the end of the window where the agent will actually honour it. Resuming without that step would put the agent back on the same drifted course with a nicer summary.
+Confirmation gives you a chance to correct the agent's reading of the agreement before it resumes. A preference stays adjustable. If a correction changes the product, the brief identifies the plan and tickets that need updating.
 
 **How is the question round different from `grill-with-docs`?**
 

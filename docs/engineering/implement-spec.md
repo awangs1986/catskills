@@ -31,7 +31,7 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 ## One integration branch, one quality loop
 
-Before dispatch, the agent checks each commitment and forbidden effect against the actual ticket criteria for each affected path. A missing product or weak check goes back to [to-tickets](./to-tickets.md) for a targeted correction. An explicitly scoped subset keeps other work visible and any unfinished parent open.
+Before dispatch, the agent compares tickets with the active plan revision in both directions. Every promised outcome and forbidden effect needs evidence on each affected path. Extra restrictions, stale decisions and missing products go back to [to-tickets](./to-tickets.md) for targeted corrections. On a partial plan only independent approved work runs. The agent checks the revision again at acceptance. A parent or PR covering outstanding work stays open or in draft.
 
 Workers use the reviewed boundaries recorded in each approved ticket. User confirmations and agent selections remain distinct. Routine technical decisions stay with the worker. Any explicit approval required by the project still applies.
 

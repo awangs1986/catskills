@@ -1,14 +1,14 @@
 ## What it does
 
-`to-plan` turns an agreed change into one technical execution plan that [to-tickets](./to-tickets.md) can use directly. Before choosing a design, the agent accounts for every promised deliverable and interaction, including earlier decisions that a short recap may have missed. Each section keeps one outcome beside its current code, proposed approach, dependencies and evidence.
+The active `plan.md` is **the authority for developing the current change**. It explains the intended product, records how to build it and gives [to-tickets](./to-tickets.md) enough information to draft and check tickets without the original conversation or repository.
 
-The file must be sufficient for a fresh agent to draft tickets without the conversation or repository. It applies to one change or release. Once that work ships or is superseded, the plan explains past choices. It cannot veto the next release.
+Your confirmed story remains the source of product intent. The plan preserves that meaning across the design, implementation, and acceptance checks. If the design conflicts with the story, revise the design. A changed product decision must be reflected in the plan before dependent tickets change.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
 <!-- cat-skills:conversation-doc:end -->
 
-For a story-led change, keep the confirmed source and revision in the plan. A [match-story](./match-story.md) PARTIAL handoff keeps every blocked product and interaction under Open with its IDs and reasons. The ready work includes the facts and checks a ticket writer will need without reopening the story. If you discussed the technical approach, the plan separates binding decisions from suggestions and checks the route against the story. You can skip the discussion without delaying planning.
+A [match-story](./match-story.md) handoff can contain both ready and blocked outcomes. The plan preserves the story revision, all affected IDs and reasons. Discussing a technical option does not make it mandatory. The agent can choose an approach for decisions you delegate.
 
 ## When to reach for it
 
@@ -24,23 +24,40 @@ You invoke this by typing `/to-plan`. The agent won't reach for it on its own.
 
 ## Prerequisites
 
-The agent needs the discussion or decision sources and access to the relevant workspace. No tracker setup is required for planning. The default location is `.scratch/<change>/plan.md`. An inline draft also works for a handoff in the same conversation.
+Supply the original discussion or decision sources. With repository access, the agent checks the relevant code and tests. Otherwise it marks the baseline as unknown and labels proposed files and commands. Planning needs no tracker. The default location is `.scratch/<change>/plan.md`. You can also request an inline plan.
 
-## What another agent needs
+## What belongs in one plan
 
-A fresh agent needs the agreed outcome, current behavior, relevant constraints, proposed approach, dependencies and observable checks for each deliverable. Keep the original meaning of comparisons without carrying incidental details into scope.
-
-| Agreement | What travels into a ticket |
+| Part | What another agent can recover |
 | --- | --- |
-| Independent use | A separate check that demonstrates the promised behavior on its own |
-| Shared restriction | A reference to the rule and an observable check on each affected path |
-| Interaction between deliverables | A check that follows the outcome across the handoff |
+| Scope and revision | Which agreement and code baseline govern, what changed and which tickets need reconciliation |
+| Product design | Who uses the result, how their journey unfolds, what changes, which interactions matter and what they can observe at the end |
+| Technical design | Responsibilities, interfaces, data and control flow, constraints, failure handling, trade-offs, dependencies and fallback |
+| Acceptance | Which outcomes and prohibitions are binding, why each one is justified, and how to prove it on every affected path |
+| Ticket guidance | The first independently demonstrable work, required outputs, safe parallelism, integration checks and blocked scope |
+
+The agent checks the agreement in both directions. Each promise must have a home. Each mandatory detail in the plan must have a source that supports exactly that obligation. Finally the agent rereads the plan in isolation to check that the next agent can reconstruct the work.
+
+## How much freedom does an implementer have?
+
+| Recorded decision | Consequence |
+| --- | --- |
+| Commitment, forbidden effect or binding decision | Preserve its ID, exact scope, source and proof. A change needs the applicable agreement. |
+| Preference or delegated choice | Document the chosen approach and why. A compatible alternative remains possible. |
+| Illustration | Preserve the intended comparison without importing incidental details. |
+| Open or deferred work | Record it separately with the reasons and affected scope. Neither status creates a prohibition. |
+
+The plan quotes your approval when you specify where to test. It keeps suggested checks and their sources separate. Confirming the story alone leaves the agent free to select appropriate tests within project rules.
 
 ## Common questions
 
 **What should I send to an agent that has never seen the project?**
 
 Send just `plan.md` to an agent with [to-tickets](./to-tickets.md). It contains the local vocabulary, relevant current behavior, decisions, limits, shared contracts, dependencies and evidence needed for each outcome. References help check those facts later. If a material decision is missing, the agent identifies the affected work and keeps it open.
+
+**What if the plan only covers part of the story?**
+
+An omitted deliverable is a planning error. A partial plan identifies every blocked outcome and its reason. Only the independent ready work proceeds to tickets. A draft has no executable scope yet. Once a release ships or the plan is superseded, it becomes history.
 
 **Do I have to run `/to-spec` before or after this?**
 
@@ -80,4 +97,4 @@ Each independently promised outcome gets its own checks. Any agreed interaction 
 
 ## Where it fits
 
-The default planning step between [grill-with-docs](./grill-with-docs.md) and [to-tickets](./to-tickets.md). [implement-spec](./implement-spec.md) uses the same plan with the approved tickets. [ask-matt](./ask-matt.md) maps the whole collection.
+The default planning step after an agreement, with [match-story](./match-story.md) available for a story check and [grill-with-docs](./grill-with-docs.md) for broader design work. [to-tickets](./to-tickets.md) drafts from this plan and [implement-spec](./implement-spec.md) checks approved tickets against it. [ask-matt](./ask-matt.md) maps the whole collection.

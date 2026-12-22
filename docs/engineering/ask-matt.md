@@ -30,7 +30,7 @@ Planning and ticket previews work before setup. Configure a tracker through [set
 
 The skill's leading word is **flow**, a path *through* the skills rather than a single skill. When you name your situation, the router places you at a step on a flow. That is a different answer from "here is the skill that matches your keywords". There are five kinds of route, and the skill itself describes them in full:
 
-- **The main flow**, idea to ship. Discussion, targeted grilling, [to-plan](./to-plan.md), tickets, [implement-spec](./implement-spec.md) (the recommended build step for the whole prepared graph, including a one-ticket feature), review, then [retro](./retro.md), which feeds what the build taught back into the agent's environment. It has two branches. One is a prototype detour, for when a question needs runnable code to settle it. The other is the spec-and-tickets preparation; keep a small feature concise and use real dependencies for a larger graph.
+- **The main flow** takes an idea through discussion, [to-plan](./to-plan.md), [to-tickets](./to-tickets.md), [implement-spec](./implement-spec.md), review and [retro](./retro.md). The current plan governs product design, the technical route, ticket criteria and acceptance. A prototype can settle a question that needs running code. Even a single approved ticket can go through the build step.
 - **On-ramps**, for a situation that generates work and then merges onto the main flow: incoming bug reports, something broken, or an effort too foggy and too large to hold in one session.
 - **Codebase health**, upkeep rather than feature work. [improve-codebase-architecture](./improve-codebase-architecture.md) surveys the code for deepening opportunities, and each one it finds re-enters the main flow as an idea.
 - **Standalones**, which sit off every flow and which you use on their own: the prototype, the questionnaire, the research run.
@@ -38,7 +38,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 
 | Prepared work or session | Route boundary |
 | --- | --- |
-| An agreed deliverable is missing from the execution plan | [to-plan](./to-plan.md) with the original decisions. Check each product and its interaction in the same handoff file |
+| The plan omits a deliverable or conflicts with the confirmed story | [to-plan](./to-plan.md) with the original decisions. Restore the affected IDs and reconcile their design, checks and ticket guidance |
 | The project needs a separate specification | [to-spec](./to-spec.md) |
 | A commitment has no ticket acceptance check | [to-tickets](./to-tickets.md) with the plan and existing tickets to review the gap |
 | A plan is ready to split | [to-tickets](./to-tickets.md) reviews the design, blockers and test boundaries. You decide whether to publish at the proposed size |

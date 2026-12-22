@@ -54,11 +54,11 @@ You can skip the whole technical round. The first round already gives you the ne
 
 **Does discussing an approach make it mandatory?**
 
-Only choices you explicitly make binding become constraints. The handoff distinguishes them from preferences, recommendations and open risks. The discussion stays separate from the original story.
+Only choices you explicitly make binding become constraints. The handoff distinguishes them from preferences, recommendations and open risks. An inline handoff preserves the original entries separately. A file handoff points to the exact revision. The discussion stays separate from the original story.
 
 **Will I have to tell the story twice?**
 
-No. A short answer works when its meaning is clear from context. The agent preserves the answer and records the options separately. Only a new or changed revision needs confirmation. It never rewrites your story to fit a proposed solution.
+No. A short answer works when its meaning is clear from context. The agent preserves the answer and records the options separately. Only a new or changed revision needs confirmation. The agent asks for that confirmation in its own turn, separately from the optional technical discussion. It never rewrites your story to fit a proposed solution.
 
 **What if I cannot answer a question?**
 

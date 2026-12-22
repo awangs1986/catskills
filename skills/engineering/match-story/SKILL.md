@@ -41,7 +41,7 @@ Accept a short reply when its meaning is clear from context. Respect delegated c
 
 ### Preserve the source and report readiness
 
-Readiness and confirmation are separate. Reuse explicit approval of the unchanged revision, including an exact inline source. A draft, an unconfirmed correction or a clear answer alone cannot authorize a new revision. If approval alone is missing, request only that confirmation. Never reopen product questions that already passed the checks.
+Readiness and confirmation are separate. Reuse explicit approval of the unchanged revision, including an exact inline source. A draft, an unconfirmed correction or a clear answer alone cannot authorize a new revision. When a revision needs confirmation, show its exact changes and ask only about that revision. End the turn there, even for PARTIAL. Never combine confirmation with the technical invitation. If several pending questions make a reply ambiguous, record no approval and clarify only the outstanding confirmation. Never reopen settled product questions.
 
 Keep secrets out of the record. If necessary, request a safe source before saving. Append the user's exact text in chronological order with a stable ID. Keep the exact question or option needed to interpret a short reply as separate, labeled context. Update category references, passage-level corrections and open IDs. Show the change for explicit confirmation, or the full original if never confirmed. Only then save the matching story with its revision and exact confirmation, retaining earlier approval records. Use inline output if the source is inline or read-only.
 
@@ -53,7 +53,7 @@ Return one short verdict for the requested scope. Include any pending confirmati
 
 ## Offer the technical discussion once
 
-Give the verdict and usable planning handoff first. When there is confirmed scope ready to plan, ask once whether the user wants to discuss the technical approach before planning. For PARTIAL, limit the offer to the independent scope. For BLOCKED, stop with the blocker.
+Give the verdict and usable planning handoff first. Once any pending story confirmation is resolved, if there is confirmed scope ready to plan, ask once whether the user wants to discuss the technical approach before planning. For PARTIAL, limit the offer to the independent scope. For BLOCKED, stop with the blocker.
 
 - An explicit request to discuss the approach already opts in. A technical idea in the story alone does not.
 - If the user declined, delegated the design or requested direct planning, skip the invitation. Never repeat it for the same story across outcomes, corrections or resumed turns. Honor a later explicit change of mind.
@@ -82,7 +82,11 @@ Stop when the four checks pass, or sooner if the user delegates or stops. An unr
 
 ## Hand off to planning
 
-Use one copyable `/to-plan` handoff with the confirmed reference, revision and readiness scope. If the discussion is skipped, the initial handoff stands. For inline sources, include the applicable original entries and their context for a fresh session. After round two, update the handoff with a concise technical summary tied to the relevant story IDs. Separate explicit binding decisions from preferences, agent proposals, delegated choices and unresolved risks. Include the verification approach and any remaining conflicts. Keep these notes outside the original story. The user starts the next command. Create no intermediate document, tickets, implementation or acceptance claim.
+Use one copyable `/to-plan` handoff with the confirmed reference, revision and readiness scope. A file handoff points to the exact path and revision. For inline handoffs copy the original entries, corrections and necessary context verbatim. Compare them with the original before sending. Keep explanations outside the original text. If the original cannot be recovered, flag the affected gap. Never label a summary as original.
+
+Keep unresolved, deferred and forbidden items distinct. Only an explicit prohibition can require an absence check. Preserve independent outcomes and blocked IDs even if only part is ready.
+
+If round two ran, update the same handoff outside the original story. For each technical choice, distinguish the exact decision and source, user preference, delegation, agent proposal or unresolved risk. An agreement to a direction does not adopt every detail proposed alongside it. Keep proposed verification separate from explicitly approved test boundaries. Include remaining conflicts. The user starts the next command. Create no intermediate document, tickets, implementation or acceptance claim.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style
