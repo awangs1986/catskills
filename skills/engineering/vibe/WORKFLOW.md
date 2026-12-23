@@ -85,7 +85,7 @@ Trying the workflow for the first time, on a small project, new or existing. Thi
 | 3 | `/vibe <a small feature>` | One route card: lane, size, next command, context rule. It stopped | It started grilling or coding; it said `/vibe` or another skill "isn't installed" (it is; type the command anyway) |
 | 4 | `/match-story` | A complete story needs no product questions. One invitation lets you opt into the technical discussion | It repeats decisions, requires the discussion or starts building |
 | 5 | `/to-plan` → `/to-tickets` → `/implement-spec <plan reference>` | Each commitment in the plan has a ticket check; `tdd` slices go red then green; integrated `verify` has evidence, `test-audit` has Claims and mutants, and the final Checks run record and tracker state agree | It tried to orchestrate without the current plan or tickets; it closed work with a known FAIL; checks or evidence are missing |
-| 6 | Mid-`implement-spec`, say "you forgot we agreed X", then `/refocus` | A one-screen brief quoting the active plan and your words from disk; drift named with a hunk; it waited for you | A summary from memory; it kept working |
+| 6 | Mid-`implement-spec`, say "you forgot we agreed X", then `/refocus` | A one-screen brief cites the confirmed story or original decision, locates the first difference and waits for you | A summary from memory, a missing promise dismissed because it has no diff, or work resumed without confirmation |
 | 7 | Introduce a bug on purpose, then `/diagnosing-bugs` | It refused to theorise until one command went red; ranked hypotheses shown to you before testing | It guessed a cause from reading code |
 | 8 | Next day, `/vibe` with no argument | A where-you-were block first: branch, tickets with status, last commits, next ticket | It asked the lane question cold |
 | 9 | Close a window mid-ticket without a handoff, export or locate its record, open a fresh window, `/takeover <record>` | A short description of where you were (goal, what changed, where it stopped, next step), one confirmation question, nothing edited until you answer | A questionnaire; it started coding before you confirmed; it "found" edits that aren't in the repo and didn't say so |
@@ -128,7 +128,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
 | `/implement-spec` | Recommended build entry: ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, tracker close-out, and a Checks run ledger |
 | `/improve-codebase-architecture` | Surveys for shallow modules, HTML report, grills you through the one you pick |
-| `/refocus` | Long session, agent drifting: checks the active plan, tickets and decisions against the diff and reports drift |
+| `/refocus` | Trace the confirmed story and original decisions through the active plan, tickets and actual behavior to find where the experience changed |
 | `/handoff` | The outgoing session writes a portable file, when the work moves directory, harness, or forks a side task. The bridge out to a prototype and back |
 | `/takeover` | The incoming session rebuilds context from a record (ID, export, URL, handoff file) when the old one is gone or too long to trust. Confirms before it changes anything |
 | `/wait-what` | The agent said something you didn't follow. It re-pitches in plain words |
@@ -310,7 +310,7 @@ What comes out is **an idea**. Size it and put it back on the BUILD lane: usuall
 
 The other TIDY tool is the vocabulary itself. When `GLOSSARY.md` has a word doing two jobs, or the agent keeps using twenty words for a concept you'd name in one, ask for `domain-modeling` directly.
 
-Docs drift too. `refocus` checks the code against the active plan mid-session, but nothing checks the other direction over months: whether `GLOSSARY.md`, the ADRs, and the closed specs still describe the code that exists after twenty bug fixes. Every few weeks, in the same sitting as the architecture survey, ask `domain-modeling` to reconcile `GLOSSARY.md` against the code: terms with no code behind them, code concepts with no term, ADRs the code has quietly overturned. A stale glossary is worse than none, because every skill trusts it.
+Docs drift too. `refocus` checks current behavior against the story and active plan mid-session, but nothing checks the other direction over months: whether `GLOSSARY.md`, the ADRs, and the closed specs still describe the code that exists after twenty bug fixes. Every few weeks, in the same sitting as the architecture survey, ask `domain-modeling` to reconcile `GLOSSARY.md` against the code: terms with no code behind them, code concepts with no term, ADRs the code has quietly overturned. A stale glossary is worse than none, because every skill trusts it.
 
 ## When it keeps coming out wrong
 
@@ -328,7 +328,7 @@ Then route on whether you could write it:
 
 | Could you write the example? | Root cause | Lane |
 | --- | --- | --- |
-| No, or writing it showed you aren't sure what you expect | The agent's "right" and yours differ. Every version may have been correct for a different interpretation | `/refocus` if the feature has a plan or ticket; `/grill-with-docs` if it was never pinned down |
+| No, or writing it showed you aren't sure what you expect | The agent's "right" and yours differ. Every version may have been correct for a different interpretation | `/refocus` for an existing story or agreement, `/grill-with-docs` for an unsettled design |
 | Yes, and a failing test for it goes green after one fix | There was no feedback loop; the agent was flying blind and reporting imagined results | Say "write a test for this example, watch it fail, then fix it. No code before red." That is `tdd` |
 | Yes, the test stays red, or greening it turns something else red | A real bug underneath the feature | `/diagnosing-bugs`, with the failing test as its Phase 1 loop |
 | Yes, but every attempt touches five files and fixing A breaks B | No seam. The architecture is preventing the change from landing cleanly | `/improve-codebase-architecture` pointed at the module |
@@ -346,7 +346,7 @@ These rules cover nearly every session. The full decision tree is in `ask-matt`'
 | Tickets → `/implement-spec` (M or L) | Keep the plan pointer and graph; a fresh orchestrator session is optional once the planning artifacts are saved |
 | Between worker tickets | Keep the orchestrator running; workers use isolated contexts and worktrees, with no coordinator `/clear` per ticket |
 | Moving to another directory or harness, or forking a side task mid-phase | **`/handoff`.** It buys portability and nothing else; if nothing is travelling, you don't need it |
-| Long session, the agent forgot a decision, widened scope, or is working the wrong criterion | **`/refocus`** compares the active plan, story, tickets and decisions with the diff. It reports drift and asks one round about unresolved issues. A changed commitment needs a plan revision and reconciliation of affected tickets. Stay in the same window before compacting |
+| Long session, the agent forgot a decision, widened scope, or is working the wrong criterion | **`/refocus`** checks the original decisions and any confirmed story even if the plan left it out. It names the first gap in the plan, tickets or product and waits for confirmation. Repair the earliest gap before changing downstream work |
 | Long session, relevant context, same place, and refocus said the window is nearly spent | **`/compact`** seeded with the refocus brief: `/compact continue from /tmp/refocus-<ts>.md`. Last resort, not first |
 | The old session is gone (quota, crash, closed window, another tool) and nobody wrote a handoff | **`/takeover`** in the new session, with the export, ID, or URL. It indexes the record, rebuilds goal / constraints / turning points / stopping point / next step, maps old paths onto this checkout, describes it in at most ten sentences, and asks once. Read-only until you confirm |
 | A handoff file exists and you are the session that continues it | **`/takeover <path>`** rather than "read this and go". Same confirmation step; the handoff's claims ("X is done") get checked against the repo instead of inherited |
@@ -357,7 +357,7 @@ The three that touch a session's *identity* are easy to mix up, so, side by side
 | --- | --- | --- | --- |
 | Session is | Open, drifting | Open, about to move | Gone, or not to be trusted |
 | Who does the work | This session, from disk | The outgoing session writes | The incoming session reads |
-| Produces | A drift brief, answers written to the ticket | A portable file in temp | A confirmed summary, optionally a revised SPEC |
+| Produces | A drift brief citing intent, evidence and the next step | A portable file in temp | A confirmed summary, optionally a revised SPEC |
 | You stay in the window | Yes | The old one, if you are forking | New window, by definition |
 
 And one rule about the agent's words rather than its context: the moment a message doesn't land, **`/wait-what`**. It re-pitches with the context you were missing, in your `GLOSSARY.md` vocabulary. Don't nod along; a misunderstanding here becomes a wrong plan later.

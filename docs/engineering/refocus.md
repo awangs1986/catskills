@@ -1,8 +1,8 @@
 ## What it does
 
-`refocus` checks a long [session](https://www.aihero.dev/ai-coding-dictionary/session) for drift. It compares what was built with the current plan, tickets and decisions from their [primary sources](https://www.aihero.dev/ai-coding-dictionary/primary-source). It distinguishes a changed approach from a broken promise. The agent reports gaps, asks one round about unresolved points, records your answers and waits for confirmation.
+`refocus` checks whether the product still delivers the experience you described. It traces your confirmed story through the active plan, tickets and actual behavior, then points to the first place they disagree. It can spot a promise the plan lost even when every ticket is complete and every test passes.
 
-It reads files rather than recalling them. The requirements sit at the start of the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), where attention is weakest by the time you need this; the code just written sits at the end, where attention is strongest. Re-reading moves the requirements to the end. That mechanism is why the skill forbids summarising from memory: memory is what drifted.
+In a long [session](https://www.aihero.dev/ai-coding-dictionary/session), the agent rereads the [primary sources](https://www.aihero.dev/ai-coding-dictionary/primary-source) and compares them with the current work. The one-screen brief gives you the evidence and a next step. The agent waits for your confirmation before continuing.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -10,11 +10,12 @@ Conversation follows the [shared style](../../.agents/conversation-style.md): wa
 
 ## When to reach for it
 
-You invoke this by typing `/refocus`; the agent won't reach for it on its own.
+Type `/refocus` in the current session. Only you can start the check.
 
 | Your situation | Reach for |
 | --- | --- |
 | Long session, the agent seems to have lost the thread, and you want to stay in this window | **`/refocus`** |
+| The feature passes its ticket checks but the experience feels wrong | `/refocus <story reference>` to check the original journey alongside the plan |
 | One message didn't land and you want it re-explained | [wait-what](../productivity/wait-what.md) |
 | The work is moving to another directory, harness, or person | [handoff](../productivity/handoff.md) |
 | The window is nearly full and you need to compress | `/compact`, seeded with the brief `refocus` just wrote |
@@ -22,37 +23,56 @@ You invoke this by typing `/refocus`; the agent won't reach for it on its own.
 
 ## Prerequisites
 
-The agent compares [tickets](to-tickets.md) with the active [plan](to-plan.md) revision and checks the confirmed story when available. It flags stale tickets and ignores expired decisions from earlier releases. When only the conversation is available, it says so.
+You can supply a story, plan, spec, ticket or issue. With no argument the agent follows the current change, including the project's story location and `.scratch/<change>/story.md`. A confirmed inline story works too. No tracker setup or new document is required.
+
+## Where did the change go off course?
+
+Your [confirmed story](./tell-a-story.md) establishes the intended experience. The [active plan](./to-plan.md) governs development. The agent checks the story revision, original entries and corrections against the plan, then checks each outcome against the work itself.
+
+| First difference | What the brief should identify |
+| --- | --- |
+| Story to plan | The original entry, the affected plan section or missing outcome, and what the user would lose |
+| Plan to [tickets](./to-tickets.md) | The plan requirement and the missing or conflicting acceptance check |
+| Agreement to actual behavior | The promised result, the result supported by evidence and where they diverge |
+| Evidence is incomplete | Which comparison remains unverified and what observation would settle it |
 
 ## Drift
 
-The word the skill gives you is **drift**, in three kinds, each answered by pointing at a source line and a diff hunk:
+The brief groups findings into three kinds of **drift**.
 
 | Kind | Meaning |
 | --- | --- |
-| **Dropped** | A criterion or a decision you made in conversation with nothing in the diff and nothing in the remaining work |
-| **Drifted** | Something in the diff no source asked for: scope creep, an unrequested refactor, speculative generality |
-| **Contradicted** | A hunk that goes against a decision, an ADR, or an out-of-scope line |
+| **Dropped** | A promised outcome disappeared from the plan, tickets or work still scheduled |
+| **Added without support** | A new behavior or constraint appeared without a supporting decision |
+| **Contradicted** | The design, acceptance check or implementation conflicts with a confirmed result or binding rule |
 
-The conversation-only decisions ("don't touch the auth module") are the ones to watch. They exist nowhere but the context, which is exactly what a long session degrades and a `/compact` flattens, so the brief quotes each one rather than paraphrasing it.
+The agent distinguishes unfinished work from omissions. A deferred outcome stays visible. An adjustable engineering choice can change while preserving the promised result.
 
 ## One round, then escalate
 
-The questions are bounded on purpose: at most five, one round, only what blocks the next step or would change a drift verdict. Anything the agent could settle by reading more of the repo is not allowed to become a question. Each carries a recommended answer, so the usual reply is a word per question.
+The agent resolves what it can from the sources. You get at most one round with up to five questions, each with a recommended answer. Only decisions that affect the finding or the next step belong here.
 
 | What comes back | What happens to it |
 | --- | --- |
-| An answer that clarifies an existing criterion | Recorded against its ticket or planning source |
+| An answer that clarifies an existing criterion | The agent shows the proposed ticket comment and records it within the permissions you gave |
 | A change to a promised result | Identify the affected IDs and revise the plan before reconciling the tickets |
 | An answer that sharpens a term | Written into `CONTEXT.md` |
 | A hard-to-reverse choice | Offered as an ADR |
-| The underlying agreement needs more work | Revisit the disputed behavior with [grill-with-docs](grill-with-docs.md) and update the plan with [to-plan](to-plan.md) |
+| An unresolved product decision | Use [match-story](./match-story.md) for a gap in the intended experience or [grill-with-docs](./grill-with-docs.md) for a broader design decision |
 
 ## Common questions
 
+**What if we never wrote a story?**
+
+The brief says so and uses the plan, tickets, conversation and available code. If a plan references a story the agent cannot read, the brief marks that comparison unverified and continues with the other checks.
+
+**What happens if I corrected my story?**
+
+Only a confirmed correction changes the passage it addresses. The brief identifies any affected requirement that still follows the earlier wording. Confirming the brief leaves the story unchanged.
+
 **Isn't this just `/compact`?**
 
-No, and the order matters. `/compact` is lossy: it summarises the session, and a decision it judged minor is gone. `refocus` re-reads the sources, so nothing is summarised, and it produces the brief a compact should be seeded with. If you are going to compact, refocus first and hand the compact the brief's path.
+Run `/refocus` first to compare the original agreement with the work. If you need to shorten the session, give `/compact` the path to the saved brief. In a read-only session, copy the brief from the chat.
 
 **Why does it make me confirm before continuing?**
 
@@ -64,17 +84,16 @@ Confirmation gives you a chance to correct the agent's reading of the agreement 
 
 **Can the agent run it on its own when it notices it is drifting?**
 
-It doesn't notice. Drift is invisible from inside; you see it, so you fire it. That is why it is user-invoked.
+Only you can invoke `/refocus`. The agent can suggest it if you describe a mismatch.
 
 ## It's working if
 
-- The brief fits on one screen and every **Drift** line points at a specific hunk and a specific source line.
-- At least once, it surfaces a decision you made mid-session that you had assumed the agent still held.
-- The questions it asks are ones you actually have to think about; a question you could have answered with "read the file" means it skipped step one.
-- Your answers show up in the active source's comments afterwards, so the next session doesn't ask them again.
-- After you confirm, the next thing the agent does is the **Next** line, not the thing it was doing before you typed `/refocus`.
-- Your `/compact` instructions get shorter, because you paste the brief's path instead of re-explaining the feature.
+- The brief names the story revision and relevant entries, or explains which evidence is missing.
+- You can see where a promise disappeared, including an omission that never reached a code change.
+- The next step targets the earliest problem. If the implementation alone drifted, the original agreement stands.
+- It asks only about decisions the sources leave open, then waits for you to confirm or correct the brief.
+- You can carry the brief into another session with its source references and evidence gaps intact.
 
 ## Where it fits
 
-A **reach-for-it-anytime standalone** inside a build: the mid-phase corrective the [phase boundary](ask-matt.md) tree doesn't otherwise have. It sits beside [wait-what](../productivity/wait-what.md) (that one re-pitches a single message; this one re-anchors the whole session) and ahead of [handoff](../productivity/handoff.md) and `/compact` (both of which it can seed). [ask-matt](ask-matt.md) is the router over the whole set.
+Use `refocus` on its own during a build. [wait-what](../productivity/wait-what.md) explains a single message. [handoff](../productivity/handoff.md) can take the brief to a new session. See [ask-matt](./ask-matt.md) for the full workflow.

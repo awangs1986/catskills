@@ -1,86 +1,55 @@
 ---
 name: refocus
-description: "Re-anchor a long session on its requirements: re-read the active plan or spec, ticket, and every decision from its primary source, check what has actually been built against them, report the drift, and ask one round of questions about anything the sources leave ambiguous before continuing."
+description: "Check a drifting session against the original decisions, including any confirmed story. Trace where the plan, tickets or actual behavior first diverged and wait for confirmation."
 disable-model-invocation: true
-argument-hint: "Optional: the plan, spec, ticket, or issue to anchor on"
+argument-hint: "Optional story, plan, spec, ticket or issue reference"
 ---
 
 # Refocus
 
-The session has run long and the user thinks you have lost the thread. Assume they are right. Do not argue, and do not summarise from memory: memory is the thing that drifted.
-
-Re-read the requirements from their **primary sources**, on disk, now. Check the work against them. Hand back a one-screen brief. Wait.
-
-## Why this works
-
-The requirements were written at the start of the window, where attention is weakest by now. The code you just wrote is at the end, where it is strongest. Re-reading the sources moves them to the end. That is the whole mechanism, which is why every step below says **read the file**, never **recall it**.
+Recheck the work from primary sources. Start with what the user wanted to accomplish. Find the earliest point where that intent was lost or changed, even when the code, tests and tickets all agree. Return a one-screen brief and wait.
 
 ## 1. Find the primary sources
 
-In this order. Read the full text of each one that exists.
+Read the full sources for the requested change and release. Honor explicit references. Preserve their paths, revisions and IDs. Search inside the known project root, otherwise the current directory. Do not list parent directories, inspect neighboring projects or search unrelated conversations. Outside the project, follow only authorized, explicit references for this change.
 
-1. **The current plan and ticket.** Follow the supplied reference or the active ticket's source, otherwise match `.scratch/*/plan.md`, a current spec or an issue to this change. Compare the ticket with the active plan revision, including its design, IDs, scope, constraints and acceptance. For story-led work, check the referenced original entries and corrections when available. An obsolete ticket cannot override the plan. A completed plan is historical. Flag changed behavior and expired assumptions separately. An explained implementation change that preserves all commitments is allowed.
-2. **Decisions made in this conversation missing from the plan.** Scroll back through the session for every place the user chose, corrected, or forbade something: "don't touch the auth module", "use the existing hook", "skip the migration for now", "actually, make it per-user". These live only in context, which makes them the most commonly dropped. Quote each one.
-3. **`CONTEXT.md`** for the terms in play, and any **ADR** in the area the diff touches.
+1. **Development scope.** Follow the ticket and active plan references, or locate the matching `.scratch/<change>/plan.md`, current spec or issue. Read the design, constraints, acceptance, remaining tickets and blockers. The current plan governs development. Check ticket revisions against it. A partial plan covers only its ready scope for execution. Treat delivered or superseded plans as history.
+2. **Product intent.** Look for the confirmed story even when the plan omits it. Follow the named source, check the project's story location and the matching `.scratch/<change>/story.md`, including ignored files. A confirmed inline original also works. Match the change and revision. Once matched, skip other changes' folders. Never choose by timestamp or combine unrelated stories.
+3. **Other decisions.** Re-read the original conversation for choices, corrections and prohibitions missing from the documents. Quote the relevant words. Check the project glossary, legacy `CONTEXT.md`, applicable ADRs and explicit approvals.
 
-No plan, spec or ticket, no `CONTEXT.md`? Then the conversation is the only primary source. Say so in the brief and carry on.
+The confirmed story governs product intent. Read its original entries, confirmation record, context for short replies and passage-level corrections. Use the index to find entries. Only confirmed changes replace their targets. Compare the revision cited by the plan with the applicable confirmed revision. Trace any difference to affected promises. A later draft, an agent summary, an illustration's incidental details or a suggested method cannot change the agreement.
+
+If a referenced story is missing, ambiguous or unconfirmed, mark the affected comparison **unverified** and continue with available evidence. If the work never used a story, report **no story in use** and check the agreement as usual. A story alone also suffices to check product intent. Never require a new story, plan or interview to run this check.
 
 ## 2. Find out what has actually been built
 
-Not what you believe you built. Run:
+Inspect the current implementation, including relevant unchanged behavior. Within the project's permissions and testing environment, collect the following evidence.
 
-- `git status`, then `git diff <base>...HEAD` plus the uncommitted diff, where `<base>` is the branch's merge-base with `main` or the last commit before this session began.
-- The typecheck, and the test files the diff touches.
+- `git status`, then `git diff <base>...HEAD` plus staged, unstaged and relevant untracked files. Use the branch's merge-base with `main` or the last commit before this session began.
+- The typecheck and relevant tests. Where practical, observe the promised result at the interface where it matters. Distinguish checks you ran from supplied evidence and static inspection.
 - A grep for `[DEBUG-` tags, `TODO`s, and scratch files added this session.
 
-## 3. Check one against the other
+## 3. Trace the experience and locate drift
 
-Three questions, each answered by pointing at a source line and a diff hunk, never by recollection:
+Privately walk every in-scope story entry from the actor's starting point through their actions, state changes and handoffs to the observable result. Include earlier products, independent use, agreed interactions, exceptions and forbidden effects on each affected path.
 
-- **Dropped**: which acceptance criteria, user stories, or conversation decisions have no change in the diff and are not already in the remaining work?
-- **Drifted**: what is in the diff that no source asked for? Scope creep, a refactor nobody requested, speculative generality.
-- **Contradicted**: does anything in the diff go against a decision, an ADR, or an out-of-scope line?
+1. **Story to plan.** Compare each promise with the plan's design, binding requirements and acceptance checks. Match meaning even when IDs differ. A mention in a summary alone cannot cover a missing obligation. Identify omissions, changed conditions and invented restrictions.
+2. **Plan to tickets.** Find the actual criterion for each ready obligation, including shared rules on each affected path. Distinguish existing coverage and scheduled work from lost scope. Keep blocked, deferred and open items separate. None of these statuses creates a prohibition.
+3. **Story to behavior.** Compare the experience directly with current code and available runtime evidence, even if every downstream check passes. A passing test proves only what it observes. For an unobserved result, state what remains to verify. Never claim a run you did not perform.
+4. **Work back to intent.** Trace changed behavior and new constraints back to an agreed outcome, binding decision or project rule. Verify mandatory methods against the cited rule and implementation. Compatible changes to adjustable methods are allowed. Extra test data or an illustration alone is no evidence of a new product requirement.
 
-While answering, some items will not resolve: the sources are silent, or they disagree, or you can't tell whether the user meant it. Do not guess and do not bury them in a verdict. Collect them as **open questions** for step 4. An item is an open question when, and only when:
+Use the links that exist. Report each discrepancy once at the earliest supported break. Cite the original words or entry ID, the affected plan or ticket reference, and the observable consequence. For an omission cite the scope and sources searched. A missing promise may have no diff hunk. For an implementation defect cite the code, diff or observed result. Distinguish a missing requirement from unavailable evidence. Mark alignment only for outcomes the evidence covers.
 
-- the choice between approaches materially changes an agreed outcome and the sources leave that decision open;
-- two sources disagree (plan vs. a conversation decision, conversation vs. an ADR);
-- a conversation decision's scope is unclear ("don't touch auth": does the session middleware count?);
-- something in the diff is unrequested and you cannot tell whether to keep it or revert it;
-- something in **Done** passes its test but you cannot tell whether the behaviour matches what the user pictured.
-
-Anything you can settle by reading more of the repo is not an open question; go read it.
+Resolve facts from accessible sources yourself. Reserve questions for genuine ambiguity that changes the verdict or next step. A clear conflict with confirmed intent is a finding. Do not ask the user to repeat a settled decision.
 
 ## 4. The brief
 
-One screen. Nothing before it; nothing after it except the question.
+Write one screen in the user's language, including labels and the closing question. Keep source words, IDs and paths intact. Lead with the user-visible consequence. Use four short bullets for a single finding. Group related IDs for longer changes. Omit empty categories, routine file inventories and repeated findings.
 
-```
-## Refocus
-
-**Goal**: <one sentence, from the plan or the user's first message>
-**Anchored on**: <the paths and issue ids you just re-read>
-
-**Binding decisions** (plan, tickets, conversation, ADRs)
-- <one line each; conversation-only decisions quoted>
-
-**Done** (against the criteria)
-- [x] <criterion> → <hunk or test that proves it>
-
-**Remaining**
-- [ ] <criterion>
-
-**Drift**
-- Dropped: <item and its source line> | none
-- Drifted: <hunk and why no source asked for it> | none
-- Contradicted: <hunk vs. the decision it breaks> | none
-- Leftovers: <debug tags, stray files> | none
-
-**Open questions**: <count> below | none
-
-**Next**: <the single next step, or "blocked on Q1" if a question gates it>
-**Context**: <continue | compact, seeded with this brief | handoff>
-```
+- **Goal and story check.** What the user expected and what they would see. Cite the story path, confirmed revision and relevant IDs. State what aligns, what drifted or why a comparison remains unverified. Say when no story was used. Cite the plan revision and tickets where relevant.
+- **Drift.** One line per distinct problem. Classify it by the first break as dropped, added without support or contradicted. Quote the decisive words and give the evidence and impact together. List stray files or debug tags separately if present.
+- **Progress.** What the evidence proves and what remains planned, blocked or unverified. A ticket marked done cannot stand in for a demonstrated result.
+- **Next and context.** Name one next step, or the question blocking it. Recommend continuing here, compacting with this brief or handing off.
 
 If there are open questions, they follow the brief as **one round**, in the `grilling` round format: numbered, each with the ambiguity stated in a sentence, the options if there are discrete ones, and your recommended answer so the user can accept it in a word. At most five. Order by what gates **Next** first.
 
@@ -94,11 +63,11 @@ If there are open questions, they follow the brief as **one round**, in the `gri
 ❓ **Q2** - ...
 ```
 
-This is one round, not a grilling session. Ask only what blocks continuing or would change a **Drift** verdict. If you have more than five, or the questions keep reopening the same criterion, the agreement needs clarification and the brief should say so under **Drift** rather than interrogate around it.
+If more than five questions remain or the same criterion keeps reopening, flag the unresolved agreement and stop after this round.
 
-Also write the brief to the OS temp directory (`$TMPDIR`, falling back to `/tmp`, or `%TEMP%` on Windows) as `refocus-<timestamp>.md` and give the user the path: the brief is the summary a fresh session would want, so it is what a `/compact` instruction or a `/handoff` should be seeded with if the window is near its end.
+Save the same brief, including the story reference and any gaps, as `refocus-<timestamp>.md` in the OS temp directory for `/compact` or `/handoff`. Give the path. If writing is unavailable, provide the brief inline and disclose that it was not saved.
 
-Then ask. With no open questions: **"Is this right? Correct anything before I continue."** With open questions: the round is the ask; end it with **"And is the rest of the brief right?"** Either way, wait. Do not resume work until the user answers.
+End by asking the user to confirm or correct the brief as a whole. A settled promise needs no separate approval. Include any open questions in that same round. Wait for the answer before resuming work.
 
 ## 5. After the user answers
 
@@ -107,15 +76,14 @@ Then ask. With no open questions: **"Is this right? Correct anything before I co
 - **Write clarifications back to the source they clarify.** For an existing criterion, append to the local ticket comments or the configured tracker within existing authorization. Keep any adjustment to a proposed method distinct from a change in scope. A clarified term goes into `CONTEXT.md`. Offer an ADR for hard-to-reverse choices. Show the proposed update before writing it. Preserve all existing approval rules.
 - If a source contradicts the confirmed story or the agreement is unresolved, report the conflict. Point to `/match-story` for a gap in product intent, `/grill-with-docs` for broader design work or `/to-plan` for a revised execution plan. Stop before changing the agreement.
 - One round is the budget. If the answers raise a second round of questions, that is the same signal: the agreement is incomplete. Escalate as above rather than loop.
-- Reverting drift is work. Put it under **Remaining**; never undo it silently.
-- Pick the **Context** line honestly. If the session still reasons sharply, continue: the brief has done its job in place. If it is near the end of its smart zone, say so and recommend `/compact` seeded with the brief's path, or `/handoff` if the work is moving. Do not push on degraded just because the brief looked tidy.
+- Reverting drift is work. List it as remaining work. Never undo it silently.
+- Continue in this window if it can still handle the work. If context is running low, recommend `/compact` with the brief's path. Use `/handoff` if the work is moving.
 
 ## Rules
 
-- Brevity is the point. A brief that spills past one screen has become the thing it was meant to replace.
-- Quote sources; never paraphrase a decision you could quote.
-- Ask, don't assume. A verdict you are not sure of is an open question with a recommended answer, not a confident line in **Drift**. But a question you could answer by reading the repo is laziness; read first.
-- Never rewrite the plan, spec or ticket from here. If the sources themselves are wrong, say so in **Drift** and let the user revisit the agreement.
+- Use short, exact quotes for binding decisions, including those found only in the conversation.
+- Missing evidence calls for a check. Ask the user only for a decision the sources cannot settle.
+- Never rewrite the story, plan, spec or ticket from here. Point to the earliest affected step. A plan that lost an agreed outcome needs `/to-plan`. A correct plan with incomplete tickets needs `/to-tickets`. When only implementation drifted, keep the agreement and identify the code correction. Wait for confirmation before resuming.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

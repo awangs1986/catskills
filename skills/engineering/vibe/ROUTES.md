@@ -26,7 +26,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `implement` | full-map | Compatibility entry for an explicit old command or existing workflow; recommend implement-spec for new planned builds |
 | `improve-codebase-architecture` | kit | Survey codebase health or find a better seam after diagnosis |
 | `prototype` | kit | A design question needs something runnable or visible to settle it |
-| `refocus` | kit | The current session has drifted from its requirements |
+| `refocus` | kit | The work may have drifted from the confirmed story or original decisions, even when ticket checks pass |
 | `research` | kit | A library, API, or external fact needs primary-source investigation |
 | `security-review` | kit | Check exposure before deployment or a security-sensitive change |
 | `setup-feedback-loops` | kit | Typecheck, tests, smoke checks, logs, or browser feedback need wiring |

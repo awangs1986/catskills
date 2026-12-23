@@ -38,6 +38,8 @@ When [fresh-code](../engineering/fresh-code.md) is installed, its picker path st
 
 With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise from the story to a specific [to-tickets](../engineering/to-tickets.md) check and see which methods can change. The picker separates planning from ticket drafting. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
 
+When [refocus](../engineering/refocus.md) is installed, the picker can help you find where a live session went off course. The card explains how to trace a confirmed story through the plan, tickets and actual behavior, even when all the tickets pass.
+
 The selected current files also determine these three routes when installed. Each must have a card and a reachable picker result, with a usable example and the right invocation label:
 
 | Your need | What the guide explains |

@@ -66,7 +66,7 @@ Five more jobs cover maintenance and session care.
 | **Simplify accumulated instructions** | `/fresh-agent` | Edits bloated AGENTS.md files, removes proven stale guidance, and consolidates repeated rules; preserves effective constraints and explicit approvals |
 | **Revisit existing code** | `/fresh-code` | Follows real usage across modules, checks old assumptions and records evidence. Use `/fresh-code revisit` to compare with an earlier report |
 | **Refresh a stale spec** | `/fresh-spec` | Updates the spec from current code evidence, retaining unmet requirements and identifying unresolved differences |
-| **Keep the agent honest in a long session** | `/refocus` | Re-reads the active plan, the ticket, and every spoken decision from disk, diffs them against the work, reports what was dropped or drifted, asks one round of questions, writes the answers back |
+| **Check where a long session went off course** | `/refocus` | Compare the confirmed story and original decisions with the plan, tickets and actual behavior. See where the first difference arose, then confirm or correct the brief before work resumes |
 | **Survive a session ending** | `/handoff` (leaving on purpose) or `/takeover` (the old session is gone) | The outgoing session writes a small portable file; the incoming session rebuilds context from an export, ID, URL, or handoff file and confirms its understanding before touching anything |
 
 ## The workflow at a glance
@@ -222,7 +222,7 @@ Upstream ships twenty-seven skills; this repo ships forty-two. Everything below 
 | [`verify`](./skills/engineering/verify/SKILL.md) | A green suite is not a working app. Someone has to run it and walk the acceptance criteria with evidence |
 | [`test-audit`](./skills/engineering/test-audit/SKILL.md) | Agent-written tests pass by construction. Rendering them as business claims and probing with mutants is the only check a non-tester can actually make |
 | [`security-review`](./skills/engineering/security-review/SKILL.md) | Solo-built apps ship the same five holes. A conditional third sub-agent of `code-review` |
-| [`refocus`](./skills/engineering/refocus/SKILL.md) | Long sessions drift, and `/compact` throws away exactly the decisions that matter. Re-anchor on the primary sources before compacting |
+| [`refocus`](./skills/engineering/refocus/SKILL.md) | All tickets passed but the product feels wrong. Check the original story before compacting the session |
 | [`takeover`](./skills/productivity/takeover/SKILL.md) | `handoff` needs the old session to be alive and cooperative. `takeover` is the other end of the bridge: rebuild from an export, ID, URL or handoff file, and confirm before continuing |
 | [`askcat`](./skills/productivity/askcat/SKILL.md) | `teach` pointed at the kit itself: one HTML page, every installed skill, plain words, cats |
 | [`cattytest`](./skills/engineering/cattytest/SKILL.md) | The gates the agent writes check what it understood; when the understanding is the bug, they all pass. A grilling session from your side of the screen that designs the cases that check what you *wanted*: the apple in the basket, not a green suite |
@@ -260,7 +260,7 @@ Skills I use daily for code work.
 - **[vibe](./skills/engineering/vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
 - **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**: Capture the user’s product story verbatim, ask about meaningful gaps, and save `story.md` after confirmation. No coding or issue publication.
 - **[match-story](./skills/engineering/match-story/SKILL.md)** checks the story, offers one optional technical discussion and hands decisions, proposals and outstanding blockers to planning.
-- **[refocus](./skills/engineering/refocus/SKILL.md)** compares the current plan, tickets and original decisions with the work, then reports missing or changed behavior.
+- **[refocus](./skills/engineering/refocus/SKILL.md)** traces the confirmed story and original decisions through the plan, tickets and actual behavior. It shows where the first difference affects the user.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.

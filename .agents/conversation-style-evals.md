@@ -22,6 +22,8 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 
 Use the [plan handoff checks](./evals/to-plan.md) to assess the design, supporting evidence, scope and ticket criteria across fresh sessions.
 
+Use the [Refocus checks](./evals/refocus.md) to assess how the agent locates drift between confirmed intent, design, tickets and actual behavior.
+
 | Scenario | Expected behavior |
 | --- | --- |
 | Agree on a library, an app that also works alone and their integration. End with a recap mentioning only the app. Forbid sending on both local and connected preview. Run `/to-plan` with only its own instructions. | One file covers the three outcomes. Each section and Shared together identify code facts, the proposed route, real dependencies, acceptance and failure evidence. The shared prohibition has one definition and an observable zero-send check in both affected sections. It does not impose a new acceptance condition on a standalone library lookup. |

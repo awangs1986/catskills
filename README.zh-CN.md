@@ -66,7 +66,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 | **精简积累的指令** | `/fresh-agent` | 直接整理臃肿的 AGENTS.md，清理有证据的过时内容、合并重复规则；保留有效约束和明确审批要求 |
 | **重查存量代码** | `/fresh-code` | 沿真实使用路径跨模块核查旧假设，记录证据。用 `/fresh-code revisit` 对照上一次报告复查 |
 | **更新过时规格** | `/fresh-spec` | 对照当前代码更新 spec，附来源证据；保留未实现需求，标明差异与不确定项 |
-| **长会话别跑偏** | `/refocus` | 把当前方案、ticket 和你亲口定的每个决定重新读一遍，跟做出来的东西对照：丢了啥，偏了啥；不清楚的问一轮，答案写回去 |
+| **长会话里，找出从哪一步开始跑偏** | `/refocus` | 对照你确认过的故事和原始决定，逐步核对方案、工单和产品实际表现。简报会指出偏差最早出现在哪一步，等你确认或纠正后再继续 |
 | **会话没了也不丢活** | `/handoff`(主动走)或 `/takeover`(旧会话没了) | 要走的会话留一个小文件；接手的会话拿着导出、ID、URL 或 handoff 文件把上下文找回来，动手之前先跟你对一遍 |
 
 ## 工作流一览
@@ -222,7 +222,7 @@ npx skills@latest add awangs1986/catskills
 | [`verify`](./skills/engineering/verify/SKILL.md) | 测试全绿，应用不一定能用。总得有人把它跑起来，拿着证据一条条对验收标准 |
 | [`test-audit`](./skills/engineering/test-audit/SKILL.md) | agent 写的测试，写出来就是过的。翻译成业务话、再拿变异体去捅一捅，是不懂测试的人唯一能做的检查 |
 | [`security-review`](./skills/engineering/security-review/SKILL.md) | 个人项目上线，翻来覆去就是那五个安全坑。它是 `code-review` 里按条件触发的第三个检查 |
-| [`refocus`](./skills/engineering/refocus/SKILL.md) | 长会话会跑偏，`/compact` 一压，丢的偏偏是最要紧的决定。压缩之前，先对照原始材料把共识找回来 |
+| [`refocus`](./skills/engineering/refocus/SKILL.md) | 工单都通过了，产品用起来还是不对劲？压缩会话之前，先回到故事原文核对 |
 | [`takeover`](./skills/productivity/takeover/SKILL.md) | `handoff` 指望旧会话还活着、还配合。`takeover` 是另一头：拿着导出、ID、URL 或 handoff 文件也能接上，对完再动手 |
 | [`askcat`](./skills/productivity/askcat/SKILL.md) | 拿 `teach` 来讲这套 skill 自己：一个 HTML 页面，装了的 skill 全在里面，大白话，有猫 |
 | [`cattytest`](./skills/engineering/cattytest/SKILL.md) | agent 设的检查，查的都是它*以为*的东西；它理解错了，检查照样全绿。这场访谈站在你这边，专门设计查你*想要*的东西：苹果在没在篮子里，而不是测试绿没绿 |
@@ -262,7 +262,7 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[vibe](./skills/engineering/vibe/SKILL.md)**：一个人的调度：看你走四条道里的哪条(build、fix、review、tidy)，活有多大，下一条敲啥。整张地图里专给一个人挑出来的那部分。
 - **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**：逐字记录用户产品故事，只追问关键缺口，确认后保存 `story.md`。不写代码，不自动发布 issue。
 - **[match-story](./skills/engineering/match-story/SKILL.md)** 检查故事是否完整，只邀请一次讨论技术路线，将确定的决策、可调整的建议和仍受阻的范围分别交给规划阶段。
-- **[refocus](./skills/engineering/refocus/SKILL.md)**：长会话跑偏了，把它拉回来：当前方案、ticket、每个决定对照原始材料重读一遍，看做出来的东西对不对得上，偏了就报出来，材料里没写清的问一轮再接着干。
+- **[refocus](./skills/engineering/refocus/SKILL.md)** 从你确认过的故事和原始决定出发，核对方案、工单和实际行为，指出最早的偏差会怎样影响用户。
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** 只追问会改变结果或验收方式的决定。把长期有效的术语和难以撤销的决定记进术语表和 ADR。
 - **[triage](./skills/engineering/triage/SKILL.md)**：issue 按分诊角色的状态机往下走。
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**：扫一遍代码库，找值得加深的模块，出一份看得懂的 HTML 报告，你挑一个，它追着你问到底。
