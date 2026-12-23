@@ -4,7 +4,7 @@
 
 It gives a short, considerate explanation and a route card, then stops. It does not tell the product story, grill, write a plan or [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or start coding; where a lane's first step is a model-invoked skill (`tdd`, `diagnosing-bugs`, `code-review`) it offers to fire that one on a "go", and otherwise you type what the card names.
 
-It is a curated subset, not the full map. The kit is twenty-eight skills chosen for solo work; `wayfinder`, `triage`, `to-questionnaire` and the rest are named as deliberately out, each with the moment to bring it back. The full map stays [ask-matt](ask-matt.md).
+It is a curated subset, not the full map. The kit is twenty-nine skills chosen for solo work; `wayfinder`, `triage`, `to-questionnaire` and the rest are named as deliberately out, each with the moment to bring it back. The full map stays [ask-matt](ask-matt.md).
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -16,23 +16,25 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 
 | Your situation | What the card gives back |
 | --- | --- |
-| You can picture using the product but cannot write its requirements, or need a human story to understand what an unfamiliar or long-running project is for | [tell-a-story](./tell-a-story.md), before setup or sizing if needed; the card names it and stops |
+| You can picture using the product but cannot write its requirements | [tell-a-story](./tell-a-story.md), before setup or sizing if needed; save the confirmed user-authored story |
+| You want to check a story before planning | [match-story](./match-story.md) checks the whole journey, feasibility and observable proof. It offers one optional discussion of the technical approach and checks it against the story |
 | You want a guide to the commands you have | [askcat](../productivity/askcat.md), without a setup detour |
 | You need proof cases, running evidence, or an audit of existing tests | [cattytest](./cattytest.md), [verify](./verify.md), or [test-audit](./test-audit.md), selected by what is missing rather than overlapping keywords |
 | A library or API fact needs checking | [research](./research.md), which is part of the solo kit |
 | An idea with unresolved questions | Discuss it, use `/grill-with-docs` for consequential choices, then `/to-plan` and `/to-tickets`. A tiny clear change can go directly to `tdd` |
 | Something broke, flaky, or slow | Fix lane, split on whether you already know the cause: `tdd` straight in, or the gated `diagnosing-bugs` loop |
 | A branch you want checked | `/code-review main`, and what to do with each axis of findings |
-| The outcome is clear and needs a technical route | [to-plan](./to-plan.md) groups the code, proposed route and checks by deliverable in one file, even without a tracker |
+| The outcome is clear and needs a technical route | [to-plan](./to-plan.md) records the product and technical design, evidence and ticket guidance in one authoritative plan, even without a tracker |
 | A plan is ready for ticket drafting | [to-tickets](./to-tickets.md) with the file, even in a fresh session. The agent reviews the plan, dependencies and test boundaries. You decide whether to publish at the proposed size |
-| A product is missing | Repair the plan from original decisions with `/to-plan` or repair incomplete ticket checks with `/to-tickets` |
+| An outcome is missing or an assumption became a requirement | Use `/to-plan` if the plan drifted from the story. Use `/to-tickets` if the tickets drifted from the plan |
 | You want to execute every approved ticket for one change | [implement-spec](./implement-spec.md) can find the plan or current spec. Supply a path if several changes fit. You start it once |
 | You need the PR body for a change | [pr](./pr.md), a standalone writing step before setup, with the router's existing offer/confirmation gate |
 | You want to learn from the current or a recorded session | [retro](./retro.md), a standalone retrospective before setup; you start it and choose which proposed changes to make |
 | The codebase feels harder to change than it should | `/improve-codebase-architecture`, and how the idea it produces goes back onto Build |
 | A ticket stalls during an active build | Keep the worktrees and progress records. The coordinator skips isolated stalls or pauses to report affected tickets. Resume from the same plan after unblocking |
 | Outside a ticket run, you've asked for the same change three times and it's still wrong | Not a fifth attempt. Discard, clear, write one input / expected / actual example; whether you can write it picks the lane |
-| The session drifted, is about to move, or died on you | One of the three seam moves: [refocus](refocus.md) to stay, [handoff](../productivity/handoff.md) to leave on purpose, [takeover](../productivity/takeover.md) in the new window when the old one is gone |
+| The session is open but the product feels wrong, even with passing tickets | [refocus](refocus.md) compares the confirmed story and decisions with the plan, tickets and actual behavior, then waits for you to check its findings |
+| The session is moving or has already ended | [handoff](../productivity/handoff.md) carries decisions and source references. [takeover](../productivity/takeover.md) checks them on arrival. Both work with just a conversation |
 | A grill question only running code can settle | The prototype detour: `/handoff` the question, [prototype](prototype.md) in a fresh session, the decision comes back to the grill |
 | A greenfield product with decisions spanning several sessions | [wayfinder](./wayfinder.md), with story alignment first if the destination is still unclear |
 | Revisit old code without a known bug or branch diff | [fresh-code](./fresh-code.md) checks existing behavior and separates reproducible errors from suggestions before planning |
@@ -80,7 +82,7 @@ Yes, and after a week you will. The card exists for the first few sessions, and 
 
 **It offered to start `tdd` for me. Is that safe?**
 
-It only fires model-invoked skills, and only after you say go. Every user-invoked step (`tell-a-story`, `grill-with-docs`, `to-plan`, `to-spec`, `to-tickets`, `implement-spec`, `improve-codebase-architecture`, `refocus`, `handoff`, `takeover`) stays yours to type; no skill in this repo can fire those for you.
+It only fires model-invoked skills, and only after you say go. Every user-invoked step (`tell-a-story`, `match-story`, `grill-with-docs`, `to-plan`, `to-spec`, `to-tickets`, `implement-spec`, `improve-codebase-architecture`, `refocus`, `handoff`, `takeover`) stays yours to type; no skill in this repo can fire those for you.
 
 ## It's working if
 
@@ -94,4 +96,4 @@ It only fires model-invoked skills, and only after you say go. Every user-invoke
 
 ## Where it fits
 
-A **run-first dispatcher**: the thing you type when you don't yet know which chain step you're at. It offers [tell-a-story](./tell-a-story.md) when the product experience needs aligning, then hands off to the main chain ([grill-with-docs](grill-with-docs.md) → [to-plan](to-plan.md) → [to-tickets](to-tickets.md) → [implement-spec](implement-spec.md) → [code-review](code-review.md)) at whichever step the size calls for, to [diagnosing-bugs](diagnosing-bugs.md) for a hard bug, and to [improve-codebase-architecture](improve-codebase-architecture.md) for upkeep. [ask-matt](ask-matt.md) remains the router over the whole set, because it covers the situations this one deliberately leaves out.
+A **run-first dispatcher**: the thing you type when you don't yet know which chain step you're at. It offers [tell-a-story](./tell-a-story.md) when the product experience needs aligning, then hands off to the main chain ([match-story](match-story.md) → [to-plan](to-plan.md) → [to-tickets](to-tickets.md) → [implement-spec](implement-spec.md) → [code-review](code-review.md)) at whichever step the size calls for, to [diagnosing-bugs](diagnosing-bugs.md) for a hard bug, and to [improve-codebase-architecture](improve-codebase-architecture.md) for upkeep. [ask-matt](ask-matt.md) remains the router over the whole set, because it covers the situations this one deliberately leaves out.

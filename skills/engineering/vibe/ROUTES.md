@@ -17,7 +17,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `fresh-code` | bring-back | Reassess existing code after a model upgrade or revisit earlier findings without needing a diff or a known bug |
 | `fresh-spec` | full-map | Periodic spec maintenance sits outside the daily kit; use this standalone to reconcile documentation with current code without erasing requirements |
 | `grill-me` | full-map | A patient, thorough design interview with no repository or persistent docs |
-| `grill-with-docs` | kit | The product picture is shared and design decisions remain in a workspace |
+| `grill-with-docs` | kit | Explicit broader design or architecture interview in a workspace; story readiness uses match-story |
 | `grilling` | kit | The interview primitive; normally used within an interview wrapper |
 | `handoff` | kit | The live session is handing work to another place or person |
 | `implement-spec` | kit | Find the current plan or spec, report each integration, skip isolated stalls or pause on dependencies, then verify, audit and review the integration branch |
@@ -26,7 +26,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `implement` | full-map | Compatibility entry for an explicit old command or existing workflow; recommend implement-spec for new planned builds |
 | `improve-codebase-architecture` | kit | Survey codebase health or find a better seam after diagnosis |
 | `prototype` | kit | A design question needs something runnable or visible to settle it |
-| `refocus` | kit | The current session has drifted from its requirements |
+| `refocus` | kit | The work may have drifted from the confirmed story or original decisions, even when ticket checks pass |
 | `research` | kit | A library, API, or external fact needs primary-source investigation |
 | `security-review` | kit | Check exposure before deployment or a security-sensitive change |
 | `setup-feedback-loops` | kit | Typecheck, tests, smoke checks, logs, or browser feedback need wiring |
@@ -34,10 +34,11 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `takeover` | kit | A fresh session must recover an old record, export, or handoff |
 | `tdd` | kit | Build one concrete behavior or known fix test-first |
 | `teach` | full-map | Learning a topic over time, rather than touring this skill kit |
-| `tell-a-story` | kit | Align the product experience: 1 user tells, 2 agent tells from source, then revise and confirm |
+| `tell-a-story` | kit | User tells the intended product story; ask about consequential gaps, confirm and save verbatim `story.md` |
+| `match-story` | kit | Check story readiness and offer one optional technical discussion, from overall design to details, consistent with the confirmed story |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
-| `to-plan` | kit | Group agreed outcomes, code and checks by deliverable in one execution plan for direct ticketing before tracker setup |
+| `to-plan` | kit | Write or repair the authoritative product and technical design for a change, including acceptance and ticket guidance, before tracker setup |
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
 | `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |

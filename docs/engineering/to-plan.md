@@ -1,12 +1,14 @@
 ## What it does
 
-`to-plan` turns an agreed change into one technical execution plan that [to-tickets](./to-tickets.md) can use directly. Before choosing a design, the agent accounts for every promised deliverable and interaction, including earlier decisions that a short recap may have missed. Each section keeps one outcome beside its current code, proposed approach, dependencies and evidence.
+The active `plan.md` is **the authority for developing the current change**. It explains the intended product, records how to build it and gives [to-tickets](./to-tickets.md) enough information to draft and check tickets without the original conversation or repository.
 
-The file must be sufficient for a fresh agent to draft tickets without the conversation or repository. It applies to one change or release. Once that work ships or is superseded, the plan explains past choices. It cannot veto the next release.
+Your confirmed story remains the source of product intent. The plan preserves that meaning across the design, implementation, and acceptance checks. If the design conflicts with the story, revise the design. A changed product decision must be reflected in the plan before dependent tickets change.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
 <!-- cat-skills:conversation-doc:end -->
+
+A [match-story](./match-story.md) handoff can contain both ready and blocked outcomes. The plan preserves the story revision, all affected IDs and reasons. Discussing a technical option does not make it mandatory. The agent can choose an approach for decisions you delegate.
 
 ## When to reach for it
 
@@ -15,26 +17,43 @@ You invoke this by typing `/to-plan`. The agent won't reach for it on its own.
 | Your situation | Next step |
 | --- | --- |
 | The team can describe success and wants a technical approach | `/to-plan` in the discussion or with a reference to it |
-| You selected findings from [fresh-code](./fresh-code.md) | `/to-plan <report path> FC-01 FC-03` keeps the selected IDs and checks the evidence against current code |
+| You selected findings from [fresh-code](./fresh-code.md) | `/to-plan <report path> <selected IDs>` keeps the selected IDs and checks the evidence against current code |
 | People disagree about a result or a counterexample | [grill-with-docs](./grill-with-docs.md) to settle that question |
 | A current plan already covers the outcomes | [to-tickets](./to-tickets.md) with that plan |
 | The project explicitly requires a published [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](./to-spec.md) remains available |
 
 ## Prerequisites
 
-The agent needs the discussion or decision sources and access to the relevant workspace. No tracker setup is required for planning. The default location is `.scratch/<change>/plan.md`. An inline draft also works for a handoff in the same conversation.
+Supply the original discussion or decision sources. With repository access, the agent checks the relevant code and tests. Otherwise it marks the baseline as unknown and labels proposed files and commands. Planning needs no tracker. The default location is `.scratch/<change>/plan.md`. You can also request an inline plan.
 
-## What another agent needs
+## What belongs in one plan
 
-Try the [standalone example plan](../examples/notes-2-plan.md) in a fresh session with `/to-tickets`. It includes everything the ticket writer needs for a fictional release. Look for independent outbox checks, the editor experience and their interaction.
-
-In release 1, Notes required a connection. In release 2, edits must survive a restart offline. A second client must see the edit after reconnection. The example gives the outbox, editor and synchronization their own sections. One shared rule, I2, protects a saved edit against loss. Each affected section explains how a failure would look there.
-
-| Plan entry | What travels into a ticket |
+| Part | What another agent can recover |
 | --- | --- |
-| Q7.1 to Q7.4, reusable outbox | Submit a print job without Notes. Duplicate it, restart and fail a send. Inspect the pending job through the public API. |
-| N1, N2 and I2, offline editor | Save through the old two-argument API and reopen offline. Even leading and trailing spaces must survive. |
-| I1 and I2, synchronization | Fail a send and retry. Reconnect and read from a second client with a separate store. The changed note must appear there. |
+| Scope and revision | Which agreement and code baseline govern, what changed and which tickets need reconciliation |
+| Product design | Who uses the result, how their journey unfolds, what changes, which interactions matter and what they can observe at the end |
+| Technical design | Proven implementations and relevant alternatives, module boundaries, interfaces, data and control flow, state ownership, constraints, failure handling, trade-offs, dependencies and fallback |
+| Acceptance | Which outcomes and prohibitions are binding, why each one is justified, and how to prove it on every affected path |
+| Ticket guidance | The first independently demonstrable work, required outputs, safe parallelism, integration checks and blocked scope |
+
+The agent checks the agreement in both directions. Each promise must have a home. Each mandatory detail in the plan must have a source that supports exactly that obligation. Finally the agent rereads the plan in isolation to check that the next agent can reconstruct the work.
+
+## Reuse and architecture
+
+For significant new work, the agent compares the repository's existing implementations with relevant mature open-source frameworks, libraries and reference projects. It checks upstream source, compatibility, maintenance and license obligations before recommending direct reuse, an API integration or a reference implementation. The plan gives a specific version, source and integration rationale where relevant. Custom code remains a valid choice when the alternatives do not fit or would cost more to maintain.
+
+The architecture should satisfy the story without brittle one-off shortcuts. Prefer cohesive modules, small contracts, clear ownership of state and well-chosen seams that make future changes local. Keep the design as simple as the work permits; do not introduce dependencies, speculative abstractions or unrequested functionality just to appear future-proof. These are engineering choices, not extra user requirements.
+
+## How much freedom does an implementer have?
+
+| Recorded decision | Consequence |
+| --- | --- |
+| Commitment, forbidden effect or binding decision | Preserve its ID, exact scope, source and proof. A change needs the applicable agreement. |
+| Preference or delegated choice | Document the chosen approach and why. A compatible alternative remains possible. |
+| Illustration | Preserve the intended comparison without importing incidental details. |
+| Open or deferred work | Record it separately with the reasons and affected scope. Neither status creates a prohibition. |
+
+The plan quotes your approval when you specify where to test. It keeps suggested checks and their sources separate. Confirming the story alone leaves the agent free to select appropriate tests within project rules.
 
 ## Common questions
 
@@ -42,9 +61,13 @@ In release 1, Notes required a connection. In release 2, edits must survive a re
 
 Send just `plan.md` to an agent with [to-tickets](./to-tickets.md). It contains the local vocabulary, relevant current behavior, decisions, limits, shared contracts, dependencies and evidence needed for each outcome. References help check those facts later. If a material decision is missing, the agent identifies the affected work and keeps it open.
 
+**What if the plan only covers part of the story?**
+
+An omitted deliverable is a planning error. A partial plan identifies every blocked outcome and its reason. Only the independent ready work proceeds to tickets. A draft has no executable scope yet. Once a release ships or the plan is superseded, it becomes history.
+
 **Do I have to run `/to-spec` before or after this?**
 
-No. Start with the original discussion. Give the resulting plan directly to `/to-tickets .scratch/notes-v2/plan.md`. After ticket approval, use `/implement-spec .scratch/notes-v2/plan.md`. The command name still works with a plan and no spec file.
+No. Start with the original discussion. Give the resulting plan directly to `/to-tickets <plan reference>`. After ticket approval, use `/implement-spec <plan reference>`. The command name still works with a plan and no spec file.
 
 **Does one section mean one ticket?**
 
@@ -62,22 +85,23 @@ Use the probe and fallback in the plan. Explain a change of approach on the affe
 
 | What you decided | Where it goes |
 | --- | --- |
-| Preview must never send a message | A forbidden effect with an ID. Exercise each preview path and observe zero attempts at a recording sender |
-| Export is deferred to a later release | Deferred work, with the reason if known |
-| You still need to decide how to handle duplicate names | An open question identifying the affected work |
+| Explicit prohibition | A forbidden effect with an ID and an observable check for every affected path |
+| Work postponed by agreement | Deferred work, with the reason if known |
+| Unresolved decision | An open question identifying the affected work |
 
-**Can the plan keep a reusable service from disappearing behind its first client?**
+**Can the plan keep one deliverable from disappearing behind another?**
 
-Each gets its own outcomes and independent checks when both are in scope. Their integration has its own check too. The ticket proposal shows where each ID lands.
+Each independently promised outcome gets its own checks. Any agreed interaction has its own check too. The ticket proposal shows where each ID lands.
 
 ## It's working if
 
 - A fresh agent can locate the first change, see which assumptions need checking and explain how to demonstrate success.
 - Each section and the shared rules it names explain how to accept that deliverable. Each shared restriction has a check on every affected path.
 - You can trace each binding outcome back to an agreement and forward to ticket criteria.
+- A consequential dependency or reuse choice has a credible source and trade-off, and the proposed structure can accommodate likely related changes without broad unrelated edits.
 - An earlier release's temporary restriction stays in its historical context.
 - Planning produces one document. You still approve the breakdown before tickets are published.
 
 ## Where it fits
 
-The default planning step between [grill-with-docs](./grill-with-docs.md) and [to-tickets](./to-tickets.md). [implement-spec](./implement-spec.md) uses the same plan with the approved tickets. [ask-matt](./ask-matt.md) maps the whole collection.
+The default planning step after an agreement, with [match-story](./match-story.md) available for a story check and [grill-with-docs](./grill-with-docs.md) for broader design work. [to-tickets](./to-tickets.md) drafts from this plan and [implement-spec](./implement-spec.md) checks approved tickets against it. [ask-matt](./ask-matt.md) maps the whole collection.

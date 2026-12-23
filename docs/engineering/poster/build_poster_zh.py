@@ -232,14 +232,14 @@ s_box = node(250, 1260, 330, 150, "build", label="直接说", note="“加 --jso
 s_review = node(250, 1580, 330, 130, "review", cmd="code-review", cmd_size=28, note="小改动完成后\n合并前检查")
 arrow([(250, s_box[3]), (250, s_review[1])])
 # M column
-m1_box = node(660, 1240, 360, 150, "build", cmd="/grill-with-docs", cmd_size=32, note="问清楚做什么\n怎样才算做对")
+m1_box = node(660, 1240, 360, 150, "build", cmd="/match-story", cmd_size=32, note="先检查故事\n自选是否讨论技术路线")
 m2_box = node(660, 1470, 350, 130, "build", cmd="/to-plan → /to-tickets", cmd_size=22, note="一份方案直接拆票\n一个 ticket 也可以")
 arrow([(660, m1_box[3]), (660, m2_box[1])])
 m3_box = node(660, 1700, 350, 130, "build", cmd="/implement-spec", cmd_size=30, note="推荐的实现入口\n整合到一个集成分支")
 arrow([(660, m2_box[3]), (660, m3_box[1])])
 arrow([(660, m3_box[3]), (660, 1920)])
 # L column
-l1_box = node(1050, 1210, 360, 110, "build", cmd="/grill-with-docs", cmd_size=32, note="卡住了？先做个原型")
+l1_box = node(1050, 1210, 360, 110, "build", cmd="/match-story", cmd_size=32, note="技术讨论可跳过")
 arrow([(1050, l1_box[3]), (1050, l1_box[3] + 28)])
 l2_box = node(1050, 1375, 360, 100, "build", cmd="/to-plan", note="读代码，写路线和验收条件")
 arrow([(1050, l2_box[3]), (1050, l2_box[3] + 28)])
@@ -339,7 +339,7 @@ text(1090, 3405, "写不出来 → 不是 bug，是需求没对上 → /refocus 
 # =================== FOOTER ===================
 d.line([(80, 3720), (1920, 3720)], fill=(210, 200, 185), width=3)
 text(80, 3745, "第一次来？空仓库里敲 /vibe：一张 First run 卡片带你九步走完整个闭环，每步都跟你确认。", F(27), fill=INK, maxw=1840)
-text(80, 3788, "完整手册：skills/engineering/vibe/WORKFLOW.md   ·   28 个精选 skill，16 个你来敲，12 个 agent 自己用   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
+text(80, 3788, "完整手册：skills/engineering/vibe/WORKFLOW.md   ·   29 个精选 skill，17 个你来敲，12 个 agent 自己用   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
 text(80, 3828, "对齐目标，写方案，拆工单。先变红，再变绿。跑起来，看 Claims，合并前做审查。跑偏了用 refocus，换会话用 takeover。", F(26), fill=LANES["build"]["dark"], maxw=1840)
 
 # =================== PRODUCT STORY ON-RAMP ===================
@@ -357,24 +357,24 @@ d.ellipse((100, 410, 405, 715), fill=LANES["story"]["fill"])
 paste_cat(cat_storyteller, 105, 425)
 text(252, 725, "讲故事的三花猫", F(23), fill=LANES["story"]["dark"], align="center")
 text(440, 418, "/tell-a-story", MONO(38), fill=LANES["story"]["dark"])
-text(820, 430, "选 1 或 2，一起把故事改到对上。", F(25, False), fill=GRAY)
+text(820, 430, "只由你来讲故事。", F(25, False), fill=GRAY)
 
 rbox(430, 495, 850, 655, LANES["story"]["fill"], LANES["story"]["edge"], r=22, width=3)
 d.ellipse((453, 516, 497, 560), fill=LANES["story"]["edge"])
 d.text((475, 538), "1", font=F(28), fill="white", anchor="mm")
 text(515, 514, "你来讲", F(30), fill=LANES["story"]["dark"])
-text(455, 568, "谁在用，要做成什么事，\n用起来该是什么体验。", F(24, False), maxw=370, spacing=1.3)
+text(455, 568, "产品愿景、使用过程、\n体验和约束。", F(24, False), maxw=370, spacing=1.3)
 
 rbox(885, 495, 1305, 655, LANES["story"]["fill"], LANES["story"]["edge"], r=22, width=3)
 d.ellipse((908, 516, 952, 560), fill=LANES["story"]["edge"])
 d.text((930, 538), "2", font=F(28), fill="white", anchor="mm")
-text(970, 514, "Agent 来讲", F(30), fill=LANES["story"]["dark"])
-text(910, 568, "谁遇到了什么难题，\n这个项目怎样帮到他。", F(24, False), maxw=370, spacing=1.3)
+text(970, 514, "Agent 追问", F(30), fill=LANES["story"]["dark"])
+text(910, 568, "补齐关键缺口，\n原话一字不改。", F(24, False), maxw=370, spacing=1.3)
 
 arrow([(1325, 575), (1410, 575)], color=LANES["story"]["edge"], width=5, head=18)
-node(1650, 575, 440, 170, "story", cmd="SPEC / BACKLOG", label="两者都要 / 只保留故事", note="你确认后，才整理", cmd_size=29)
-text(440, 678, "先讲 → 再聊 → 多轮修改 → 确认故事", F(28), fill=LANES["story"]["dark"])
-text(440, 730, "分清已有、待确认、希望新增。只做产品草稿，不自动写代码或发布 issue。", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
+node(1650, 575, 440, 170, "story", cmd="story.md", label="保留用户原话", note="你确认后才保存", cmd_size=29)
+text(440, 678, "先讲 → 补足 → 确认 → 保存", F(28), fill=LANES["story"]["dark"])
+text(440, 730, "故事确认后，只邀请一次讨论技术路线。你愿意才从整体谈到细节，方案必须符合原始故事。", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
 
 # =================== PERIODIC MAINTENANCE ===================
 # Insert above the footer so all three maintenance skills are visible beside the map.

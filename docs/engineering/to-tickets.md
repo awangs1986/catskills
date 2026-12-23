@@ -33,7 +33,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-After drafting, the agent rereads the original plan and checks the design, shared contracts, compatibility, exclusions and forbidden effects. Each promise needs an observable check, and each new requirement needs a source. The agent fixes the draft before showing it and repeats the review after edits and before publication.
+When a plan governs, the agent checks every ticket against the active revision. It carries the product behavior, relevant design steps, real prerequisites and proof into each slice. Every binding criterion must trace to an obligation. The preview names any required technology, the evidence of its use and the tickets it affects. Adjustable methods stay in implementation notes. A proposed test does not become user-approved through ticket publication. Open and deferred decisions stay outside ready work without turning into prohibitions. The agent checks again after edits and before publication.
 
 ## Blocking edges
 
@@ -70,7 +70,7 @@ The agent keeps confirmed boundaries and chooses public interfaces that can prov
 
 **Can someone draft the tickets with only my plan?**
 
-Yes. Give them the complete file. The agent reads every deliverable and interaction, then applies shared rules to each affected path. It traces the checks to their IDs and keeps the implementation route and fallback in separate notes. Older plans with global tables still work. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
+Yes. Give them the complete file. The agent reads every deliverable and interaction, then applies shared rules to each affected path. With explicit binding IDs, the preview uses those IDs and flags missing obligations for plan repair. Additional design details stay in notes. Older plans with global tables still work. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
 
 **Will a prohibition survive if I put it under exclusions?**
 

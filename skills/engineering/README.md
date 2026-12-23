@@ -10,14 +10,15 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[implement-spec](./implement-spec/SKILL.md)** finds the active plan or spec, reports progress as each approved ticket lands, handles stalls by dependency and verifies, audits and reviews the integrated result.
 - **[ask-matt](./ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[vibe](./vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
-- **[tell-a-story](./tell-a-story/SKILL.md)**: Align the product through a user-told or source-grounded human story that makes an unfamiliar project's purpose clear, revise it together, then turn the confirmed experience into a product SPEC or proposed BACKLOG. No coding or issue publication.
-- **[refocus](./refocus/SKILL.md)** compares the current plan, tickets and original decisions with the work, then reports missing or changed behavior.
+- **[tell-a-story](./tell-a-story/SKILL.md)**: Capture the user-authored product story verbatim, ask about meaningful gaps, and save the confirmed `story.md`. No coding or issue publication.
+- **[match-story](./match-story/SKILL.md)** checks the whole journey, feasibility and observable proof, then offers one optional discussion of a technical approach consistent with the story.
+- **[refocus](./refocus/SKILL.md)** traces the confirmed story and original decisions through the plan, tickets and actual behavior. It shows where the first difference affects the user.
 - **[grill-with-docs](./grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-matt-pocock-skills](./setup-matt-pocock-skills/SKILL.md)** configures the tracker, labels and domain docs before publishing tickets.
 - **[setup-feedback-loops](./setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
-- **[to-plan](./to-plan/SKILL.md)** groups the code, route, dependencies and evidence for each deliverable in one plan a fresh agent can use to draft tickets.
+- **[to-plan](./to-plan/SKILL.md)** writes the authoritative product and technical design for a change, favoring proven reuse and evolvable architecture with the sources, dependencies and checks a fresh agent needs to draft tickets.
 - **[to-spec](./to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
 - **[to-tickets](./to-tickets/SKILL.md)** checks the draft against the plan, resolves dependencies and selects public test boundaries before asking whether to publish at that ticket size.
 - **[implement](./implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.

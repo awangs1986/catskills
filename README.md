@@ -32,8 +32,9 @@ Cat Skills takes that set and curates and extends it for **solo vibe coding**: y
 Vibe coding has two failure modes. The agent builds the wrong thing because it never understood you, and the codebase turns to mud before you notice. Matt's skills fix both, but there are twenty-seven of them and you have to know which one to type. Cat Skills adds the missing pieces for one person working alone:
 
 - **`/vibe`**: one command that looks at your repo, puts you on the right lane, and names the exact next thing to type. You never have to remember the map.
-- **`/tell-a-story`**: describe a person using your product, or rediscover what an unfamiliar or long-running project is for through a connected human story. Agree on the understanding first; a product SPEC or proposed BACKLOG is optional. No requirements-writing expertise needed.
-- **Four planning steps** take you from a discussion to `/grill-with-docs` → `/to-plan` → `/to-tickets`. The plan carries each product's commitments and checks into a new session.
+- **`/tell-a-story`**: tell the agent what the finished product should do and feel like. It asks only about consequential gaps and saves your verbatim story in `story.md` after confirmation. No professional requirements-writing needed.
+- **`/match-story`** checks whether the whole journey makes sense, can be delivered and can be verified. Product questions stop there. You get one invitation to discuss the technical approach, from overall design to details. The approach must also respect your confirmed story.
+- **`/to-plan`** writes the authoritative development plan for this change. It ties the product journey and technical design to your decisions, favors proven reusable implementations, and designs maintainable module boundaries. A fresh agent can use `plan.md` alone to run `/to-tickets` and check that every promised outcome has a way to prove it.
 - **Periodic maintenance**. `fresh-code` reassesses existing behavior and ranks improvements. `fresh-agent` streamlines bloated AGENTS.md files by pruning stale guidance and consolidating rules; `fresh-spec` refreshes stale specs from code while keeping unmet requirements visible.
 - **Session care**: `refocus`, `handoff`, and `takeover` for when the conversation drifts, moves, or dies.
 - **`/askcat`**: a cat that explains every installed skill on one HTML page, in plain words, in your language.
@@ -48,8 +49,8 @@ The workflow covers the nine jobs a solo developer keeps doing by hand, and give
 
 | Job | What used to go wrong | What you type | What the agent does |
 | --- | --- | --- | --- |
-| **Picture the product** | You know the experience you want but not how to write requirements; the agent guesses the product | `/tell-a-story` | You tell a user story, or the agent explains the project through a person's problem, actions, and changed situation; revise it together, confirm it, then choose a product SPEC, proposed BACKLOG, both, or just the story |
-| **Talk through the requirement** | You explain once, the agent nods, builds something else | `/grill-with-docs` | Asks for examples, counterexamples and limits that change what counts as done. Leaves reversible engineering choices to the agent |
+| **Picture the product** | You know the experience you want but not how to write requirements; the agent guesses the product | `/tell-a-story` | You tell the story; the agent asks about missing decisions, indexes your original words and saves the confirmed story for final acceptance |
+| **Check the story** | You want to catch gaps and choose how much design input to give | `/match-story` | Checks the journey, feasibility and proof. Offers one optional round to discuss a technical approach that fits your story |
 | **Split it into pieces** | A whole product disappears from the tickets | `/to-plan` then `/to-tickets` | Checks each product and its integration against the plan, corrects dependencies and picks test boundaries. You decide whether to publish at that ticket size |
 | **Build and verify the change** | Driving every ticket by hand becomes slow when several are ready | `/implement-spec` | Schedules ready tickets in isolated worktrees, integrates them on one branch, verifies the result, audits tests, reviews, and closes out with evidence |
 | **Design the tests that matter to you** | Everything is green and it still doesn't do what you asked; the agent's tests check what it understood, not what you wanted | `/cattytest` | Interviews you from the user's side: what had to be true afterwards, how each existing gate can pass while that's missing, what a person does step by step, what evidence shows the apple is in the basket; writes a test-cases sheet `verify` walks |
@@ -65,8 +66,8 @@ Five more jobs cover maintenance and session care.
 | **Simplify accumulated instructions** | `/fresh-agent` | Edits bloated AGENTS.md files, removes proven stale guidance, and consolidates repeated rules; preserves effective constraints and explicit approvals |
 | **Revisit existing code** | `/fresh-code` | Follows real usage across modules, checks old assumptions and records evidence. Use `/fresh-code revisit` to compare with an earlier report |
 | **Refresh a stale spec** | `/fresh-spec` | Updates the spec from current code evidence, retaining unmet requirements and identifying unresolved differences |
-| **Keep the agent honest in a long session** | `/refocus` | Re-reads the active plan, the ticket, and every spoken decision from disk, diffs them against the work, reports what was dropped or drifted, asks one round of questions, writes the answers back |
-| **Survive a session ending** | `/handoff` (leaving on purpose) or `/takeover` (the old session is gone) | The outgoing session writes a small portable file; the incoming session rebuilds context from an export, ID, URL, or handoff file and confirms its understanding before touching anything |
+| **Check where a long session went off course** | `/refocus` | Compare the confirmed story and original decisions with the plan, tickets and actual behavior. See where the first difference arose, then confirm or correct the brief before work resumes |
+| **Carry work into a new session** | `/handoff` before leaving or `/takeover` on arrival | Pass along what the story, plan and tickets govern and where to find them. A chat alone can carry the decisions and next step. The incoming agent checks progress and waits for confirmation |
 
 ## The workflow at a glance
 
@@ -82,12 +83,12 @@ Four lanes, one setup step, three moves for when a session goes sideways, and op
 
 **Step 0, once per repo.** `/setup-matt-pocock-skills` decides where issues live (local Markdown for a solo project, GitHub when you want issues and PRs) and where the glossary goes. `/setup-feedback-loops` wires typecheck, lint, tests, smoke test, logs and browser into one command and proves each one goes red. The build and verification steps spend those loops; without them the agent is guessing.
 
-**Lane 1, Build: I have an idea.** If the product experience is still hard to describe, start with `/tell-a-story`, even before setup. Choose 1 to tell the story or 2 to hear one from the workspace; agree on the experience before planning the build. The optional SPEC and BACKLOG are local product drafts, not published issues.
+**Lane 1, Build.** If the product experience is unclear, start with `/tell-a-story` even before setup. Confirm your original words in `story.md`. With `/match-story` you can check readiness and choose whether to discuss the technical approach. Reserve Grill for broader design exploration.
 
 Once that picture is shared, size the build:
 
 - **S**, one clear sentence: just say it and add "test first". The agent uses `tdd` on its own.
-- **M** fits one sitting. Discuss the idea, settle the remaining questions with `/grill-with-docs`, write `/to-plan`, then review `/to-tickets`. One ticket may be enough.
+- **M** fits one sitting. A complete story needs zero product questions. Accept or skip the optional technical round, then use `/to-plan` and `/to-tickets`. One ticket may be enough.
 - **L** spans sessions. Use the same steps. Give a fresh agent just `plan.md` with `/to-tickets`. Use `prototype` first if a decision depends on a running experiment.
 
 For both sizes, approve the ticket breakdown before publication. Then run `/implement-spec`. It follows the ticket references and looks for `.scratch/<change>/plan.md` beside the local `issues/` directory. You can select a plan or an existing spec explicitly, for example `/implement-spec .scratch/search/plan.md`. Use `/to-spec` only when you need a separate published specification.
@@ -168,7 +169,8 @@ The first asks three questions (issue tracker, triage labels, where docs go) and
 ```
 /vibe                       → where you were, and which lane you are in
 /vibe add CSV export        → a route card: lane, next command, then what
-/tell-a-story               → align the product by telling or hearing a user story
+/tell-a-story               → tell your intended product story; save it verbatim
+/match-story                → check story readiness, then discuss design if you choose
 /askcat                     → a cat explains every skill you have installed
 ```
 
@@ -196,7 +198,7 @@ Seven cats, seven coats, each responsible for a part of the loop. The new calico
 </table>
 
 - **The teacher** knows the map. Type `/vibe` when you do not want to think about which skill comes next, and `/askcat` when you want the whole kit explained on one page in plain words.
-- **The calico storyteller** asks who tells the story. Describe your intended experience, or hear a story grounded in the code; revise and confirm it before choosing a SPEC, BACKLOG, or just the story.
+- **The calico storyteller** listens to your story, asks about consequential gaps, and preserves your exact words in a confirmed `story.md`.
 - **The checker** does not trust green. `verify` boots the app and walks the acceptance criteria with a screenshot per verdict; `test-audit` rewrites every test as a business claim and mutates the code to see whether the tests notice.
 - **The detective** never guesses. `diagnosing-bugs` refuses to theorise until there is a command that goes red on the bug, then works the six phases in order.
 - **The guard** reads the diff twice, once for standards and once for agreed behavior, and brings the security checklist whenever the change touches something the internet can reach.
@@ -205,21 +207,22 @@ Seven cats, seven coats, each responsible for a part of the loop. The new calico
 
 ## What this fork adds
 
-Upstream ships twenty-seven skills; this repo ships forty-one. Everything below is new relative to upstream. Each one is a full skill with its own `SKILL.md`, docs page, and changeset.
+Upstream ships twenty-seven skills; this repo ships forty-two. Everything below is new relative to upstream. Each one is a full skill with its own `SKILL.md`, docs page, and changeset.
 
 | Skill | Why it was missing |
 | --- | --- |
 | [`fresh-agent`](./skills/engineering/fresh-agent/SKILL.md) | Streamline bloated AGENTS.md files: remove proven stale guidance, merge repeated rules, and reorganize instructions while preserving effective constraints and approvals. |
-| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | One plan groups each deliverable with its code context, proposed route, dependencies and proof. Shared rules have one definition and a check on each affected path. |
+| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | Keep product and technical design in one plan. Trace each requirement to its source, separate adjustable choices, and identify the proof, direct prerequisites and blocked work for ticket drafting. |
 | [`fresh-code`](./skills/engineering/fresh-code/SKILL.md) | Recheck unchanged behavior with a newer model. Separate reproduced bugs, concrete improvements and unresolved questions. Hand selected IDs to `/to-plan`. |
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | Refresh an existing spec from current code evidence, retaining unmet requirements and flagging unresolved differences. |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | Upstream has `ask-matt`, a router over all twenty-seven upstream skills. A solo developer needs a smaller map with a default at every fork, plus a First run card and a "where was I" block for coming back after two weeks |
-| [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | A person can describe using a product before they can write its requirements. Two-way storytelling aligns the experience, then turns the confirmed scenes into a product SPEC or proposed BACKLOG without choosing a stack |
+| [`tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | Records the user-authored product experience, constraints, concepts and mental model without rewriting it; saves a confirmed story for acceptance |
+| [`match-story`](./skills/engineering/match-story/SKILL.md) | Check readiness without repeating settled decisions. Optionally discuss the technical route and verify that it preserves the story. |
 | [`setup-feedback-loops`](./skills/engineering/setup-feedback-loops/SKILL.md) | `tdd` runs tests, `verify` boots the app, `diagnosing-bugs` reads logs. Nothing wired those up or proved they could fail |
 | [`verify`](./skills/engineering/verify/SKILL.md) | A green suite is not a working app. Someone has to run it and walk the acceptance criteria with evidence |
 | [`test-audit`](./skills/engineering/test-audit/SKILL.md) | Agent-written tests pass by construction. Rendering them as business claims and probing with mutants is the only check a non-tester can actually make |
 | [`security-review`](./skills/engineering/security-review/SKILL.md) | Solo-built apps ship the same five holes. A conditional third sub-agent of `code-review` |
-| [`refocus`](./skills/engineering/refocus/SKILL.md) | Long sessions drift, and `/compact` throws away exactly the decisions that matter. Re-anchor on the primary sources before compacting |
+| [`refocus`](./skills/engineering/refocus/SKILL.md) | All tickets passed but the product feels wrong. Check the original story before compacting the session |
 | [`takeover`](./skills/productivity/takeover/SKILL.md) | `handoff` needs the old session to be alive and cooperative. `takeover` is the other end of the bridge: rebuild from an export, ID, URL or handoff file, and confirm before continuing |
 | [`askcat`](./skills/productivity/askcat/SKILL.md) | `teach` pointed at the kit itself: one HTML page, every installed skill, plain words, cats |
 | [`cattytest`](./skills/engineering/cattytest/SKILL.md) | The gates the agent writes check what it understood; when the understanding is the bug, they all pass. A grilling session from your side of the screen that designs the cases that check what you *wanted*: the apple in the basket, not a green suite |
@@ -235,7 +238,7 @@ Also changed across the whole repo:
 
 ## Credits and license
 
-Upstream is [mattpocock/skills](https://github.com/mattpocock/skills) by [Matt Pocock](https://www.aihero.dev), originally forked at v1.2.3 and synchronized with upstream v1.3.1 (4588b32). Twenty-seven of the forty-one skills here are his, kept in spirit and adapted only where the solo workflow or host neutrality needed it; the repo's conventions (`CLAUDE.md`, the docs pages, the changeset flow) are his too. The cats, the `/vibe` workflow, the handbook, the poster, and the fourteen skills listed under *What this fork adds* were made for this repo.
+Upstream is [mattpocock/skills](https://github.com/mattpocock/skills) by [Matt Pocock](https://www.aihero.dev), originally forked at v1.2.3 and synchronized with upstream v1.3.1 (4588b32). Twenty-seven of the forty-two skills here are his, kept in spirit and adapted only where the solo workflow or host neutrality needed it; the repo's conventions (`CLAUDE.md`, the docs pages, the changeset flow) are his too. The cats, the `/vibe` workflow, the handbook, the poster, and the fifteen skills listed under *What this fork adds* were made for this repo.
 
 The design of `fresh-code` draws on the planning workflow in [shadcn/improve](https://github.com/shadcn/improve), review topics in [modernize-audit](https://github.com/charlesjones-dev/ai-agent-plugins/tree/main/plugins/ai-modernize) and reproduction practices in [QA Bug Hunter](https://github.com/MartinHar/qa-bug-hunter).
 
@@ -255,16 +258,17 @@ Skills I use daily for code work.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Recommended build entry for a plan and approved tickets. Schedule ready tickets in parallel worktrees, integrate on one branch, then verify, audit tests, review, and close out the tracker with a checks ledger.
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[vibe](./skills/engineering/vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
-- **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**: Align the product through a user-told or source-grounded human story that makes an unfamiliar project's purpose clear, revise it together, then turn the confirmed experience into a product SPEC or proposed BACKLOG. No coding or issue publication.
-- **[refocus](./skills/engineering/refocus/SKILL.md)** compares the current plan, tickets and original decisions with the work, then reports missing or changed behavior.
+- **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**: Capture the user’s product story verbatim, ask about meaningful gaps, and save `story.md` after confirmation. No coding or issue publication.
+- **[match-story](./skills/engineering/match-story/SKILL.md)** checks the story, offers one optional technical discussion and hands decisions, proposals and outstanding blockers to planning.
+- **[refocus](./skills/engineering/refocus/SKILL.md)** traces the confirmed story and original decisions through the plan, tickets and actual behavior. It shows where the first difference affects the user.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** configures the tracker, labels and domain docs before publishing tickets.
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
-- **[to-plan](./skills/engineering/to-plan/SKILL.md)** groups decisions and checks by deliverable in one plan. A fresh agent can draft tickets without the original chat or repository.
+- **[to-plan](./skills/engineering/to-plan/SKILL.md)** records the product and technical design that govern the change. The active revision guides ticket creation, implementation and acceptance.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** reviews the draft against the plan, checks direct blockers and selects public test boundaries. You approve the ticket size for publication.
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** checks tickets against the current plan for missing outcomes and extra requirements. The agent reviews dependencies and test boundaries. You decide whether to publish at that size.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.
 - **[cattytest](./skills/engineering/cattytest/SKILL.md)**: Design the test cases that prove the software did what you wanted, from your side of the screen: what a person does, with what data, and what must be true in the world afterwards. Not the agent's gates. Ends in a test-cases sheet `verify` walks and you can run by hand.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
@@ -295,8 +299,8 @@ General workflow tools, not code-specific.
 
 - **[askcat](./skills/productivity/askcat/SKILL.md)**: Build one HTML page where a cartoon cat explains every installed skill in plain words: what it does, when to type it, what a good run looks like, plus a "which one do I need?" picker and a first-run checklist. In your language.
 - **[grill-me](./skills/productivity/grill-me/SKILL.md)**: Talk through a plan or design in patient, thorough rounds until every branch of the design tree is resolved.
-- **[handoff](./skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
-- **[takeover](./skills/productivity/takeover/SKILL.md)**: Resume a long or stalled conversation in a fresh session from an ID, export, URL, or handoff file: the new session indexes the records, rebuilds concise context, describes the project in up to ten sentences, and confirms before continuing. Needs nothing from the old session.
+- **[handoff](./skills/productivity/handoff/SKILL.md)** carries decisions, the purpose and location of available sources, progress and the next step into a fresh session. Conversation alone works.
+- **[takeover](./skills/productivity/takeover/SKILL.md)** rebuilds the agreement from a record, checks available sources and current results, then waits for confirmation before continuing. No planning files are required.
 - **[teach](./skills/productivity/teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
 - **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can, filled in async, or together over a meeting. It grills you about the send (who it's for, what you need back), not the subject.
 - **[wait-what](./skills/productivity/wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain words, in your language, using your `GLOSSARY.md` vocabulary.

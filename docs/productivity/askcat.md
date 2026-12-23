@@ -20,6 +20,7 @@ You invoke this by typing `/askcat`; the agent won't reach for it on its own. Pa
 | You want just the next command, not the tour | [vibe](../engineering/vibe.md) |
 | A message from the agent did not land | [wait-what](./wait-what.md) |
 | You need to describe the product experience itself | [tell-a-story](../engineering/tell-a-story.md) |
+| You want to check a story before planning, with the option to discuss the technical approach | [match-story](../engineering/match-story.md) |
 
 ## Prerequisites
 
@@ -27,13 +28,19 @@ The skill needs readable skill files and a place to save the HTML. It does not n
 
 ## A current guide, not a frozen list
 
-Chapters follow the workflow: start here, picture the product when that route is available, build, fix, review, tidy, session care, and the rest. The calico storyteller explains `tell-a-story`, including the choice of narrator and the confirmation before a SPEC or BACKLOG draft. Other inline cats have distinct coats and props, without needing external image files. A tiny embedded font covers the fixed conversation marker even on a machine without Chinese fonts.
+Chapters follow the workflow: start here, picture the product when that route is available, build, fix, review, tidy, session care, and the rest. The calico storyteller explains `tell-a-story`, including user-only storytelling, verbatim preservation, and confirmation before saving story.md. Other inline cats have distinct coats and props, without needing external image files. A tiny embedded font covers the fixed conversation marker even on a machine without Chinese fonts.
 
 The picker separates five easy-to-confuse requests: align the product experience, design acceptance cases, run those cases, audit the existing tests, and research an external fact. It never recommends an unavailable command. A partial installation produces a smaller guide rather than invented cards.
 
+Story and planning cards use the command alone or a reference you supplied. You can copy a prompt without inheriting details from a fictional project.
+
 When [fresh-code](../engineering/fresh-code.md) is installed, its picker path starts with an existing project and no known failure. The card shows how a report separates reproduced errors from improvements and open questions. A specific failure goes to Fix and a branch diff goes to Review.
 
-With the current planning skills installed, the guide shows how to follow a promise from [to-plan](../engineering/to-plan.md) to a specific check in [to-tickets](../engineering/to-tickets.md). Each deliverable has its own section in the plan. The guide can show how a shared rule gets a different check on each affected path. The picker offers separate paths for writing the plan and drafting tickets when installed. A complete plan works in a fresh session without tracker setup. The ticket card explains that the agent checks dependencies and public test boundaries before asking whether the ticket size works for publication.
+With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise from the story to a specific [to-tickets](../engineering/to-tickets.md) check and see which methods can change. The picker separates planning from ticket drafting. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
+
+When [refocus](../engineering/refocus.md) is installed, the picker can help you find where a live session went off course. The card explains how to trace a confirmed story through the plan, tickets and actual behavior, even when all the tickets pass.
+
+For a move between sessions, [handoff](./handoff.md) preserves decisions and references while [takeover](./takeover.md) checks them before proceeding. Either can work from the conversation alone when installed.
 
 The selected current files also determine these three routes when installed. Each must have a card and a reachable picker result, with a usable example and the right invocation label:
 
@@ -82,4 +89,4 @@ Yes. The guide is a snapshot of the files read for that run. Rebuilding refreshe
 
 ## Where it fits
 
-A **standalone onboarding guide** over the available kit. [vibe](../engineering/vibe.md) gives the next command, [ask-matt](../engineering/ask-matt.md) maps the broader flows, and [tell-a-story](../engineering/tell-a-story.md) aligns the product itself. Regenerate this guide when the installed files change; it explains those skills without invoking them.
+A **standalone onboarding guide** over the available kit. [vibe](../engineering/vibe.md) gives the next command, [ask-matt](../engineering/ask-matt.md) maps the broader flows, and [tell-a-story](../engineering/tell-a-story.md) records the product itself and [match-story](../engineering/match-story.md) checks planning readiness. Regenerate this guide when the installed files change; it explains those skills without invoking them.

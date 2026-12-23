@@ -16,19 +16,24 @@ Use the configured tracker and triage labels for publication. If missing, prepar
 
 Read the supplied execution plan directly. In a fresh session the complete plan alone is sufficient to draft tickets, even without the original chat or code. Its source anchors explain provenance. Do not demand access to them when the agreement is present. With no argument use the current discussion's plan path or inline plan and available original decisions. Never require or generate an intermediate spec, parent issue or user-story list. Existing specs, plain plans and conversations remain valid sources. A task spreadsheet or recent summary can omit a product. Recover genuinely missing content from accessible originals and relevant comments.
 
-Check the change, base and status. Use completed or superseded plans and closed tickets only as history. Flag conflicts between the new goal and old tests or rules. Preserve continuing guarantees and ask about unresolved changes to binding behavior. Keep draft blockers with their affected IDs and outside ready work.
+When there is a current plan, **its active revision governs the tickets**. Check scope, revision, base and status. Use earlier releases and superseded plans only as history. A partial plan authorizes drafting only its independent ready scope. Account for blocked IDs and reasons separately. A draft can be reviewed without treating unresolved work as ready. Preserve project approval rules.
 
-Read **every** deliverable and integration section before slicing. Combine local commitments and forbidden effects with applicable Shared IDs. Track each shared rule once and check it separately on exactly the paths it governs. Repair missing checks and flag conflicting scope. A check in one product cannot cover another. Older plans with global tables still work. Group by meaning regardless of headings, language or list format. A section may become several tickets, or related outcomes may share a demo.
+Read every deliverable, product journey, interaction, shared contract, design and ticket guidance section. Older plans with global tables still work. Match by meaning across layouts and languages. Use the guidance to choose slices and verify coverage. The plan's behavior governs even if a suggested split misses it.
 
-Carry forward confirmed test boundaries, IDs, exact qualifications, negative cases, evidence and scope. Trace proposed steps and fallback probes to their IDs. Suggested order, modules, libraries and algorithms are adjustable. Require a specific technique only when explicitly binding. If the code supports a better route, explain it on the affected ticket. Reconfirm changes to behavior, scope, promised compatibility or explicit approvals.
+Build a private checklist by ID before slicing. Preserve source basis, actor, scope, limits, exceptions, duration, direct dependencies and decision status. Split compound promises with stable linked IDs. An omission in a later recap never removes a promise.
 
-Check what each cited source actually supports. A promise about one interface, such as an API error, leaves the corresponding user experience open unless agreed separately. If an entry cites a design choice, extends a limit beyond the quote or settles an open question, flag the discrepancy. Keep the supported part and put the disputed part outside ready criteria. Gaps in one entry do not block unrelated drafts.
+**Establish the complete set of binding requirements first.** Read the cited source excerpts. Keep the supported part of each clause and flag contradictions.
 
-Read the whole file for binding details outside the labelled requirements. For every prohibition, ask whether a worker could deliver the positive result while also causing that effect. If so, add a separate check proving its absence to each affected ticket, even if the source placed it under Excluded. Cite the section for a missing ID. Only postponed features stay outside the breakdown. Keep undecided behavior open.
+- **Plan with explicit binding IDs.** Use those IDs and the applicable shared rules for acceptance. Only cite IDs already in the plan. Keep unnumbered details from product summaries, agreed behavior, implementation notes and proposed tests in the design notes. If source evidence establishes a missing obligation, flag the gap for plan repair and preserve its substance. Do not invent local IDs or hide extra checks under a valid ID.
+- **Older or unstructured source.** Give each unnumbered obligation a local ID and source section. Never derive requirements from illustrations or suggested methods.
 
-Build a short checklist from the sources **before** generating tickets. Group by independently promised product or capability, plus any agreed interaction between them. Capture contracts, limits, negative cases and failure behavior as well as user stories. Reuse requirement IDs. Give unnumbered promises local IDs and split compound items into checkable parts (`R6.1`, `R6.2`) with their source section. Do this even for specs without a requirements list.
+- **Acceptance** comes from commitments, explicit forbidden effects and binding decisions with evidence. Preserve applicable project rules. Include a local observable check for each shared obligation on every affected path. Check the exact forbidden result. A broader absence check can reject valid behavior. A passing integration cannot replace independent proof.
+- **Binding technical decisions** require source words that explicitly mandate the method, or a precise applicable project rule. A design section alone never qualifies, even if it specifies just one mechanism. For each required method name the component, configuration or runtime path to inspect. If another method could produce the same visible result, a behavior test alone is insufficient.
+- **Implementation notes** carry the concrete technical design, contract references, preferences, delegated choices, agent proposals, probes and fallback. Show how a proposed method serves the outcome. A method is mandatory only where the source requires that specific method. Suggested metrics and test data never create new product limits.
+- **Outside ready work**, preserve deferred and open items separately. An undecided or postponed outcome does not forbid it. A real prohibition still needs a check even if filed under exclusions. Flag a contradiction between an unresolved item and a binding claim on the same decision. Preserve unaffected obligations.
+- **Verification** distinguishes user-confirmed boundaries with explicit approval evidence from agent-selected methods. Approval of a goal or breakdown never confirms an unstated technical choice.
 
-Apply explicit corrections to the affected items. An omission in a later summary does not cancel an earlier agreement. Keep explicit deferrals, exclusions and any user-requested subset visible with their basis. If a missing source or conflicting decision affects scope, show the gap and resolve only that point before publication. Flag a stale parent spec without editing it.
+Use only what the supplied authority supports. Apply explicit corrections to affected clauses. If a later instruction changes a binding commitment, identify the affected IDs and reconcile the plan before publishing changed tickets. A conflicting draft must not silently replace the plan. Keep unrelated work moving. Flag a stale parent spec without editing it.
 
 When repairing an existing breakdown, read the current tickets first. Reuse their references, preserve accepted work and propose only missing or changed criteria, tickets and affected dependencies. Avoid duplicates on retry.
 
@@ -36,7 +41,7 @@ When repairing an existing breakdown, read the current tickets first. Reuse thei
 
 When available, inspect relevant code and tests to check the base, use the project's glossary and respect applicable ADRs. With only a plan, use its recorded baseline, label it as supplied and keep unverified details provisional. Keep open choices out of acceptance checks. Identify exactly which work they block.
 
-Use the source's exact observation. For example, one pending job per key does not imply exactly one delivery.
+Use the exact observation promised at the affected interface. Do not extend it to an unagreed outcome elsewhere.
 
 ### 3. Draft vertical slices
 
@@ -51,7 +56,7 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
-When both a reusable product and its first consumer are deliverables, draft independently verifiable slices for each, then cover their integration. **Remove the first consumer. What would still prove the reusable product works?** Put the independent caller or fixture and the result it observes directly in the acceptance criterion. A successful consumer demo could still pass with that one consumer hard-coded. Apply this only to agreed capabilities. Keep related criteria together when they have a coherent demo.
+For each independently promised capability, name an independent actor, setup and observable result that could demonstrate it without relying on other deliverables. Check each agreed interaction separately. A related group of criteria can share a demo if each obligation is observable there.
 
 Draft the direct prerequisites for each slice. A preferred sequence alone creates no dependency.
 
@@ -63,11 +68,14 @@ Reopen the full supplied plan or equivalent source after drafting. Review the co
 
 1. **Design and coverage.** Walk the plan's stages, shared contracts, failure paths, compatibility, exclusions and open decisions. For each commitment and forbidden effect, find a specific check that would fail on every affected path if it were violated. A title, ID or successful integration alone proves nothing. Trace each ticket back to the plan to catch invented scope. Preserve binding design choices. Record justified changes to adjustable steps and any fallback probes on the affected ticket.
 2. **Direct prerequisites.** For every proposed blocker, name the output the next slice needs. Remove the edge mentally. Could that slice still run and prove its result independently? If so, drop the edge. Keep real prerequisites such as a required interface or migration. Remove indirect duplicates (if 03 needs 02 and 02 needs 01, list only 02 on 03). Check for missing dependencies, cycles, invalid references and supposedly parallel slices that actually need each other's outputs. Repair the split or order and recompute blockers.
-3. **Test boundaries.** For each result, choose the smallest public interface that can show both success and a meaningful failure. Reuse confirmed boundaries. Evaluate proposed ones against the plan and available code, dropping redundant ones and filling gaps yourself. For example, a client demo may hide a hard-coded service. Exercise the service through an independent caller. For a prohibited effect, observe its absence on every affected path. Record the boundary, evidence and whether it was user-confirmed or agent-selected. A plan-only draft can use the described interfaces and mark implementation details for verification in the repo.
+3. **Test boundaries.** Choose the smallest public interface that can demonstrate the result and a meaningful failure. Reuse confirmed boundaries. Evaluate proposed ones against the plan and available code. For prohibitions, observe absence on every affected path. Record boundary, evidence and provenance. With the plan alone, mark details for later verification as needed.
+4. **Meaning.** Compare each part of a check with its supporting words in the plan, including shared rules. For each prohibition keep the exact action and protected object. For each positive result remove extra behavior. If an alternative can meet the agreement and fail the check, narrow the check. If a meaningful violation could pass, strengthen the observation. Keep useful engineering safeguards in the implementation notes and unresolved decisions visible.
 
 ### 5. Present one decision
 
-Show the plan reference once and a compact, numbered proposal grouped by deliverable. Pair each ID with its observable check. Keep direct blockers in their column for information. Save technical reasoning, test boundary decisions and their provenance for the ticket bodies. Omit the review narrative, technical sign-off checklist and boundary appendix unless requested.
+Show the plan reference and revision once and a compact, numbered proposal grouped by deliverable. Write the check column from the binding checklist alone. Pair each ID with its shortest sufficient observable check. Keep direct blockers in their column for information. Save adjustable choices and detailed test procedures for the ticket notes. Omit the review narrative, technical sign-off checklist and boundary appendix unless requested.
+
+For each required method include one compact preview line with `ID | decisive source words or project rule | required method | evidence of use | affected tickets`. Omit the line entirely when the source specifies only the outcome. Move methods supported only by the selected design out of all acceptance checks. Keep the required ones in every applicable published ticket.
 
 | Ticket | Deliverable and title | Blocked by | Requirement ID and observable check |
 | --- | --- | --- | --- |
@@ -75,7 +83,7 @@ Show the plan reference once and a compact, numbered proposal grouped by deliver
 
 Show existing evidence, gaps and deferrals briefly when relevant. Keep unresolved items out of ready work. Only surface a genuine decision about behavior, scope, compatibility or an explicit approval rule that the sources cannot settle. Explain the consequence in plain words. Never ask the user to audit blockers, choose test boundaries or validate your technical review.
 
-For a preview only, stop after the proposal. For publication, reuse explicit approval of an unchanged breakdown. Otherwise use the following question as the closing line in the user's language.
+For a preview only, stop after the proposal and any scope gaps. Skip tracker setup, publication instructions and approval questions. For publication, reuse explicit approval of an unchanged breakdown. Otherwise use the following question as the closing line in the user's language.
 
 > Can I publish the tickets at this size?
 
@@ -85,7 +93,7 @@ Keep that question strictly about ticket size and publication. Never include dep
 
 Publish only the approved breakdown or approved corrections. Run the review in step 4 on the final bodies. Restore dropped clauses. If the reviewed breakdown materially changes, show the revision for approval first. Never treat approval as dropping an omitted requirement or as a waiver of a separate project rule. Retain existing ticket identifiers. Follow the tracker configured by `/setup-matt-pocock-skills`.
 
-For each ticket, cite the plan location, change and relevant section or IDs. Include the substance of every applicable shared rule and its local check. For inline plans carry the necessary context into each ticket and identify the discussion. Include the user's exact short qualifier or a precise source anchor when easy to misread. Keep the ticket usable without the chat. Record why each direct blocker is necessary. Keep optional implementation hints separate from acceptance.
+For each ticket, cite the plan location, revision when supplied, change and relevant section or IDs. Include the substance of every applicable shared rule and its local check. For inline plans carry the necessary context into each ticket and identify the discussion. Include the user's exact short qualifier or a precise source anchor when easy to misread. Keep the ticket usable without the chat. Record why each direct blocker is necessary. Include the applicable design steps, trade-offs, direct prerequisites and evidence. Keep adjustable implementation details separate from acceptance.
 
 - **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. Number a new set from `01` in dependency order (blockers first). On repair use unused numbers for additions. Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below.
 - **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking / sub-issue relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
@@ -102,7 +110,7 @@ Do NOT close or modify any parent issue.
 
 **Covers:** the deliverable and its source requirement IDs.
 
-**Reference:** plan, section and critical qualifier or decision source.
+**Reference:** plan, revision, section and critical qualifier or decision source.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
@@ -112,7 +120,7 @@ Do NOT close or modify any parent issue.
 
 **Test boundary:** <public interface, evidence, user-confirmed or agent-selected>
 
-**Implementation notes:** optional route and fallback.
+**Implementation notes:** technical route, affected contracts, adjustable choices and fallback.
 
 </local-ticket-template>
 
@@ -128,7 +136,7 @@ The behavior the user, operator or caller can observe.
 
 **Covers:** the deliverable and its source requirement IDs.
 
-**Reference:** plan, section and critical qualifier or decision source.
+**Reference:** plan, revision, section and critical qualifier or decision source.
 
 ## Acceptance criteria
 
@@ -136,7 +144,7 @@ The behavior the user, operator or caller can observe.
 
 **Test boundary:** <public interface, evidence, user-confirmed or agent-selected>
 
-**Implementation notes:** optional route and fallback.
+**Implementation notes:** technical route, affected contracts, adjustable choices and fallback.
 
 ## Blocked by
 

@@ -1,8 +1,8 @@
 ## What it does
 
-`tell-a-story` helps you and the agent understand what a project is for through a human story. This can be a repository you have just encountered, a product whose purpose people have lost track of, or a new experience you want to build. You can tell the story of someone using the product you want, or ask the agent to read the workspace and tell a story of the product that exists. Shared understanding can be the whole result. If you want to turn it into work, you correct and confirm the story before it becomes a product [spec](https://www.aihero.dev/ai-coding-dictionary/spec) or a proposed BACKLOG.
+`tell-a-story` helps you describe the product you want before you have to write technical requirements. You are the only storyteller. The agent asks about important missing parts of the experience and organizes your exact words into a confirmed `story.md`, rather than rewriting the story into its own narrative.
 
-In agent-led mode, the agent first shows its factual understanding of the project for correction, then tells a story within that scope. A project picture already established in the conversation is reused. The finished story must be confirmed before it becomes requirements. In the agent-led direction, an appealing story is not permission to invent features: the agent separates what the source supports, what is uncertain, and what you want to change. It is aligning the product, not picking a stack or starting a build.
+The story is an experience reference for the finished product: even if the plan and tickets are complete, a later acceptance pass should return to the user's original intended experience.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -14,80 +14,47 @@ You invoke this by typing `/tell-a-story`, and the agent won't reach for it on i
 
 | Your situation | Start with |
 | --- | --- |
-| You can imagine using the product but cannot write professional requirements | **1: you tell the story**, and the agent helps you make it concrete |
-| You are new to a repository, or nobody can explain what a long-running project actually does for people | **2: the agent tells the story**, following a person's problem through a supported path to a useful outcome |
-| You already share the product picture and need to resolve detailed design questions | [grill-with-docs](./grill-with-docs.md) |
-| The unresolved decisions span more than one conversation can hold | [wayfinder](./wayfinder.md) |
-| You know the intended experience but need to prove the built thing delivers it | [cattytest](./cattytest.md) |
-
-The opening always makes **1 = user tells, 2 = agent tells** explicit. You can supply an idea or a saved story, and you can change narrator later.
+| You can picture using the product but cannot write requirements | Tell the story in your own words |
+| You already shared the story but need to refine a decision | Revisit the saved story and add your correction |
+| The story is clear but detailed design decisions remain | [grill-with-docs](./grill-with-docs.md) |
+| You need to understand or reassess actual code | [research](./research.md) or [fresh-code](./fresh-code.md), not an agent-invented story |
+| You need proof that the built thing delivers the experience | [cattytest](./cattytest.md) and [verify](./verify.md) |
 
 ## Prerequisites
 
-No issue tracker or setup is needed to tell a story or draft local documents. The agent-led current-experience mode needs readable source in the workspace. If there is none, it says so and asks whether to hear your story or help imagine a future one instead.
+No issue tracker or setup is needed. The confirmed story goes in the project's story location or `.scratch/<feature>/story.md` by default. A read-only workspace can receive the complete Markdown inline instead.
 
-When you ask for saved output, it uses the project's product-draft location, or `.scratch/<feature>/` by default. It checks before changing existing files. Without a writable workspace, the drafts can stay in the conversation.
+## The story stays yours
 
-## The story is the agreement
+The agent listens for your product vision, the steps someone takes, important limits, technical ideas, mental model and release scope. These guide how it indexes your words. It invites you to fill gaps that make the experience hard to follow. You can leave the entire implementation and test strategy to the agent.
 
-The story starts with a concrete task grounded in the established project picture. An ordinary task is enough; the agent does not need to invent a crisis or a failed previous workflow. The project enters when it helps, and the ending shows what the person can now know, decide, or do. The telling uses connected paragraphs; scene IDs stay in the evidence notes and saved documents. For example: a shopkeeper is closing for the evening, notices one unpaid order, opens it, and gets the information needed to decide what to do next. The next question is what that person should see or be able to do, not which database they want. An everyday analogy is useful only if it clarifies the experience without adding unsupported features.
-
-The agent asks one focused question at a time, retells what changed, and keeps the accepted parts. If you say the product should send a reminder but the source only displays the unpaid order, the reminder becomes an intended change. It does not quietly become something the current product already does.
-
-## What comes out
-
-If you want an artifact after understanding the project, approve the latest story and choose how far to take it:
-
-| Output | What it contains |
-| --- | --- |
-| **SPEC** | The agreed problem, experience, first-version scope, and observable acceptance criteria, each traceable to a scene |
-| **BACKLOG** | An ordered index and separate draft work items: small user-visible outcomes, acceptance criteria, dependencies, and open questions |
-| **Both** | The SPEC and the proposed work cross-referenced to each other |
-| **Story only** | The agreement itself, without conversion; saved only if you ask |
-
-Saved conversions include `story.md` alongside the requested documents. The BACKLOG is proposed work, not an issue tracker. Draft items live in `backlog/`, not the tracker's `issues/` directory, and nothing is automatically marked ready to build or published. Technical unknowns remain visible. If the existing behavior is already what you want, an empty implementation backlog is an honest result.
+The file preserves your original messages in chronological order. A category index links to them. Your comparisons stay intact. Only the details you adopt become requirements. Corrections govern the passages they change. Code observations stay separate. Once confirmed, your story remains available for final acceptance.
 
 ## Common questions
 
-**It still gives me five numbered features. How is that a story?**
+**Does the agent write my story or make it sound more professional?**
 
-A list of capabilities with a name attached has missed the purpose. The person needs a concrete problem, each event must explain why the next happens, and the ending must change what they can do. If the paragraphs can be shuffled without affecting the story, the agent should rewrite it. Numbered scene references belong in the saved traceability map, not the telling.
+No. It may organize headings, IDs and categories, but it does not paraphrase, polish, translate or fill the missing content. You provide any clarifications and corrections in your own words.
 
-**The features exist, but the story describes the wrong project.**
+**What if I have not chosen a technical stack?**
 
-Source-backed actions can still be assembled around an invented purpose. The agent must check the audience, main job, and scope before narrating, distinguish supporting tools from the central workflow, and support claims about benefits as well as features. A CSV conversion helper should not become a business analytics platform merely because that makes a more appealing story. When documentation and implementation disagree, that difference stays visible. Your correction guides the explanation without turning a missing capability into an implemented one.
+Leave it to planning. The story separates binding choices from tentative ideas and open decisions. It is not a forced technical questionnaire.
 
-**Can I use it just to understand an old or unfamiliar repository?**
+**Do I have to write a spec?**
 
-Yes. Ask for the agent-led mode. It reads the source and first shows what the project takes in, does, and returns, together with the evidence or uncertainty about its audience and purpose. After that picture is aligned, it illustrates a representative journey. If you are also unfamiliar with the project, it can offer a bounded explanation of the supported workflow while leaving broader purpose unknown. You do not need to request a redesign, SPEC, or BACKLOG. Code can support an account of today's behavior without establishing why the original authors built it.
+No. Confirming the story produces `story.md`. A separate product SPEC or proposed BACKLOG is optional and only produced when you request it. Neither is a published issue or permission to code.
 
-**Do I need to know how to write a SPEC before using this?**
+**What if the product changes?**
 
-No. Describe a person, what they are trying to do, and what happens. A rough or incomplete story is enough to start. The agent helps with the missing scenes and writes the structured output only after you agree with the experience it retells.
-
-**How is this different from Wayfinder or a requirements interview?**
-
-| Skill | The question it helps answer |
-| --- | --- |
-| `tell-a-story` | What should a real person experience, and is that what we both mean? |
-| `grill-with-docs` | Which design decisions and domain terms still need to be resolved? |
-| `wayfinder` | How do we organize a large set of unresolved decisions across multiple sessions? |
-
-Wayfinder is broader than technology selection, but its unit is a decision. Here the unit is a scene in a user's journey. You can carry the approved story into either of the other skills.
-
-**Will it write code or open a pile of issues when I approve the story?**
-
-No. Approval confirms the product picture. You choose whether to keep just the story or also get a product SPEC or proposed BACKLOG. A confirmed story can feed [to-plan](./to-plan.md) directly once the important decisions are settled. [to-tickets](./to-tickets.md) still requires approval to publish.
+Add your corrections as original entries, and confirm a new revision. Do not rewrite the story to excuse an implementation that missed the agreed experience.
 
 ## It's working if
 
-- Before hearing an agent-led story, you can correct its project picture; unknown purpose or audience stays explicit.
-- You can explain who needs the project, what problem brings them to it, and what changes for them without knowing software terminology.
-- The story reads as connected events in a person's life, and the conversation checks your understanding before proposing new work.
-- Corrections change the relevant scenes instead of restarting the interview or disappearing into a generic feature list.
-- You can tell which parts exist in the source, which are uncertain, and which are requests for the future.
-- Every proposed requirement or work item points back to something you actually agreed, and nothing starts building just because you liked the story.
+- You speak naturally rather than fill out a requirements form.
+- The agent asks about consequential gaps and leaves optional choices open.
+- You can compare the saved entries with your own messages and find exact matches.
+- A later agent has the original experience, not only a technical decomposition.
 
 ## Where it fits
 
-An optional start before engineering planning. [grill-with-docs](./grill-with-docs.md) settles remaining product decisions. [to-plan](./to-plan.md) gives [to-tickets](./to-tickets.md) a handoff that works on its own. [ask-matt](./ask-matt.md) maps the whole set.
+[match-story](./match-story.md) can check your confirmed story and offer one optional technical discussion before [to-plan](./to-plan.md). A complete story can go straight to planning when requested. The story survives the technical plan and ticket lifecycle and remains available to [verify](./verify.md) and [cattytest](./cattytest.md). [ask-matt](./ask-matt.md) routes the broader collection.
