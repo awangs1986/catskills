@@ -32,11 +32,17 @@ Supply the original discussion or decision sources. With repository access, the 
 | --- | --- |
 | Scope and revision | Which agreement and code baseline govern, what changed and which tickets need reconciliation |
 | Product design | Who uses the result, how their journey unfolds, what changes, which interactions matter and what they can observe at the end |
-| Technical design | Responsibilities, interfaces, data and control flow, constraints, failure handling, trade-offs, dependencies and fallback |
+| Technical design | Proven implementations and relevant alternatives, module boundaries, interfaces, data and control flow, state ownership, constraints, failure handling, trade-offs, dependencies and fallback |
 | Acceptance | Which outcomes and prohibitions are binding, why each one is justified, and how to prove it on every affected path |
 | Ticket guidance | The first independently demonstrable work, required outputs, safe parallelism, integration checks and blocked scope |
 
 The agent checks the agreement in both directions. Each promise must have a home. Each mandatory detail in the plan must have a source that supports exactly that obligation. Finally the agent rereads the plan in isolation to check that the next agent can reconstruct the work.
+
+## Reuse and architecture
+
+For significant new work, the agent compares the repository's existing implementations with relevant mature open-source frameworks, libraries and reference projects. It checks upstream source, compatibility, maintenance and license obligations before recommending direct reuse, an API integration or a reference implementation. The plan gives a specific version, source and integration rationale where relevant. Custom code remains a valid choice when the alternatives do not fit or would cost more to maintain.
+
+The architecture should satisfy the story without brittle one-off shortcuts. Prefer cohesive modules, small contracts, clear ownership of state and well-chosen seams that make future changes local. Keep the design as simple as the work permits; do not introduce dependencies, speculative abstractions or unrequested functionality just to appear future-proof. These are engineering choices, not extra user requirements.
 
 ## How much freedom does an implementer have?
 
@@ -92,6 +98,7 @@ Each independently promised outcome gets its own checks. Any agreed interaction 
 - A fresh agent can locate the first change, see which assumptions need checking and explain how to demonstrate success.
 - Each section and the shared rules it names explain how to accept that deliverable. Each shared restriction has a check on every affected path.
 - You can trace each binding outcome back to an agreement and forward to ticket criteria.
+- A consequential dependency or reuse choice has a credible source and trade-off, and the proposed structure can accommodate likely related changes without broad unrelated edits.
 - An earlier release's temporary restriction stays in its historical context.
 - Planning produces one document. You still approve the breakdown before tickets are published.
 
