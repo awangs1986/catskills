@@ -52,7 +52,8 @@ When present in the inventory, explain these boundaries in the picker instead of
 | Write the PR body for an existing change | `pr`: model- or user-invoked, writes a visual summary, before/after evidence, door and blast radius. Writing the body does not itself create, publish, or merge a PR |
 | Reflect on a session to improve the agent's environment | `retro`: user-invoked, reads the current or supplied session and presents candidates by severity. The user chooses changes; a request to repair a live bug belongs in Fix |
 | Find where a live session lost the intended experience | `refocus` is user-invoked. It traces original decisions and any confirmed story through the plan, tickets and actual behavior, explains the first gap and waits for confirmation |
-| Recover a dead session | `takeover`, distinct from `refocus` and `handoff` |
+| Move live work to a new session | `handoff` carries decisions, source roles and locations, evidence and next steps. A chat alone works |
+| Resume from an existing record | `takeover` verifies available sources and current work, then waits for confirmation. Story, plan and tickets are optional |
 
 The picker is a shallow decision tree, at most four questions to a result. Every leaf must name a card in this inventory, respect its invocation mode, and supply a usable prompt. Never invent an uninstalled fallback. A partial install gets a smaller honest picker. The first-run sequence follows the current handbook, filtered to the available commands; describe missing prerequisites as missing, not as installed steps.
 

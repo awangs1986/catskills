@@ -40,6 +40,8 @@ With the current planning skills installed, the guide shows how the active [to-p
 
 When [refocus](../engineering/refocus.md) is installed, the picker can help you find where a live session went off course. The card explains how to trace a confirmed story through the plan, tickets and actual behavior, even when all the tickets pass.
 
+For a move between sessions, [handoff](./handoff.md) preserves decisions and references while [takeover](./takeover.md) checks them before proceeding. Either can work from the conversation alone when installed.
+
 The selected current files also determine these three routes when installed. Each must have a card and a reachable picker result, with a usable example and the right invocation label:
 
 | Your need | What the guide explains |

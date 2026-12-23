@@ -34,7 +34,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | A ticket stalls during an active build | Keep the worktrees and progress records. The coordinator skips isolated stalls or pauses to report affected tickets. Resume from the same plan after unblocking |
 | Outside a ticket run, you've asked for the same change three times and it's still wrong | Not a fifth attempt. Discard, clear, write one input / expected / actual example; whether you can write it picks the lane |
 | The session is open but the product feels wrong, even with passing tickets | [refocus](refocus.md) compares the confirmed story and decisions with the plan, tickets and actual behavior, then waits for you to check its findings |
-| The session is moving or has already ended | [handoff](../productivity/handoff.md) before you leave or [takeover](../productivity/takeover.md) to recover in a new window |
+| The session is moving or has already ended | [handoff](../productivity/handoff.md) carries decisions and source references. [takeover](../productivity/takeover.md) checks them on arrival. Both work with just a conversation |
 | A grill question only running code can settle | The prototype detour: `/handoff` the question, [prototype](prototype.md) in a fresh session, the decision comes back to the grill |
 | A greenfield product with decisions spanning several sessions | [wayfinder](./wayfinder.md), with story alignment first if the destination is still unclear |
 | Revisit old code without a known bug or branch diff | [fresh-code](./fresh-code.md) checks existing behavior and separates reproducible errors from suggestions before planning |

@@ -67,7 +67,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 | **重查存量代码** | `/fresh-code` | 沿真实使用路径跨模块核查旧假设，记录证据。用 `/fresh-code revisit` 对照上一次报告复查 |
 | **更新过时规格** | `/fresh-spec` | 对照当前代码更新 spec，附来源证据；保留未实现需求，标明差异与不确定项 |
 | **长会话里，找出从哪一步开始跑偏** | `/refocus` | 对照你确认过的故事和原始决定，逐步核对方案、工单和产品实际表现。简报会指出偏差最早出现在哪一步，等你确认或纠正后再继续 |
-| **会话没了也不丢活** | `/handoff`(主动走)或 `/takeover`(旧会话没了) | 要走的会话留一个小文件；接手的会话拿着导出、ID、URL 或 handoff 文件把上下文找回来，动手之前先跟你对一遍 |
+| **换个会话接着做** | 离开前用 `/handoff`，接手时用 `/takeover` | 交代故事、方案和工单各自管什么、在哪里。只有对话也能交接决定和下一步。接手的 Agent 核实进度，等你确认后再继续 |
 
 ## 工作流一览
 
@@ -301,8 +301,8 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 
 - **[askcat](./skills/productivity/askcat/SKILL.md)**：生成一个 HTML 页面，一只卡通猫把装好的 skill 挨个讲明白：干啥的、啥时候敲、跑顺了长啥样，再加个"我该用哪个"小测试和一张第一次跑的清单。说你的话。
 - **[grill-me](./skills/productivity/grill-me/SKILL.md)**：耐心地聊透你的计划，逐轮厘清设计树上的每个岔路。
-- **[handoff](./skills/productivity/handoff/SKILL.md)**：把当前会话压成一份交接文档，换个 agent 照样接着干。
-- **[takeover](./skills/productivity/takeover/SKILL.md)**：会话太长、卡住、没了都行，新会话拿着 ID、导出、URL 或 handoff 文件接上：先看记录，再整出精简上下文，用十句话以内把项目说明白，对完再动手。旧会话那边啥都不用干。
+- **[handoff](./skills/productivity/handoff/SKILL.md)** 把已有决定、资料的用途和位置、当前进度和下一步带到新会话。只有对话也能交接。
+- **[takeover](./skills/productivity/takeover/SKILL.md)** 从记录还原约定，对照现有资料和实际成果核实进度，等你确认后再继续。没有规划文档也可以接手。
 - **[teach](./skills/productivity/teach/SKILL.md)**：连着几个会话教你点新东西，拿当前目录记进度。
 - **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**：有些决定你自己拍不了板：整理成 Markdown 问卷发给能拍板的人，异步填或者开会一起填。它问你的是"这问卷咋发"(发给谁、要拿回啥)，不问问题本身。
 - **[wait-what](./skills/productivity/wait-what/SKILL.md)**：哪句没听懂，当场敲它。agent 补上你缺的那块上下文，用大白话、你的话、你 `GLOSSARY.md` 里的词重讲一遍。

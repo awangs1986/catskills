@@ -129,8 +129,8 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `/implement-spec` | Recommended build entry: ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, tracker close-out, and a Checks run ledger |
 | `/improve-codebase-architecture` | Surveys for shallow modules, HTML report, grills you through the one you pick |
 | `/refocus` | Trace the confirmed story and original decisions through the active plan, tickets and actual behavior to find where the experience changed |
-| `/handoff` | The outgoing session writes a portable file, when the work moves directory, harness, or forks a side task. The bridge out to a prototype and back |
-| `/takeover` | The incoming session rebuilds context from a record (ID, export, URL, handoff file) when the old one is gone or too long to trust. Confirms before it changes anything |
+| `/handoff` | Pass decisions, source roles and locations, progress and the next action to another person, session or directory |
+| `/takeover` | Rebuild the agreement from a record, verify current work and wait for confirmation. A conversation alone works |
 | `/wait-what` | The agent said something you didn't follow. It re-pitches in plain words |
 | `/askcat` | One HTML page where a cat explains every skill you have installed: what it does, when to type it, what a good run looks like, plus a "which one do I need?" picker. The kit, taught. It works before setup; regenerate when the installed set changes |
 
@@ -351,13 +351,13 @@ These rules cover nearly every session. The full decision tree is in `ask-matt`'
 | The old session is gone (quota, crash, closed window, another tool) and nobody wrote a handoff | **`/takeover`** in the new session, with the export, ID, or URL. It indexes the record, rebuilds goal / constraints / turning points / stopping point / next step, maps old paths onto this checkout, describes it in at most ten sentences, and asks once. Read-only until you confirm |
 | A handoff file exists and you are the session that continues it | **`/takeover <path>`** rather than "read this and go". Same confirmation step; the handoff's claims ("X is done") get checked against the repo instead of inherited |
 
-The three that touch a session's *identity* are easy to mix up, so, side by side:
+Carry each source with its role and location. A confirmed story defines the intended experience. The active plan governs design and acceptance. Tickets track execution. Actual results show progress. Use any combination or the conversation alone. Preserve the original pointer to an unavailable source and mark the affected comparison unverified.
 
 | | `/refocus` | `/handoff` | `/takeover` |
 | --- | --- | --- | --- |
 | Session is | Open, drifting | Open, about to move | Gone, or not to be trusted |
 | Who does the work | This session, from disk | The outgoing session writes | The incoming session reads |
-| Produces | A drift brief citing intent, evidence and the next step | A portable file in temp | A confirmed summary, optionally a revised SPEC |
+| Produces | A drift brief citing intent, evidence and the next step | A portable note with decisions and source references | A verified summary of the agreement and remaining work for confirmation |
 | You stay in the window | Yes | The old one, if you are forking | New window, by definition |
 
 And one rule about the agent's words rather than its context: the moment a message doesn't land, **`/wait-what`**. It re-pitches with the context you were missing, in your `GLOSSARY.md` vocabulary. Don't nod along; a misunderstanding here becomes a wrong plan later.

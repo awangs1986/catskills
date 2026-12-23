@@ -56,7 +56,7 @@ The agent resolves what it can from the sources. You get at most one round with 
 | --- | --- |
 | An answer that clarifies an existing criterion | The agent shows the proposed ticket comment and records it within the permissions you gave |
 | A change to a promised result | Identify the affected IDs and revise the plan before reconciling the tickets |
-| An answer that sharpens a term | Written into `CONTEXT.md` |
+| An answer that sharpens a term | Update the existing glossary when appropriate and authorized |
 | A hard-to-reverse choice | Offered as an ADR |
 | An unresolved product decision | Use [match-story](./match-story.md) for a gap in the intended experience or [grill-with-docs](./grill-with-docs.md) for a broader design decision |
 
@@ -64,7 +64,7 @@ The agent resolves what it can from the sources. You get at most one round with 
 
 **What if we never wrote a story?**
 
-The brief says so and uses the plan, tickets, conversation and available code. If a plan references a story the agent cannot read, the brief marks that comparison unverified and continues with the other checks.
+The agent compares your original decisions with available results, even if there are no planning files or tickets. If a referenced source is inaccessible, the brief keeps its pointer and marks the affected comparison unverified.
 
 **What happens if I corrected my story?**
 
@@ -92,7 +92,7 @@ Only you can invoke `/refocus`. The agent can suggest it if you describe a misma
 - You can see where a promise disappeared, including an omission that never reached a code change.
 - The next step targets the earliest problem. If the implementation alone drifted, the original agreement stands.
 - It asks only about decisions the sources leave open, then waits for you to confirm or correct the brief.
-- You can carry the brief into another session with its source references and evidence gaps intact.
+- You can carry the brief into [takeover](../productivity/takeover.md) with each source’s role, location and known revision, or the relevant conversation decisions alone.
 
 ## Where it fits
 

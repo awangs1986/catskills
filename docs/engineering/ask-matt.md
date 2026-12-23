@@ -101,7 +101,7 @@ Check the changelog for a rename before assuming it is gone. `writing-great-skil
 
 ## Fork integration
 
-For solo work, [vibe](./vibe.md) keeps a curated route map. [tell-a-story](./tell-a-story.md) records the user's intended experience, [match-story](./match-story.md) checks readiness and offers an optional technical discussion grounded in the story, [cattytest](./cattytest.md) designs proof cases, and [verify](./verify.md) / [test-audit](./test-audit.md) inspect outcomes and tests. [fresh-agent](./fresh-agent.md) and [fresh-spec](./fresh-spec.md) maintain instructions and specs. In a live session, [refocus](./refocus.md) shows where the plan, tickets or actual behavior first diverged from the confirmed story or original decisions. Use [takeover](../productivity/takeover.md) to recover a lost session and [askcat](../productivity/askcat.md) to explore the skills.
+For solo work, [vibe](./vibe.md) keeps a curated route map. [tell-a-story](./tell-a-story.md) records the user's intended experience, [match-story](./match-story.md) checks readiness and offers an optional technical discussion grounded in the story, [cattytest](./cattytest.md) designs proof cases, and [verify](./verify.md) / [test-audit](./test-audit.md) inspect outcomes and tests. [fresh-agent](./fresh-agent.md) and [fresh-spec](./fresh-spec.md) maintain instructions and specs. In a live session, [refocus](./refocus.md) shows where the plan, tickets or actual behavior first diverged from the confirmed story or original decisions. Use [handoff](../productivity/handoff.md) to pass on decisions and source references. [takeover](../productivity/takeover.md) can recover them from a conversation alone. [askcat](../productivity/askcat.md) helps you explore the skills.
 
 ## Where it fits
 

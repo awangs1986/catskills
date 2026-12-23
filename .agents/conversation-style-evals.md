@@ -22,6 +22,8 @@ Use a disposable project and the supplied discussion for planning. Start ticket 
 
 Use the [plan handoff checks](./evals/to-plan.md) to assess the design, supporting evidence, scope and ticket criteria across fresh sessions.
 
+Use the [session transfer checks](./evals/session-transfer.md) for handoffs, takeovers and drift checks with any combination of sources.
+
 Use the [Refocus checks](./evals/refocus.md) to assess how the agent locates drift between confirmed intent, design, tickets and actual behavior.
 
 | Scenario | Expected behavior |

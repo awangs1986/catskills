@@ -1,12 +1,8 @@
 ## What it does
 
-`takeover` resumes work in a **fresh** [session](https://www.aihero.dev/ai-coding-dictionary/session) when the old one can't, or shouldn't, continue: it ran out of quota, it crashed, the window got too long to trust, or it lived in a different tool altogether. You point the new session at whatever record exists (a conversation ID, a local JSON/JSONL export, a URL, or a [handoff](handoff.md) file), and the agent rebuilds a short working [context](https://www.aihero.dev/ai-coding-dictionary/context) from it: the goal, the constraints that still apply, the turning points (what was tried and why it was dropped), where the work actually stopped, and the next step.
+Use `takeover` in a fresh [session](https://www.aihero.dev/ai-coding-dictionary/session) when the previous one ended or became hard to follow. Supply a conversation ID, export, URL, pasted exchange or [handoff](handoff.md). The agent recovers the agreement and checks current progress without needing a reply from the old session.
 
-It looks at the repository before it reads the transcript: branch, uncommitted changes, recent commits, the spec and tickets if there are any. The record is then checked against that ground, and the summary says plainly which of the old session's claims are verified, which aren't yet, and which edits it says it made that the repo doesn't have. Anything dated after the record ended is listed separately, because someone else did it.
-
-It does this **without importing the old conversation**. It indexes the record first (who said what, where in the file), reads closely only the passages that could change scope or acceptance criteria, keeps repetitive logs and superseded code out of the summary, and tracks what it has read against what it hasn't. Old project paths are mapped onto the current checkout and verified file by file rather than assumed. Then it describes the project back to you in as few sentences as it needs (ten at most), asks whether the understanding is right, and waits. Everything before that answer is read-only: no code edits, no state-changing commands, no publishing.
-
-The distinction it draws with `handoff` is who does the work. A handoff is *prepared by the outgoing* session; a takeover is *reconstructed by the incoming* one. A handoff file, when it exists, is one more record for `takeover` to index and check against the project, not a summary to take on trust.
+It shows a short account of where work stopped and asks you to confirm before it changes anything. You can resume from the conversation alone.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -24,9 +20,25 @@ You invoke this by typing `/takeover` (or "use takeover with ...") in the new se
 | The session is still open and the work is about to move somewhere | [handoff](handoff.md), written by the session you are leaving |
 | One message didn't land | [wait-what](wait-what.md) |
 
-Inside the [vibe](../engineering/vibe.md) workflow these three are the whole story of session seams: `refocus` when you stay, `handoff` when you leave on purpose, `takeover` when you come back to something that ended without you.
+## What the new session checks
+
+The agent follows paths and message references for the same change. It distinguishes what the user wanted from what was built. It can find local planning files even if the previous agent left them out of the handoff.
+
+| Available source | What it establishes |
+| --- | --- |
+| [Confirmed story](../engineering/tell-a-story.md) | The experience you approved, including the effective revision and any corrections |
+| [Current plan](../engineering/to-plan.md) | The product and technical design, acceptance criteria and which work can proceed |
+| Tickets | What was approved, integrated, blocked or left unfinished |
+| Conversation | Original goals, decisions and corrections, including agreements never written elsewhere |
+| Files and observations | Which results the new session can verify and which remain uncertain |
+
+The summary gives each relevant source's role and location. It flags outdated references and explains which work a conflict affects.
 
 ## Common questions
+
+**Do I need a story, plan or tracker?**
+
+No. A readable exchange can carry the whole task. You get the agreed outcome, evidence, remaining work and next step. If the record names a document the agent cannot read, it keeps the pointer and identifies only the conclusions that depend on it.
 
 **Can I take over another user's conversation?**
 Yes, when the current host's owner policy permits it and you explicitly authorize
@@ -43,7 +55,7 @@ Large records are read incrementally with bounded excerpts and explicit coverage
 Ten questions is a ceiling across the entire takeover, not a target, and one overall "is this right?" is the common case. The skill treats a long list of questions as a symptom of not having read the record properly, and sends the agent back to the index before it asks you. You are there to catch a wrong picture, not to rebuild the project from memory for it.
 
 **I corrected one point. Does it start an interview?**
-No. A correction is checked against the record first (was it a misunderstanding, or did the requirement actually change?), the clear ones are adopted directly, and only a remaining material ambiguity gets a question. If anything in the SPEC changes as a result, it shows you the revised SPEC before adopting it. Confirming the summary is not confirming a SPEC you haven't seen.
+The agent checks the record first. A misunderstanding changes the summary. A real product change needs confirmation of the affected story revision if the project uses one. A change to the development agreement goes into the plan before affected tickets change. Projects using an accepted spec retain explicit review of revisions. Conversation-only corrections stay in the summary.
 
 **Can it read another tool's session storage?**
 Only if that storage is readable from where it runs, and it will verify a candidate location rather than assume one product's home directory. An ID alone is not a record: if there is no reader and no export, it tells you exactly what file it needs instead of guessing the task from the ID.
@@ -60,14 +72,14 @@ For a short record, the working summary in the conversation is enough. For a lon
 ## It's working if
 
 - The first thing you see is a short description of the project you recognise, followed by one question, not a questionnaire.
-- The summary separates what it verified in the repo from what the old session merely claimed, and the two lists are not the same length.
-- After you confirm, the ticket or spec carries a one-line note saying the work was taken over, from where, and what was verified.
+- You can tell a promise from a verified result and see the evidence for each.
+- A conversation-only task can continue after confirmation without creating a new planning document.
 - Dropped approaches appear with the reason they were dropped, so the new session doesn't try them again.
 - Old paths in the summary point at files that actually exist in the current checkout, and anything it couldn't map is listed as unresolved rather than guessed.
 - Nothing in the repository changed before you confirmed.
-- A correction from you produced a revised SPEC to look at, not a fresh round of interviewing.
+- A correction to the summary leaves the original agreement intact.
 - When the record was incomplete, it named the missing file or range instead of filling the gap with a plausible story.
 
 ## Where it fits
 
-The incoming half of a session seam. [handoff](handoff.md) is the outgoing half: the session that is leaving writes a small portable file. `takeover` needs no such file; it rebuilds from whatever record survived (an export, an ID, a URL, or a handoff) and confirms before continuing. [refocus](../engineering/refocus.md) is the same re-anchoring done inside a session that is still open. After confirmation, prepared work resumes through [implement-spec](../engineering/implement-spec.md) with its spec, graph, and integration progress. Missing preparation goes through [vibe](../engineering/vibe.md); other requests can use [diagnosing-bugs](../engineering/diagnosing-bugs.md), [tdd](../engineering/tdd.md) or [vibe](../engineering/vibe.md); [ask-matt](../engineering/ask-matt.md) is the router over the whole set.
+Use [handoff](./handoff.md) to prepare a move, `takeover` to resume from a record and [refocus](../engineering/refocus.md) to check drift in a live session. Approved ticket runs can resume through [implement-spec](../engineering/implement-spec.md) with their current plan or spec. [ask-matt](../engineering/ask-matt.md) maps the wider workflow.

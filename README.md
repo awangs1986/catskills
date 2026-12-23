@@ -67,7 +67,7 @@ Five more jobs cover maintenance and session care.
 | **Revisit existing code** | `/fresh-code` | Follows real usage across modules, checks old assumptions and records evidence. Use `/fresh-code revisit` to compare with an earlier report |
 | **Refresh a stale spec** | `/fresh-spec` | Updates the spec from current code evidence, retaining unmet requirements and identifying unresolved differences |
 | **Check where a long session went off course** | `/refocus` | Compare the confirmed story and original decisions with the plan, tickets and actual behavior. See where the first difference arose, then confirm or correct the brief before work resumes |
-| **Survive a session ending** | `/handoff` (leaving on purpose) or `/takeover` (the old session is gone) | The outgoing session writes a small portable file; the incoming session rebuilds context from an export, ID, URL, or handoff file and confirms its understanding before touching anything |
+| **Carry work into a new session** | `/handoff` before leaving or `/takeover` on arrival | Pass along what the story, plan and tickets govern and where to find them. A chat alone can carry the decisions and next step. The incoming agent checks progress and waits for confirmation |
 
 ## The workflow at a glance
 
@@ -299,8 +299,8 @@ General workflow tools, not code-specific.
 
 - **[askcat](./skills/productivity/askcat/SKILL.md)**: Build one HTML page where a cartoon cat explains every installed skill in plain words: what it does, when to type it, what a good run looks like, plus a "which one do I need?" picker and a first-run checklist. In your language.
 - **[grill-me](./skills/productivity/grill-me/SKILL.md)**: Talk through a plan or design in patient, thorough rounds until every branch of the design tree is resolved.
-- **[handoff](./skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
-- **[takeover](./skills/productivity/takeover/SKILL.md)**: Resume a long or stalled conversation in a fresh session from an ID, export, URL, or handoff file: the new session indexes the records, rebuilds concise context, describes the project in up to ten sentences, and confirms before continuing. Needs nothing from the old session.
+- **[handoff](./skills/productivity/handoff/SKILL.md)** carries decisions, the purpose and location of available sources, progress and the next step into a fresh session. Conversation alone works.
+- **[takeover](./skills/productivity/takeover/SKILL.md)** rebuilds the agreement from a record, checks available sources and current results, then waits for confirmation before continuing. No planning files are required.
 - **[teach](./skills/productivity/teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
 - **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can, filled in async, or together over a meeting. It grills you about the send (who it's for, what you need back), not the subject.
 - **[wait-what](./skills/productivity/wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain words, in your language, using your `GLOSSARY.md` vocabulary.
