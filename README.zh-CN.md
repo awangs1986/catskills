@@ -81,7 +81,9 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 
 <p align="center"><sub>点开看大图。海报是 <a href="./docs/engineering/poster/build_poster_zh.py"><code>docs/engineering/poster/build_poster_zh.py</code></a> 照着手册画出来的，跟手册永远一致。</sub></p>
 
-**第 0 步，每个仓库做一次。** `/setup-matt-pocock-skills` 定两件事：issue 存哪(个人项目用本地 Markdown，想用 issue 和 PR 就用 GitHub)，词汇表存哪。`/setup-feedback-loops` 把 typecheck、lint、测试、冒烟测试、日志和浏览器串成一条命令，每条都亲手弄红一次给你看。开发和验证环节全指着这些回路干活；没有它们，agent 就是在蒙。
+**本地小任务** 先运行一次 `/setup-matt-pocock-skills quick`，再用 `/to-tickets` 描述需求。确认拆分后，把返回的路径交给 `/implement-spec`。一张票能做完的任务可以把方案直接写进票里。无需填写初始化问卷，也不用连接远端服务。
+
+**完整项目配置** 用 `/setup-matt-pocock-skills` 配置共享工单系统、分诊标签和领域文档，用 `/setup-feedback-loops` 配置并验证项目检查命令。
 
 **车道 1，Build**。如果还说不清产品体验，先用 `/tell-a-story`，没初始化也能用。确认逐字保留的 `story.md` 后，用 `/match-story` 检查能否写方案，再决定是否讨论技术路线。需要更广泛的设计讨论时才单独用 Grill。
 
@@ -155,14 +157,26 @@ npx skills@latest add awangs1986/catskills
 
 </details>
 
-### 2. 初始化仓库，只做一次
+### 2. 选择初始化方式
+
+**快速本地开发**
+
+```text
+/setup-matt-pocock-skills quick
+/to-tickets <已商定的任务或方案>
+/implement-spec <已批准的工单或方案路径>
+```
+
+初始化时按需创建 `docs/agents/issue-tracker.md` 这一个文件。每张批准的工单默认单独保存在 `.scratch/<change>/issues/`。开发时仓库需要有一次基础提交，每张进行中的票使用独立的 Git worktree，进度统一写回原工作区。已有批准的票就跳过拆票。
+
+**完整配置**
 
 ```
 /setup-matt-pocock-skills
 /setup-feedback-loops
 ```
 
-第一条问三个问题(issue 存哪、分诊标签、文档放哪)，然后往你的 `CLAUDE.md` 或 `AGENTS.md` 里加一段 `## Agent skills`。第二条把反馈回路接好，每条都证明真能报警。两条加起来几分钟，做一次就行。
+第一条命令先和你确认工单系统和文档配置，再更新项目指令。第二条命令配置反馈回路。
 
 ### 3. 敲 `/vibe`
 
@@ -233,7 +247,7 @@ npx skills@latest add awangs1986/catskills
 - **所有 Skill 都用温柔、自然的口吻。** 像一位耐心、细心的女秘书，少些机械感；对话的每段末尾带一个“喵！”。代码、命令、引用、表格和正式产物保持原样，验收和确认也不会放松。规则随每个 Skill 独立安装，并写入初始化配置；[统一语气规范](./.agents/conversation-style.md) 和自动校验负责防止漏掉。
 - **路由和导览会检查是否漏项。** `/vibe` 逐项覆盖正式 Skill，不把讲故事、导览或会话恢复拦在初始化之前；`/askcat` 按实际文件去重，核对卡片和选择器，不再依赖旧数量或固定清单。
 - **每个 skill 都不挑 agent(宿主中立)。** 到处都没有 Claude 专属的工具名。skill 里写的都是 *Invoke the "X" skill*：Claude Code 里是 Skill 工具，Codex 里是 skill 引用，Pi 这些里就是"去读那个 SKILL.md"(见 [`.agents/invocation.md`](./.agents/invocation.md))。
-- **skill 用英文写，agent 用你的话回。** 没有 skill 写死输出语言。`setup-matt-pocock-skills` 会往你的 `CLAUDE.md` / `AGENTS.md` 里加一条语言规矩：用户说啥话就回啥话，名字、命令、路径不动。
+- **skill 用英文写，agent 用你的话回。** 没有 skill 写死输出语言。`setup-matt-pocock-skills` 的完整向导会往你的 `CLAUDE.md` / `AGENTS.md` 里加一条语言规矩：用户说啥话就回啥话，名字、命令、路径不动。
 - **手册和海报。** [`WORKFLOW.md`](./skills/engineering/vibe/WORKFLOW.md) 是完整版：整套 skill、四条车道、上下文规矩、这套流程里的 git、项目长大了咋办，外加两个从头到尾的例子。上面的海报是同一份东西的一页纸版。
 
 ## 致谢与许可
@@ -266,7 +280,7 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** 只追问会改变结果或验收方式的决定。把长期有效的术语和难以撤销的决定记进术语表和 ADR。
 - **[triage](./skills/engineering/triage/SKILL.md)**：issue 按分诊角色的状态机往下走。
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**：扫一遍代码库，找值得加深的模块，出一份看得懂的 HTML 报告，你挑一个，它追着你问到底。
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** 在发布工单前配置项目的 tracker、标签和领域文档。
+- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** 加 `quick` 就能用本地 Markdown 工单和 Git worktree。也可以运行完整向导配置跟踪器、标签和领域文档。
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**：把别的 skill 要用的反馈回路(typecheck、lint、测试、格式化、冒烟测试、开发日志、浏览器、pre-commit 门禁)接好，每条都亲手弄红一次，命令记到 `docs/agents/feedback-loops.md`。每个仓库跑一次，换技术栈再跑。
 - **[to-plan](./skills/engineering/to-plan/SKILL.md)** 记录本次开发的产品设计和技术方案。拆票、实施和验收都以当前有效版本为准。
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** 按需发布传统规格文档。

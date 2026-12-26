@@ -8,16 +8,17 @@ Run all approved tickets for one change unless the user limits the scope. A sing
 
 ## Find the source and tickets
 
-Read the configured tracker instructions (usually `docs/agents/issue-tracker.md`). Resolve the source before changing files, branches or ticket status.
+Read the configured tracker instructions (usually `docs/agents/issue-tracker.md`). Resolve the source before changing files, branches or ticket status. For local execution the tracker file suffices. A separate domain map, label file or feedback-loop setup is optional. Use existing project check commands and report any missing evidence.
 
-1. Honor an explicit plan or spec, including an inline document, file path or tracker reference. If a named source cannot be read, report that gap. Never silently switch to another change.
+1. Accept a local ticket path directly and follow its source reference. Honor an explicit plan or spec, including an inline document, file path or tracker reference. If a named source cannot be read, report that gap. Never silently switch to another change.
 2. With no source argument, follow the current discussion and ticket references. For local `.scratch/<change>/issues/` tickets, look beside the directory for `.scratch/<change>/plan.md`. Check the project's plan convention, including matching files in `docs/plans/` or a root `plan.md`. In a fresh session, include hidden `.scratch/*/plan.md` files even if Git ignores them.
 3. Match the change, release, branch and approved ticket IDs or acceptance criteria. Prefer the matching active execution plan from `/to-plan`. If there is no matching plan, a current `spec.md` or tracker spec for the same work also works. A plan needs no conversion, parent issue, separate spec or user stories. Ignore delivered or superseded sources. Keep unresolved draft items out of dispatch.
-4. Use a single clear match immediately. If several changes still fit or active sources disagree on the work, show their paths or IDs and ask only which governs. Never choose by timestamp or combine unrelated ticket sets.
+4. For a quick local tracker (`<!-- cat-skills:quick-local -->`), a single approved ticket's `## Inline plan` is a valid source if no separate plan or spec governs. Check the original agreement, scope, binding IDs, approach, acceptance and approval record. A status alone cannot authorize work. Never substitute this for an unreadable named source or apply it to a larger graph.
+5. Use a single clear match immediately. If several changes still fit or active sources disagree on the work, show their paths or IDs and ask only which governs. Never choose by timestamp or combine unrelated ticket sets.
 
 Read **all** associated execution tickets, including blocked and already integrated work. Use sibling `issues/` files for the local tracker or the configured tracker's links and references. Pass the reviewed blockers and test boundaries to workers. Preserve the distinction between user-confirmed and agent-selected boundaries. Resolve routine technical choices against the plan and code without asking for another review. Honor explicit approval requirements. Before dispatch, name the chosen source, ticket scope and initial blockers briefly.
 
-If a prerequisite is missing, name just the missing step. Use `/to-plan` for an absent source, `/setup-matt-pocock-skills` for missing tracker configuration, or `/to-tickets <source>` to prepare or approve tickets. Never treat discovery as permission to publish tickets or implement an unapproved draft.
+If a prerequisite is missing, name just the missing step. Use `/to-plan` for an absent source, `/setup-matt-pocock-skills quick` for a small local tracker, `/setup-matt-pocock-skills` for a shared tracker, or `/to-tickets <source>` to prepare or approve tickets. Never treat discovery as permission to publish tickets or implement an unapproved draft.
 
 ## Execute the graph
 
@@ -27,7 +28,13 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Give workers the current plan reference, relevant IDs, tickets, research notes and previous commits. If an inline or uncommitted plan is unavailable in a worktree, pass the relevant original sections and shared constraints directly.
 
-**Implementer subagents** should be run in the background where possible for maximum concurrency.
+Use background implementer subagents for independent tickets when available and authorized.
+
+### Local Markdown and Git worktrees
+
+For local tickets, the coordinator owns the tracker in the original checkout. Check Git, a usable base commit, existing worktrees and outstanding edits before claiming work. Respect the project's branch and worktree locations. Use a dedicated local integration branch and one isolated branch and worktree per active ticket. Create each with `git worktree add -b <ticket-branch> <unused-path> <integration-tip>` or the host equivalent. Verify the path and base. Never force a checkout or overwrite existing work. With one ticket or no permitted parallel workers, perform the same steps serially in a worktree.
+
+Keep coordination files in the original checkout. The coordinator records the claim as `in-progress` with branch and worktree, supplies the source and ticket to the worker even when ignored or uncommitted, and records the integrated commit under `## Comments`. On resume verify the commit on the integration branch and inspect existing claims before creating anything new. Integration unlocks dependents. Keep formal `done` and `Checks run` for acceptance. No remote issue, push, PR or merge into the default branch unless separately requested and authorized.
 
 ## Report every integration
 
@@ -58,16 +65,16 @@ For a stalled repair of integrated work, retain its integration count and flag a
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5. Reference the plan and included tickets. Add closing references at acceptance in step 8.
+3. Create the integration branch or reuse the verified integration branch on resume. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5. Reference the plan and included tickets. Add closing references at acceptance in step 8.
 
-4. Use **implementer subagents** to implement each ticket, each in its own worktree on its own branch. Each implementer subagent:
+4. Assign each ticket to a worker in its own worktree on its own branch. Use **implementer subagents** where permitted and available. Each worker:
    - starts from the current integration branch tip, preserving existing work and the project's approval rules for destructive git operations;
-   - claims its ticket using the tracker's in-progress convention;
+   - confirms the local coordinator's claim or claims the ticket using the remote tracker's in-progress convention;
    - may adapt the proposed implementation to the code or probe results. Record the change and reason on the affected ticket. Get agreement before changing behavior, scope, promised compatibility or an explicit constraint. Carry forward existing approvals and respect project gates.
    - invokes the "tdd" skill at the ticket's reviewed public boundaries, runs typechecking and single-file tests regularly, and reads `docs/agents/feedback-loops.md` when present for commands and timings;
    - merges the integration branch tip into its own branch before reporting done, with the commit and checks it actually ran. Formal ticket closure waits for final acceptance.
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Record the integration commit against the ticket and immediately report its `integrated/total` progress as above.
+5. Once a worker completes, integrate its work on the integration branch using a **merger subagent** when available and permitted, otherwise integrate it directly. Record the integration commit against the ticket and immediately report its `integrated/total` progress as above.
 
 6. Repeat steps 4 and 5 without waiting for a command per ticket. Apply the stall rules throughout execution. If only skipped tickets remain, report partial progress. If other work cannot advance, report the blocked IDs and the missing prerequisite or dependency cycle. Preserve completed work.
 
@@ -75,7 +82,7 @@ For a stalled repair of integrated work, retain its integration count and flag a
    - Run the final typecheck and full test suite using the project's configured commands.
    - Invoke the "verify" skill against the plan's commitments and forbidden effects, any supplied stories, every ticket's acceptance criteria and associated `test-cases.md`. Carry IDs into the evidence. Send each FAIL back through an implementer invoking "tdd" with a new red test. Keep unresolved FAILs open and report UNVERIFIABLE and by-hand cases to the user.
    - Invoke the "test-audit" skill with the same requirements and tickets. Send its **Next red tests** (mutation survivors, uncovered criteria, or empty claims) through the same repair loop. Keep its **Claims** list visible and unchanged for the user. A disputed business rule needs requirements clarification before repair.
-   - Invoke the "code-review" skill on the integrated result with the original base, active plan and tickets. Its own instructions govern conditional security review. Check each finding against its cited source, fix confirmed findings in an implementer subagent, and merge the fixes. Record evidence when rejecting an unsupported finding. Judgement-call smells are advisory.
+   - Invoke the "code-review" skill on the integrated result with the original base, active plan and tickets. Its own instructions govern conditional security review. Check each finding against its cited source, have a worker fix confirmed findings, and merge the fixes. Record evidence when rejecting an unsupported finding. Judgement-call smells are advisory.
    - After a fix, rerun the affected checks and review the latest integration tip. Apply the same stall rules to repeated repairs. Proceed to acceptance only when no known FAIL, audit repair, or review finding remains unresolved. Preserve explicit approval requirements and report any acceptance decision the user still needs to make.
 
 8. Reconcile evidence by deliverable against the current plan revision. If it changed during execution, recheck affected tickets and evidence before acceptance. Attach the integration commit and **Checks run** record to tickets. Close only accepted work per the tracker. Mark a draft PR ready or close a parent only when its entire stated scope is accepted, including work outside a requested subset. Keep unmet criteria unticked and identify user-approved exclusions. Report the integration branch. Publication and merge follow existing task authorization. A plan becomes historical on full delivery or supersession. A draft PR alone does not establish delivery.

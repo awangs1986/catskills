@@ -14,6 +14,7 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 | Your situation | Next step |
 | --- | --- |
+| A quick local ticket contains the agreed inline plan | `/implement-spec` with that ticket’s actual Markdown path |
 | One active change has approved tickets | `/implement-spec` |
 | Several changes are in flight | `/implement-spec .scratch/search/plan.md` to select the search change |
 | Tickets point to a plan in a custom location | Give the ticket references. The agent follows their source links |
@@ -25,8 +26,8 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 ## Prerequisites
 
 - The plan (file, inline text or ticket reference) or a current spec, with approved tickets and real blocking relationships. No separate spec or parent issue is required for a plan.
-- [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has configured the issue tracker and domain pointers.
-- A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) able to run implementer [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) in isolated worktrees. Parallelism is limited by both the graph and the available workers.
+- [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has configured the tracker. For local work, `/setup-matt-pocock-skills quick` and a Git repository with a base commit suffice for setup.
+- A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that supports Git worktrees. Local tickets can run serially when [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) are unavailable.
 - Project check commands. [setup-feedback-loops](./setup-feedback-loops.md) can wire missing checks; an existing feedback-loop record supplies commands and timings.
 
 ## One integration branch, one quality loop
@@ -42,6 +43,10 @@ After integration, the orchestrator runs typecheck and the full suite, then [ver
 Read the audit's **Claims** list. If a business rule is wrong, clarify the requirement before repairing the implementation. Unverifiable and by-hand cases stay visible. The final **Checks run** record lists actual commands, results, evidence, the integration commit, tracker state, and worktree cleanup.
 
 ## Common questions
+
+**Where is my local ticket updated if the worker cannot see it?**
+
+The coordinator keeps the tracker in the original checkout, gives the worker the necessary source and ticket contents and records the resulting integration commit. Integration unlocks dependent work. The ticket stays open until final acceptance. No Git remote is needed.
 
 **What happens if I just type `/implement-spec` in a new session?**
 

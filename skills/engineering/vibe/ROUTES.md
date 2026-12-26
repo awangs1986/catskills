@@ -30,7 +30,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `research` | kit | A library, API, or external fact needs primary-source investigation |
 | `security-review` | kit | Check exposure before deployment or a security-sensitive change |
 | `setup-feedback-loops` | kit | Typecheck, tests, smoke checks, logs, or browser feedback need wiring |
-| `setup-matt-pocock-skills` | kit | A tracker-dependent flow needs repo-specific issue and doc conventions |
+| `setup-matt-pocock-skills` | kit | Use `quick` for local Markdown and worktrees or full setup for tracker, labels and docs |
 | `takeover` | kit | A fresh session must recover an old record, export, or handoff |
 | `tdd` | kit | Build one concrete behavior or known fix test-first |
 | `teach` | full-map | Learning a topic over time, rather than touring this skill kit |

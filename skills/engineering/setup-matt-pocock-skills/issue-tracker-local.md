@@ -25,9 +25,9 @@ Tickets written by `to-tickets` carry a `Status:` line that moves through three 
 
 - `ready-for-agent`: written, blockers may or may not be done. Check the `Blocked by` line.
 - `in-progress`: `implement-spec` sets this when it starts, so a later session can see what was in flight.
-- `done`: `implement-spec` sets this after committing, and appends the commit sha and its Checks run block under `## Comments`.
+- `done`: after acceptance, record the integration commit and Checks run under `## Comments`.
 
-The **frontier** is every ticket that is `ready-for-agent` and whose `Blocked by` tickets are all `done`. `/vibe` reads these lines to say where you were.
+The **frontier** contains unclaimed `ready-for-agent` tickets whose direct blockers have been integrated on the current integration branch. Record each integration commit under `## Comments` immediately. Integration unlocks dependents before final acceptance. Verify the commits on resume. `/vibe` reads this progress to say where you were.
 
 ## Wayfinding operations
 

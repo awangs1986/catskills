@@ -45,6 +45,8 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 
 Publication and implementation assume [setup-matt-pocock-skills](setup-matt-pocock-skills.md) has configured the tracker. Plans, ticket previews, stories, the Askcat guide, clarifications, PR bodies, retrospectives, and session care are routed before setup checks. Evidence and research skills retain their own prerequisites instead of acquiring a tracker dependency from the router. An explicit command wins over a generic setup suggestion.
 
+For quick local ticket work, the card suggests `/setup-matt-pocock-skills quick` when needed. With a local tracker, it goes straight to ticket drafting or execution of approved work. No first-run interview is needed.
+
 For other requests, a repo with no tracker, feedback-loop record, or glossary gets the first-run card. A missing tracker in an otherwise configured repo routes to setup. Local markdown is the solo default; GitHub works the same way with issues in place of files.
 
 ## Nothing silently falls off the map

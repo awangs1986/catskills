@@ -81,7 +81,9 @@ Four lanes, one setup step, three moves for when a session goes sideways, and op
 
 <p align="center"><sub>Click for full size. The poster is built by <a href="./docs/engineering/poster/build_poster.py"><code>docs/engineering/poster/build_poster.py</code></a> from the handbook, so it stays exact.</sub></p>
 
-**Step 0, once per repo.** `/setup-matt-pocock-skills` decides where issues live (local Markdown for a solo project, GitHub when you want issues and PRs) and where the glossary goes. `/setup-feedback-loops` wires typecheck, lint, tests, smoke test, logs and browser into one command and proves each one goes red. The build and verification steps spend those loops; without them the agent is guessing.
+**Small local task?** Run `/setup-matt-pocock-skills quick` once, then `/to-tickets` with your request. After approving the breakdown, give the returned reference to `/implement-spec`. A single ticket can carry its inline plan. No setup interview or remote service is required.
+
+**Full project setup.** Use `/setup-matt-pocock-skills` for a shared tracker, triage labels and domain docs. Use `/setup-feedback-loops` to configure and prove project checks.
 
 **Lane 1, Build.** If the product experience is unclear, start with `/tell-a-story` even before setup. Confirm your original words in `story.md`. With `/match-story` you can check readiness and choose whether to discuss the technical approach. Reserve Grill for broader design exploration.
 
@@ -155,14 +157,26 @@ This fork is not in the official marketplace. Add it as a marketplace once, then
 
 </details>
 
-### 2. Set up the repo, once
+### 2. Choose a setup path
+
+**Quick local workflow**
+
+```text
+/setup-matt-pocock-skills quick
+/to-tickets <agreed task or plan>
+/implement-spec <approved ticket or plan path>
+```
+
+Setup creates just `docs/agents/issue-tracker.md` when needed. Each approved ticket gets a file under `.scratch/<change>/issues/` by default. Execution needs a Git base commit and uses an isolated worktree per active ticket. The original checkout holds the progress records. If approved tickets already exist, skip drafting.
+
+**Full setup**
 
 ```
 /setup-matt-pocock-skills
 /setup-feedback-loops
 ```
 
-The first asks three questions (issue tracker, triage labels, where docs go) and writes an `## Agent skills` block into your `CLAUDE.md` or `AGENTS.md`. The second wires and proves your feedback loops. Both take a few minutes and you do not do them again.
+The first command reviews tracker and documentation choices before updating project instructions. The second configures the feedback loops.
 
 ### 3. Type `/vibe`
 
@@ -233,7 +247,7 @@ Also changed across the whole repo:
 - **Every skill speaks gently and naturally.** A patient, attentive secretary-like manner, with the literal `喵！` at conversational paragraph boundaries. Commands, quotations, tables, and technical artifacts stay exact; evidence and confirmation gates stay strict. The rule travels with each skill and is written into setup output; the [shared conversation policy](./.agents/conversation-style.md) and automated checks prevent drift.
 - **Routing and onboarding are checked for omissions.** `/vibe` accounts for every promoted skill and handles stories, guides, and session care before setup; `/askcat` deduplicates actual files and validates cards and picker targets instead of trusting an old count or list.
 - **Every skill is host-neutral.** No Claude-only tool names anywhere. Skills say *Invoke the "X" skill*, which is the Skill tool in Claude Code, a skill reference in Codex, and "read that SKILL.md" in Pi or anything else (see [`.agents/invocation.md`](./.agents/invocation.md)).
-- **Skills are written in English; the agent answers in your language.** No skill hard-codes an output language. `setup-matt-pocock-skills` writes a Language rule into your `CLAUDE.md` / `AGENTS.md`: reply in the language the user writes in, keep names, commands and paths unchanged.
+- **Skills are written in English; the agent answers in your language.** No skill hard-codes an output language. Full `setup-matt-pocock-skills` setup writes a Language rule into your `CLAUDE.md` / `AGENTS.md`: reply in the language the user writes in, keep names, commands and paths unchanged.
 - **The handbook and the poster.** [`WORKFLOW.md`](./skills/engineering/vibe/WORKFLOW.md) is the long form: the kit, the four lanes, the context rules, git in this workflow, what to do when the project gets big, and two sessions walked end to end. The poster above is the same thing on one page.
 
 ## Credits and license
@@ -264,7 +278,7 @@ Skills I use daily for code work.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** configures the tracker, labels and domain docs before publishing tickets.
+- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** offers `quick` for local Markdown tickets and Git worktrees, or full tracker, label and domain setup.
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
 - **[to-plan](./skills/engineering/to-plan/SKILL.md)** records the product and technical design that govern the change. The active revision guides ticket creation, implementation and acceptance.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.

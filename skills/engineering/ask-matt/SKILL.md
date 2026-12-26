@@ -111,9 +111,11 @@ Off the main flow entirely.
 
 ## Precondition
 
-**`/setup-matt-pocock-skills`**: run before your first tracker-dependent engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+For quick local work, recommend **`/setup-matt-pocock-skills quick`** once. A single tracker file supports Markdown tickets and isolated Git worktrees. Skip label, domain and feedback setup questions. Next suggest `/to-tickets` with the agreed change, or `/implement-spec` for already approved work. A single quick ticket can carry the inline plan.
 
-**`/setup-feedback-loops`**: run right after it, once per repo and again when the stack changes. It wires the typecheck, lint, test runner, formatter, smoke test, dev logs, browser and pre-commit guardrail that `/tdd`, `/implement-spec`, `/verify` and `/diagnosing-bugs` all spend, proves each one goes red, and records the commands in `docs/agents/feedback-loops.md`. Without it every one of those skills is guessing at how to check its own work.
+For shared trackers, custom workflows, triage or domain docs use **`/setup-matt-pocock-skills`** interactively.
+
+For full setup, follow with **`/setup-feedback-loops`** once per repo and again when the stack changes. It wires the typecheck, lint, test runner, formatter, smoke test, dev logs, browser and pre-commit guardrail that `/tdd`, `/implement-spec`, `/verify` and `/diagnosing-bugs` all spend, proves each one goes red, and records the commands in `docs/agents/feedback-loops.md`. Without it every one of those skills is guessing at how to check its own work.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Break the agreement into independently verifiable tickets. You own the technical review. The user's only routine decision is whether the proposed ticket size works for publication.
 
-Use the configured tracker and triage labels for publication. If missing, prepare the proposal and tell the user to run `/setup-matt-pocock-skills` before publication. A preview needs no setup.
+A preview needs no setup. Before publication read the project's tracker instructions, normally `docs/agents/issue-tracker.md`. If absent, prepare the proposal and recommend `/setup-matt-pocock-skills quick` for small local work or full setup for shared trackers. Local Markdown tickets use the tracker's status values directly. No separate triage labels, domain docs or feedback-loop setup are needed.
 
 ## Process
 
@@ -95,10 +95,12 @@ Publish only the approved breakdown or approved corrections. Run the review in s
 
 For each ticket, cite the plan location, revision when supplied, change and relevant section or IDs. Include the substance of every applicable shared rule and its local check. For inline plans carry the necessary context into each ticket and identify the discussion. Include the user's exact short qualifier or a precise source anchor when easy to misread. Keep the ticket usable without the chat. Record why each direct blocker is necessary. Include the applicable design steps, trade-offs, direct prerequisites and evidence. Keep adjustable implementation details separate from acceptance.
 
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. Number a new set from `01` in dependency order (blockers first). On repair use unused numbers for additions. Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking / sub-issue relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+For a quick local tracker (`<!-- cat-skills:quick-local -->`), a settled conversation can supply an inline plan for **one self-contained ticket**. Use this only if no existing plan or spec governs and the agreed outcome, scope, constraints and evidence are clear. Keep the normal size and publication decision. On approval include a short `## Inline plan` in that ticket with the agreed source words, binding IDs, selected approach, observable checks and a record of the actual approval and its scope. Use the ticket's own path and section as its reference. Never manufacture approval, shrink the task to fit one ticket or overwrite a missing named source. Preserve the full plan for broader work.
 
-Read back the saved files or issues. Compare their criteria, source references, blockers and test boundaries with the reviewed breakdown. Return the mapping with real ticket references and identify anything missing or unverified. On partial publication, retain existing references and reconcile only the gaps before claiming completion. When ready, give the human `/implement-spec <plan reference>` and the ticket location or issue IDs. For an inline plan keep the same thread or supply the original plan with the tickets.
+- **Local files** → respect a configured custom path. By default write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. Number a new set from `01` in dependency order (blockers first). On repair use unused numbers for additions. Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below.
+- **A remote issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking / sub-issue relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+
+Read back the saved files or issues. Compare their criteria, source references, blockers and test boundaries with the reviewed breakdown. Return the mapping with real ticket references and identify anything missing or unverified. On partial publication, retain existing references and reconcile only the gaps before claiming completion. When ready, give the human `/implement-spec <plan reference>` and the ticket location or issue IDs. For a self-contained quick ticket use `/implement-spec <actual ticket path>`. For other inline plans keep the same thread or supply the original plan with the tickets.
 
 Do NOT close or modify any parent issue.
 

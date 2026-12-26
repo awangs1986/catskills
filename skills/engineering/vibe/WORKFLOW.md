@@ -51,7 +51,11 @@ flowchart LR
 
 ## Setup, once per repo
 
-Before building or publishing work in a new repo, run `/setup-matt-pocock-skills`. Storytelling with `/tell-a-story` can happen before this setup. Three answers:
+For a small local change, type `/setup-matt-pocock-skills quick` once. It creates only `docs/agents/issue-tracker.md` and skips the questionnaire. A compatible existing tracker stays in place. A conflicting tracker needs a decision before switching.
+
+Use `/to-tickets` with the agreed change or existing plan. After approving ticket size and publication, use `/implement-spec` with the returned reference. One self-contained ticket can include the agreed inline plan. Already approved work can go straight to execution. Git needs a base commit before the first ticket worktree. The coordinator keeps local Markdown up to date across worktrees. No remote issue or PR is needed.
+
+For the full setup, run `/setup-matt-pocock-skills`. Storytelling, planning and previews can happen before setup.
 
 | Question | Solo default | Switch when |
 | --- | --- | --- |
@@ -61,7 +65,7 @@ Before building or publishing work in a new repo, run `/setup-matt-pocock-skills
 
 It writes `docs/agents/*.md` and an `## Agent skills` block into your `CLAUDE.md` / `AGENTS.md`. The tracker-dependent engineering steps below read those files, so configure them before publishing or implementing work. Product stories and local product drafts do not need them.
 
-Then, in the same sitting:
+For the full workflow, follow with:
 
 ```
 /setup-feedback-loops
@@ -117,7 +121,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | Skill | One line |
 | --- | --- |
 | `/vibe` | The dispatcher: picks the lane, sizes the work, names the next command |
-| `/setup-matt-pocock-skills` | Once per repo: tracker, labels, domain docs |
+| `/setup-matt-pocock-skills` | Use `quick` for local Markdown tickets and worktrees, or configure a tracker, labels and domain docs interactively |
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
 | `/match-story` | Check the product journey, feasibility and proof. Offer one optional technical round and check any route against the story |
@@ -451,7 +455,8 @@ Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-plan`
 | --- | --- |
 | Not think about any of this, or remember where I was | `/vibe` |
 | Try the whole workflow once on a small project | `/vibe` in a fresh repo; it hands back the *First run* sequence and checks each step with you |
-| Set up a new repo | `/setup-matt-pocock-skills`, then `/setup-feedback-loops` |
+| Start small with local tickets | `/setup-matt-pocock-skills quick` |
+| Set up a new repo with the full workflow | `/setup-matt-pocock-skills`, then `/setup-feedback-loops` |
 | Describe the product I want | `/tell-a-story`: you tell, the agent asks about gaps and saves the approved original story |
 | Build something small | Just say it (add "test first") |
 | Build something with an existing story and open questions | `/match-story` → `/to-plan` → `/to-tickets` → `/implement-spec` |

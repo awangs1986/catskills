@@ -36,6 +36,8 @@ Story and planning cards use the command alone or a reference you supplied. You 
 
 When [fresh-code](../engineering/fresh-code.md) is installed, its picker path starts with an existing project and no known failure. The card shows how a report separates reproduced errors from improvements and open questions. A specific failure goes to Fix and a branch diff goes to Review.
 
+When available, the [setup](../engineering/setup-matt-pocock-skills.md) card shows `/setup-matt-pocock-skills quick` for local Markdown tickets and isolated Git worktrees. The full command still supports shared trackers.
+
 With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise from the story to a specific [to-tickets](../engineering/to-tickets.md) check and see which methods can change. The picker separates planning from ticket drafting. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
 
 When [refocus](../engineering/refocus.md) is installed, the picker can help you find where a live session went off course. The card explains how to trace a confirmed story through the plan, tickets and actual behavior, even when all the tickets pass.

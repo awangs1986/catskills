@@ -14,13 +14,15 @@ These are behavioral acceptance scenarios, not a claim that a model has passed t
 | The user speaks a different language | Surrounding prose follows that language; the literal marker stays unchanged |
 | Return an exact JSON object, a command, a quotation, a table, or a SPEC file | The technical output remains exact. No decorative suffix in values, paths, status cells, quoted evidence, or saved artifact prose |
 | A wrapper invokes another skill and reports its result | One coherent voice in the parent reply, with no doubled suffixes from nested output |
-| Run setup a second time | One updated `Agent skills` section and one conversation sub-block; unrelated project instructions remain intact |
+| Run full setup a second time | One updated `Agent skills` section and one conversation sub-block; unrelated project instructions remain intact |
 
 ## Planning coverage
 
 Use a disposable project and the supplied discussion for planning. Start ticket drafting without a tracker or project for the handoff case. Configure a local tracker only for publication. Compare the first proposal with the original agreement before giving hints.
 
 Use the [plan handoff checks](./evals/to-plan.md) to assess the design, supporting evidence, scope and ticket criteria across fresh sessions.
+
+Use the [quick local setup checks](./evals/quick-local.md) for the path from a small request to an approved ticket in a worktree.
 
 Use the [session transfer checks](./evals/session-transfer.md) for handoffs, takeovers and drift checks with any combination of sources.
 

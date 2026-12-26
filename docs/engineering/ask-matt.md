@@ -24,7 +24,7 @@ You invoke this by typing `/ask-matt`; the agent won't reach for it on its own.
 
 The router names skills; it does not install them. Everything it points at has to be installed for the recommendation to be actionable, and it only knows the promoted skills in this repo.
 
-Planning and ticket previews work before setup. Configure a tracker through [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) before triage, publication or execution. PR writing and session retrospectives can run independently.
+Planning and ticket previews work before setup. For small local tasks, `/setup-matt-pocock-skills quick` sets up Markdown tickets for execution in Git worktrees. Configure a tracker through [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) before triage, publication or execution. PR writing and session retrospectives can run independently.
 
 ## Flows, not skills
 
