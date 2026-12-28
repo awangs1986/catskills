@@ -19,6 +19,7 @@ You invoke this by typing `/to-plan`. The agent won't reach for it on its own.
 | The team can describe success and wants a technical approach | `/to-plan` in the discussion or with a reference to it |
 | You selected findings from [fresh-code](./fresh-code.md) | `/to-plan <report path> <selected IDs>` keeps the selected IDs and checks the evidence against current code |
 | People disagree about a result or a counterexample | [grill-with-docs](./grill-with-docs.md) to settle that question |
+| You changed one part of an existing feature | `/to-plan` with the current plan and your correction. The revision identifies the affected design, tickets and checks |
 | A current plan already covers the outcomes | [to-tickets](./to-tickets.md) with that plan |
 | The project explicitly requires a published [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](./to-spec.md) remains available |
 
@@ -33,6 +34,7 @@ Supply the original discussion or decision sources. With repository access, the 
 | Scope and revision | Which agreement and code baseline govern, what changed and which tickets need reconciliation |
 | Product design | Who uses the result, how their journey unfolds, what changes, which interactions matter and what they can observe at the end |
 | Technical design | Proven implementations and relevant alternatives, module boundaries, interfaces, data and control flow, state ownership, constraints, failure handling, trade-offs, dependencies and fallback |
+| Change impact | Where to start, which modules need edits, which callers need checking and which existing results should still hold |
 | Acceptance | Which outcomes and prohibitions are binding, why each one is justified, and how to prove it on every affected path |
 | Ticket guidance | The first independently demonstrable work, required outputs, safe parallelism, integration checks and blocked scope |
 
@@ -42,7 +44,7 @@ The agent checks the agreement in both directions. Each promise must have a home
 
 For significant new work, the agent compares the repository's existing implementations with relevant mature open-source frameworks, libraries and reference projects. It checks upstream source, compatibility, maintenance and license obligations before recommending direct reuse, an API integration or a reference implementation. The plan gives a specific version, source and integration rationale where relevant. Custom code remains a valid choice when the alternatives do not fit or would cost more to maintain.
 
-The architecture should satisfy the story without brittle one-off shortcuts. Prefer cohesive modules, small contracts, clear ownership of state and well-chosen seams that make future changes local. Keep the design as simple as the work permits; do not introduce dependencies, speculative abstractions or unrequested functionality just to appear future-proof. These are engineering choices, not extra user requirements.
+The design keeps related behavior together and makes shared contracts explicit. A new agent can start at the relevant entry point, follow the state and see why another caller might be affected. For a small change with one known owner and no shared impact, the plan can fit in four short lines after the title. The plan also explains when an edit really must cross module boundaries.
 
 ## How much freedom does an implementer have?
 
@@ -56,6 +58,14 @@ The architecture should satisfy the story without brittle one-off shortcuts. Pre
 The plan quotes your approval when you specify where to test. It keeps suggested checks and their sources separate. Confirming the story alone leaves the agent free to select appropriate tests within project rules.
 
 ## Common questions
+
+**What if I change just one behavior in a later conversation?**
+
+Give the new agent your current plan and the change. The revised plan keeps existing requirement IDs, records the reason for the change and identifies affected tickets and checks. It separates the modules likely to need edits from callers that only need a regression check. Already accepted work stays visible. The agent flags old evidence that no longer proves the current result.
+
+**Does every module need a ticket?**
+
+No. Tickets follow observable outcomes. A suggested file or module helps the next agent find the work. It becomes mandatory only when an explicit decision or project rule requires it.
 
 **What should I send to an agent that has never seen the project?**
 
@@ -99,6 +109,7 @@ Each independently promised outcome gets its own checks. Any agreed interaction 
 - Each section and the shared rules it names explain how to accept that deliverable. Each shared restriction has a check on every affected path.
 - You can trace each binding outcome back to an agreement and forward to ticket criteria.
 - A consequential dependency or reuse choice has a credible source and trade-off, and the proposed structure can accommodate likely related changes without broad unrelated edits.
+- A follow-up change leaves unrelated decisions intact. A fresh agent can identify the expected edit, name a shared contract at risk and explain how to check it where relevant.
 - An earlier release's temporary restriction stays in its historical context.
 - Planning produces one document. You still approve the breakdown before tickets are published.
 

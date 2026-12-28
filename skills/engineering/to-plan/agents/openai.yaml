@@ -1,5 +1,5 @@
 interface:
   display_name: "To Plan"
-  short_description: "Unify product design, technical decisions and ticket guidance"
+  short_description: "Plan modular changes, regression checks and ticket scope"
 policy:
   allow_implicit_invocation: false

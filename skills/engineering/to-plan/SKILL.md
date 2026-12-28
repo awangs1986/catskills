@@ -1,6 +1,6 @@
 ---
 name: to-plan
-description: "Write the authoritative plan for this change. Align the product and technical design with the agreement and give a fresh agent everything needed to draft verifiable tickets."
+description: "Write or revise the authoritative development plan. Connect the agreed experience to module boundaries, regression checks and ticket guidance a fresh agent can use."
 disable-model-invocation: true
 ---
 
@@ -20,7 +20,7 @@ Use the current agreement and applicable rules to resolve conflicts. Correct an 
 
 ## 2. Preserve meaning before designing
 
-Before choosing a route, map every source entry to the outcome, constraint or gap it actually establishes. Give each independently checkable promise, prohibition, binding decision and gap a stable ID. Reuse source IDs where possible. Split compound entries into linked parts. Preserve who, when, where, exceptions, limits and duration. A correction replaces only its target. A later omission never cancels a promise.
+Before choosing a route, map every source entry to the outcome, constraint or gap it actually establishes. Give each independently checkable promise, prohibition, binding decision and gap a stable ID. On revision, **keep each existing requirement ID when its terms change**. The correcting message is the new source for that ID. Keep source, requirement and ticket IDs distinct wherever those roles already exist. Assign a new requirement ID only to a new obligation. Record a removed ID as retired with its reason. Never reuse it. Split compound entries into linked parts. Preserve who, when, where, exceptions, limits and duration. A correction replaces only its target. A later omission never cancels a promise.
 
 Keep the following distinctions visible in the plan. Use the project's language. Write each fact once, beside the work it governs or in Shared with links to affected IDs.
 
@@ -49,7 +49,7 @@ An open, postponed or excluded capability is **never by itself a prohibition**. 
 
 Trace the entire experience from the actor's starting situation through each action, system response, state change and handoff to the final observable result. Account for relevant alternatives, interruptions, failure and recovery, permissions, continuity and constraints. Place each promise at the interface where it was made. Do not infer behavior at another interface. Describe the integrated result as well as each independent outcome.
 
-Inspect accessible instructions, glossary, ADRs, actual callers, code, existing checks and test commands. Identify current behavior, relevant locations, gaps, prior guarantees and conflicts with historical tests. Unavailable code means the baseline is unknown. Claim an empty project only with evidence. Distinguish proposed locations from observed facts.
+Inspect accessible instructions, glossary, ADRs, actual callers, code, existing checks and test commands. Identify current behavior, relevant locations, gaps, prior guarantees and conflicts with historical tests. Distinguish observed facts from proposals. When code is unavailable, keep the baseline unknown. An empty workspace does not establish an empty product. Treat unverified adjacent features and coupling as hypotheses only. Describe the smallest lookup that would settle each consequential uncertainty. Leave assumptions out of agreed behavior, ticket scope and acceptance.
 
 ### Prefer proven implementations over reinventing them
 
@@ -57,29 +57,39 @@ For substantial new capabilities or consequential technical decisions, investiga
 
 Prefer an established supported API, library or framework when it fits. Reuse a compatible implementation with its required notices, or cite a proven project as a design reference when direct reuse is unsuitable. Explain why the chosen route is better than material alternatives, including a small in-repo implementation if appropriate. Do not add a dependency merely to satisfy this preference. For selected external work, record the upstream URL, relevant version or commit, applicable license, the specific API/module or reference path, intended mode of reuse and known integration constraints. Separate verified facts from assumptions. If verification is unavailable, name the gap and a targeted probe; never invent a library capability, license or tested integration. Do not require unrelated research for a trivial change or install dependencies or copy code as part of planning.
 
-### Design for maintainability and evolution
+### Design for the next iteration
 
-Choose a buildable architecture that satisfies the whole story and remains understandable and changeable. Do not choose a brittle shortcut solely because it makes the current visible story or tests pass. Prefer cohesive, loosely coupled modules with clear responsibilities, small stable interfaces, explicit state and data ownership, controlled dependency direction, and testable seams. Preserve existing effective boundaries; isolate platform or third-party differences where that makes them easier to change, test or replace. Consider failure handling, compatibility, migration and rollout where relevant. Identify which likely future changes would affect which modules, how the design contains their impact, and how it prevents duplicated logic or unnecessary cross-module changes.
+Plan for a different agent to change one behavior in a later conversation. Group logic that changes together under a clear owner. Separate independently changing responsibilities behind small stable interfaces. Keep state ownership and dependency direction explicit. Prefer designs that let a follow-up edit stay local, avoid duplicated rules and reduce how much unrelated code the next agent must read. Compare that benefit with complexity, performance, delivery risk and maintenance cost.
 
-Keep the design proportional to the change. Plan only the seams and flexibility justified by current requirements, known constraints or plausibly related iteration; do not implement hypothetical features, speculative abstractions, or a wholesale rewrite in the name of future-proofing. A small direct change with a good existing boundary is valid. Trade off complexity, delivery risk, performance and long-term maintenance explicitly where they matter. Document the chosen architecture, responsibilities, interfaces and contracts, data and control flow, assumptions, probes, fallbacks and the reasons behind significant decisions. Include enough detail for another agent to implement the design without rediscovering major decisions.
+For each distinct area of change, group related requirement IDs and give the next agent a short route through the code:
 
-These are engineering design preferences, not new product behavior or unconditional binding methods. Keep the selected dependencies, module layout and other delegated choices adjustable unless the user's words or applicable project rules require them. Assess their suitability with design verification rather than adding unsupported acceptance criteria. Keep a small change concise. Never truncate a material design decision to meet a length target.
+- **Start here.** Identify the entry point, the module that owns the behavior or state, and the relevant test. Give verified paths or symbols and explain what each contributes. Label proposed locations. If the code is unavailable, give a targeted lookup and say what would confirm the owner.
+- **Change and preserve.** State what changes locally. Name the relevant existing result to protect and cite its source. Preserve the behavior without freezing its implementation. Trace shared contracts to affected callers, state readers and writers. Separate expected edits from consumers that only need checking. Explain unavoidable cross-module changes, including compatibility, migration, failure handling and rollout where relevant.
+- **Check both sides.** Pair the changed result with a focused check. For each relevant regression risk, cite the agreed outcome or observed baseline and a check that would expose breakage. Include integration checks for changed contracts. Put an unknown baseline in a conditional probe with a way to establish it.
+
+Keep this proportional. For a small edit inside a sound existing boundary, combine the owner, edit, check and ticket guidance in one line. Avoid brittle shortcuts, speculative features, unnecessary layers, blanket rewrites and repository inventories. Describe the essential contract and data flow in the plan so a fresh agent can reason without the old chat. Describe likely edits and check-only areas as expectations. Only a binding source can forbid touching a file, require a particular diff or mandate a specific implementation.
+
+Module layout, dependencies, likely follow-ups and agent-selected checks remain design guidance unless independently required by the agreement or project rules. Keep them out of binding acceptance. Never truncate a material decision to meet a length target.
 
 ## 4. Produce the execution plan
 
 Use the project's document language, otherwise the user's. Every plan, including an inline preview, needs its own revision distinct from the story revision. Start at `r1` unless the project uses another convention. Advance the revision on a material change. Keep status, ready IDs and blockers explicit.
 
-Adapt headings and omit empty optional fields. Repeat the deliverable section for each independent product or interaction. Use Shared only for facts that apply across sections. Put the scope and binding requirements before implementation details. Write each acceptance check once and refer to its ID elsewhere.
+Write each fact once. Use the smallest format that preserves all material decisions.
+
+**One small change with a known owner and no shared impact:** skip the full template. Use a title and four short lines for revision and readiness, sourced requirement IDs with the observable change and preserved result, the local edit and its owner, and verification with ticket guidance. Combine related facts. Include the source of any required test boundary. Proceed to the audit.
+
+**Other changes:** adapt the template below and omit empty fields. When only the request is available, scope binding checks to the stated inputs, actions and results. A check must still make sense if a hypothetical neighboring feature is absent. Put unverified interactions only in conditional probes. Repeat the deliverable section for each independent product or interaction. Use Shared only for facts that apply across sections. Put the scope and binding requirements before implementation details. Write each acceptance check once and refer to its ID elsewhere.
 
 ```md
 # <change>
 Plan revision: <r1 or next revision> | Scope: <change, base and observed state>
 Status: <active, partial or draft> | Ready: <IDs> | Blocked: <IDs and reason> | Expires: <delivery or supersession>
-Supersedes: <prior revision and affected IDs if any>
+Supersedes: <prior revision | existing requirement ID | before → after and source of correction | affected tickets and evidence, if applicable>
 Sources: <confirmed story reference and revision when present, decisions, rules and pending changes>
 Product design: <agreed purpose, people, end-to-end journey, interactions and success>
 Technical design: <binding decision IDs, then adjustable route, responsibilities, interfaces, data ownership and flow, trade-offs>
-Reuse and architecture rationale: <relevant researched alternatives, selected source/version/license/use, module boundaries, likely change impact, verification and fallback; omit inapplicable fields>
+Reuse and architecture rationale: <relevant researched alternatives, selected source/version/license/use and reasons for key boundaries; omit inapplicable fields>
 User-confirmed test boundaries: <none recorded unless each has the user's exact approval, source and boundary>
 Proposed verification: <supplied ideas and agent-selected methods, attributed separately>
 
@@ -92,10 +102,11 @@ Agreed behavior: <actor, starting state, actions, observable responses, outcomes
 Current code: <existing behavior, locations, tests, gaps and evidence limits>
 
 ### Binding requirements
-- <ID, Commitment / Forbidden effect / Binding decision> | <source and decisive text> | <minimal acceptance check, condition and action → required result or absence>
+- <stable requirement ID, Commitment / Forbidden effect / Binding decision> | <source ID and decisive text> | <minimal acceptance check, condition and action → required result or absence>
 
 ### Design within those requirements
 <by ID, selected approach, components, contracts, state transitions, errors and compatibility>
+Change impact: <IDs | entry point and owner | expected edits and why | callers or contracts to check | behavior to preserve and regression evidence>
 Adjustable: <preferences, delegated decisions and proposed details, why selected and what can vary>
 Dependencies: <ID needs another ID's specific output, or independent>
 Verification methods: <by ID, origin, boundary, setup, command and working directory or manual steps, failure signal and evidence to collect>
@@ -111,7 +122,7 @@ Fallback: <uncertain assumption, first probe, alternative and rollback when rele
 
 Keep essential facts in the file. A link cannot substitute for an obligation. Specify independent proof for every independently promised capability. Define a shared rule once and attach its ID and a local check on each affected path. Verification describes how to collect evidence. Distinguish proposed checks from results already observed.
 
-Guide `/to-tickets` to the first viable end-to-end slice, remaining outcomes, agreed integrations and safe parallel work. Each ready line cites only binding IDs for acceptance. Optional checks and adjustable designs cannot create a new deliverable. Distinguish suggested order from true dependencies. A prerequisite must supply a named output. Leave ticket count and granularity to the ticket writer. Keep blocked and deferred work visible outside ready acceptance criteria.
+Guide `/to-tickets` to the first viable end-to-end slice, remaining outcomes, agreed integrations and safe parallel work. Link each slice by ID to its change impact and checks. Identify existing tickets to update or keep accepted. Carry regression checks alongside the work that could cause the regression. Rechecking accepted behavior alone creates no new development scope. Module boundaries alone create neither tickets nor blockers. Each ready line cites only binding IDs for acceptance. Optional checks and adjustable designs cannot create a new deliverable. Distinguish suggested order from true dependencies. A prerequisite must supply a named output. Leave ticket count and granularity to the ticket writer. Keep blocked and deferred work visible outside ready acceptance criteria.
 
 ## 5. Audit and maintain the handoff
 
@@ -119,13 +130,14 @@ Privately check and repair the plan before returning it.
 
 1. **Coverage.** From the original agreement, locate every product, journey, interaction, correction, exception, shared rule, exclusion and approval. Follow each to a design section and a check or a named non-ready disposition.
 2. **Authority.** Trace every mandatory detail, prohibition, test boundary and pass/fail threshold back to its specific evidence. Move unsupported restrictions, assumed error responses and proposed tests out of acceptance. Keep useful choices in the design with their actual status. Remove any approval attribution lacking the relevant words.
-3. **Meaning.** Check qualifiers and each affected path. A compliant alternative must pass. A plausible violation must fail. Check that the same unresolved decision has not been silently settled elsewhere. Verify quotes against the original text.
+3. **Meaning.** Verify that each authority quote is an exact passage, without omissions or invented wording. Check qualifiers and each affected path. Trace changed IDs back to their previous definitions. Remove assumptions from acceptance, including requirements inferred from missing code. For a behavior guarantee, verify the public result. A diff review can support the check but cannot replace it. A compliant alternative must pass. A plausible violation must fail. Check that the same unresolved decision has not been silently settled elsewhere. Verify quotes against the original text.
 4. **Engineering quality.** Check that consequential reuse decisions have trustworthy evidence and a clear reason to adopt, adapt, reference or build. Check that the design's boundaries and contracts support the whole journey without brittle shortcuts or speculative complexity. If an alternative meets the agreement with a simpler, more maintainable design, prefer it. Keep delegated design choices and their checks separate from binding acceptance.
-5. **Plan alone.** Set the conversation aside. Recover the build path, product behavior, design, dependencies and acceptance checks from this file. Reconstruct the ticket coverage by ID, including independent outcomes and their integration. Repair omissions without inventing requirements.
+5. **Plan alone.** Set the conversation aside. Recover the build path, product behavior, design, dependencies and acceptance checks from this file. Reconstruct the ticket coverage by ID, including independent outcomes and their integration.
+6. **Next iteration.** Privately trace a plausible change to one agreed behavior. Can a fresh agent locate its owner, explain which contracts could be affected and select focused checks without rediscovering the whole system? Repair gaps or reconsider unnecessary coupling. Use the exercise only to improve the design. Do not schedule the hypothetical change.
 
 Set status against the full requested scope before filtering for tickets. Any unresolved promised outcome or interaction with other work ready means **partial**, even when explicitly omitted from this round of ticketing. Use **draft** when none can proceed and **active** when all current scope is actionable. Separately agreed future work does not block this release. Recommend `/to-tickets <plan reference>` only for ready scope. The user starts that command. Authority over design grants no permission to publish or build.
 
-On revision, preserve IDs, record what changed and why, and identify affected tickets and checks to reconcile. Keep older releases and unrelated work intact. Delivery or supersession makes a plan historical. New product decisions require corresponding plan updates before affected tickets can govern work.
+On revision, reread the prior plan and the latest decisions. Preserve stable IDs and the full current agreement. Update the affected sections in place so the new revision stands alone. Record the previous and new behavior, reason, affected modules, tickets and checks by ID. Identify which accepted behavior remains valid, which evidence needs refreshing and why. Recheck affected consumers of shared contracts even when their files stay unchanged. Leave unrelated work intact. Delivery or supersession makes a plan historical. New product decisions require corresponding plan updates before affected tickets can govern work.
 
 Use the requested path, project convention or `.scratch/<change>/plan.md`, in that order. Read existing content first. For a saved plan, report the path, revision and readiness. For a preview or read-only workspace, return only the Markdown plan without conversational text or closing marker.
 

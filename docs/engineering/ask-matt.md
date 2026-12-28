@@ -38,6 +38,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 
 | Prepared work or session | Route boundary |
 | --- | --- |
+| A later decision changes one part of the design | [to-plan](./to-plan.md) with the active plan and the new decision. Check affected modules and earlier acceptance evidence before revising tickets |
 | The plan omits a deliverable or conflicts with the confirmed story | [to-plan](./to-plan.md) with the original decisions. Restore the affected IDs and reconcile their design, checks and ticket guidance |
 | The project needs a separate specification | [to-spec](./to-spec.md) |
 | A commitment has no ticket acceptance check | [to-tickets](./to-tickets.md) with the plan and existing tickets to review the gap |
