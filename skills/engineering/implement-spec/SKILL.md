@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: "Run approved tickets from a plan or spec, report progress after each integration, handle stalled dependencies, then verify, audit and review the result."
+description: "Run approved tickets from a plan or spec, check architecture before integration, report progress, handle stalls and verify the complete result."
 disable-model-invocation: true
 ---
 
@@ -26,7 +26,7 @@ Implement the current change on a single **integration branch**. Apply the steps
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Give workers the current plan reference, relevant IDs, tickets, research notes and previous commits. If an inline or uncommitted plan is unavailable in a worktree, pass the relevant original sections and shared constraints directly.
+Give workers the current plan reference, relevant IDs, tickets, research notes and previous commits. Include applicable project decisions, exceptions and diagram references, even for an inline plan or older spec. If an uncommitted source is unavailable in a worktree, pass the relevant original sections and shared constraints directly.
 
 Use background implementer subagents for independent tickets when available and authorized.
 
@@ -55,6 +55,12 @@ Use the plan, code and ticket graph to identify unfinished work that directly or
 
 For a stalled repair of integrated work, retain its integration count and flag acceptance as pending. A shared failure that cannot be isolated pauses the run. If any ticket remains skipped or blocked, finish with a **partial** report. Run feasible checks on integrated work after independent work drains, mark outstanding checks and reasons, and leave final acceptance, PR readiness and closure pending.
 
+## Check the affected paths before integration
+
+For each ticket or repair that adds or changes an operation governed by a binding architecture decision, check the candidate **after syncing the current integration tip and before merging**. Match by operation even if the owner is unchanged. Use a focused check or trace each affected entry point to the effect and back to the decision that controls it. Look for copied rules and paths that call the owner but ignore its result. Record the decision, path, candidate and evidence on the ticket. Recheck affected paths if the tip or candidate changes.
+
+Repair confirmed bypasses before merging. Investigate missing evidence and hold the affected work if conformance remains unknown. Existing drift sets no precedent. Honor exceptions only within their scope. For a genuine conflict follow the project's approval rules and continue independent work subject to the stall rules. An equivalent route that preserves the decision can proceed. Local edits outside a governed operation need no extra review.
+
 ## Steps
 
 1. Read the current plan and associated tickets before dispatch. Check the change, expiry and base against the actual code. Treat completed or superseded plans as history. Surface conflicts with older tests and preserve continuing guarantees. Compare each in-scope commitment, including forbidden effects on each affected path, technical contracts and failure cases, with an actual ticket acceptance criterion or evidence it is already satisfied. Match by meaning even without IDs. Check each product independently and the agreed integration.
@@ -74,7 +80,7 @@ For a stalled repair of integrated work, retain its integration count and flag a
    - invokes the "tdd" skill at the ticket's reviewed public boundaries, runs typechecking and single-file tests regularly, and reads `docs/agents/feedback-loops.md` when present for commands and timings;
    - merges the integration branch tip into its own branch before reporting done, with the commit and checks it actually ran. Formal ticket closure waits for final acceptance.
 
-5. Once a worker completes, integrate its work on the integration branch using a **merger subagent** when available and permitted, otherwise integrate it directly. Record the integration commit against the ticket and immediately report its `integrated/total` progress as above.
+5. Apply the path check above before integrating the candidate. For authorized architecture updates, keep the agreed diagram and decision pointers current without rewriting the history of the decision. Integrate using a **merger subagent** when available and permitted, otherwise integrate directly. Record the integration commit against the ticket and immediately report its first integration as `integrated/total`. Repairs do not advance the count.
 
 6. Repeat steps 4 and 5 without waiting for a command per ticket. Apply the stall rules throughout execution. If only skipped tickets remain, report partial progress. If other work cannot advance, report the blocked IDs and the missing prerequisite or dependency cycle. Preserve completed work.
 
@@ -82,7 +88,7 @@ For a stalled repair of integrated work, retain its integration count and flag a
    - Run the final typecheck and full test suite using the project's configured commands.
    - Invoke the "verify" skill against the plan's commitments and forbidden effects, any supplied stories, every ticket's acceptance criteria and associated `test-cases.md`. Carry IDs into the evidence. Send each FAIL back through an implementer invoking "tdd" with a new red test. Keep unresolved FAILs open and report UNVERIFIABLE and by-hand cases to the user.
    - Invoke the "test-audit" skill with the same requirements and tickets. Send its **Next red tests** (mutation survivors, uncovered criteria, or empty claims) through the same repair loop. Keep its **Claims** list visible and unchanged for the user. A disputed business rule needs requirements clarification before repair.
-   - Invoke the "code-review" skill on the integrated result with the original base, active plan and tickets. Its own instructions govern conditional security review. Check each finding against its cited source, have a worker fix confirmed findings, and merge the fixes. Record evidence when rejecting an unsupported finding. Judgement-call smells are advisory.
+   - Invoke the "code-review" skill on the integrated result with the original base, active plan and tickets. Its own instructions govern conditional security review. Check each finding against its cited source, have a worker fix confirmed findings and apply step 5 to the fixes. Record evidence when rejecting an unsupported finding. Report unrelated historical drift and advisory risks, including judgement-call smells, separately without expanding scope.
    - After a fix, rerun the affected checks and review the latest integration tip. Apply the same stall rules to repeated repairs. Proceed to acceptance only when no known FAIL, audit repair, or review finding remains unresolved. Preserve explicit approval requirements and report any acceptance decision the user still needs to make.
 
 8. Reconcile evidence by deliverable against the current plan revision. If it changed during execution, recheck affected tickets and evidence before acceptance. Attach the integration commit and **Checks run** record to tickets. Close only accepted work per the tracker. Mark a draft PR ready or close a parent only when its entire stated scope is accepted, including work outside a requested subset. Keep unmet criteria unticked and identify user-approved exclusions. Report the integration branch. Publication and merge follow existing task authorization. A plan becomes historical on full delivery or supersession. A draft PR alone does not establish delivery.

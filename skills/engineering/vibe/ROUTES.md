@@ -9,7 +9,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `ask-matt` | full-map | Team work, unfamiliar combinations, or a task outside the solo kit needs the full map |
 | `askcat` | kit | The user wants the installed skills explained as a friendly guide, even before setup |
 | `cattytest` | kit | The intended outcome is known, but the user needs cases that prove it, not another look at green tests |
-| `code-review` | kit | Review the diff against standards and requirements before merge |
+| `code-review` | kit | Review the diff against standards, architecture decisions and requirements before merge |
 | `codebase-design` | kit | A module's interface, depth, or testing seam needs design work |
 | `diagnosing-bugs` | kit | A real bug is hard to reproduce, flaky, slow, or has an unknown cause |
 | `domain-modeling` | kit | Domain terms or relationships need clarification and documentation |
@@ -20,7 +20,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `grill-with-docs` | kit | Explicit broader design or architecture interview in a workspace; story readiness uses match-story |
 | `grilling` | kit | The interview primitive; normally used within an interview wrapper |
 | `handoff` | kit | The live session is handing work to another place or person |
-| `implement-spec` | kit | Find the current plan or spec, report each integration, skip isolated stalls or pause on dependencies, then verify, audit and review the integration branch |
+| `implement-spec` | kit | Run approved tickets, check governed paths before integration, report progress, handle stalls by dependency, then verify, audit and review the branch |
 | `pr` | kit | Write a PR body with a visual summary, before/after evidence, and merge impact; standalone before setup, with publication governed by existing authorization |
 | `retro` | kit | Reflect on a session to propose environment improvements; standalone before setup, with the user choosing candidates. Repair requests stay in Fix |
 | `implement` | full-map | Compatibility entry for an explicit old command or existing workflow; recommend implement-spec for new planned builds |
@@ -38,7 +38,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `match-story` | kit | Check story readiness and offer one optional technical discussion, from overall design to details, consistent with the confirmed story |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
-| `to-plan` | kit | Write or repair the authoritative product and technical design for a change, including acceptance and ticket guidance, before tracker setup |
+| `to-plan` | kit | Plan agreed outcomes, ownership, architecture changes and acceptance checks for ticket drafting before tracker setup |
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
 | `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |

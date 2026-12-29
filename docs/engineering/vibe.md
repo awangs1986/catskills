@@ -24,6 +24,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | An idea with unresolved questions | Discuss it, use `/grill-with-docs` for consequential choices, then `/to-plan` and `/to-tickets`. A tiny clear change can go directly to `tdd` |
 | Something broke, flaky, or slow | Fix lane, split on whether you already know the cause: `tdd` straight in, or the gated `diagnosing-bugs` loop |
 | A branch you want checked | `/code-review main`, and what to do with each axis of findings |
+| You suspect a new feature bypasses a shared rule | Use [to-plan](./to-plan.md) to identify the owner before building. For a committed change, [code-review](./code-review.md) traces who actually controls the result |
 | You want to revise one behavior while protecting others | Give [to-plan](./to-plan.md) the current plan and your change. It identifies where to edit and where earlier results need rechecking |
 | The outcome is clear and needs a technical route | [to-plan](./to-plan.md) records the product and technical design, evidence and ticket guidance in one authoritative plan, even without a tracker |
 | A plan is ready for ticket drafting | [to-tickets](./to-tickets.md) with the file, even in a fresh session. The agent reviews the plan, dependencies and test boundaries. You decide whether to publish at the proposed size |
@@ -69,7 +70,7 @@ The word to think with is **lane**. You are always in exactly one, and each has 
 
 The sizing question is asked in order and the first yes wins: can you write it as one sentence with no open questions (S); does it fit one sitting but you have questions first (M); neither (L). Most solo work is S or M, and the card recommends against L until you have caught yourself re-explaining a decision in a second session.
 
-An explicit implementation command or request to execute a prepared plan already chooses the execution step. The card preserves the source reference and checks the prerequisites rather than sizing it again. `implement-spec` is the default planned-build route, including a one-ticket graph. Workers run in isolated contexts while the coordinator stays active; integrated verification, test audit, review, and the checks ledger precede tracker close-out.
+An explicit implementation command or request to execute a prepared plan already chooses the execution step. The card preserves the source reference and skips sizing. `implement-spec` is the default planned-build route, including a one-ticket graph. Workers run in isolated contexts while the coordinator stays active. Governed operations get a focused check before integration. Verification, test audit, review and the checks ledger precede tracker close-out.
 
 PR writing produces the body, with evidence and merge impact; publishing or merging follows the task's existing authorization. A retrospective proposes improvements to the agent's environment from the session record. A recurring live failure still goes to Fix, with a retrospective afterward if you also want prevention, unless you choose another order.
 

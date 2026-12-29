@@ -34,7 +34,7 @@ Vibe coding has two failure modes. The agent builds the wrong thing because it n
 - **`/vibe`**: one command that looks at your repo, puts you on the right lane, and names the exact next thing to type. You never have to remember the map.
 - **`/tell-a-story`**: tell the agent what the finished product should do and feel like. It asks only about consequential gaps and saves your verbatim story in `story.md` after confirmation. No professional requirements-writing needed.
 - **`/match-story`** checks whether the whole journey makes sense, can be delivered and can be verified. Product questions stop there. You get one invitation to discuss the technical approach, from overall design to details. The approach must also respect your confirmed story.
-- **`/to-plan`** writes the authoritative product and technical plan for this change. It favors proven implementations and shows a fresh agent where to start, what can change locally and how to check that related behavior still works. The file alone supports `/to-tickets` and preserves every promised outcome across revisions.
+- **`/to-plan`** writes the authoritative product and technical plan for this change. It favors proven implementations, identifies who owns each shared rule and shows how to catch new paths that bypass it. Structural changes get a focused Mermaid diagram with links to relevant decisions. The file alone supports `/to-tickets` and preserves every promised outcome across revisions.
 - **Periodic maintenance**. `fresh-code` reassesses existing behavior and ranks improvements. `fresh-agent` streamlines bloated AGENTS.md files by pruning stale guidance and consolidating rules; `fresh-spec` refreshes stale specs from code while keeping unmet requirements visible.
 - **Session care**: `refocus`, `handoff`, and `takeover` for when the conversation drifts, moves, or dies.
 - **`/askcat`**: a cat that explains every installed skill on one HTML page, in plain words, in your language.
@@ -97,11 +97,11 @@ For both sizes, approve the ticket breakdown before publication. Then run `/impl
 
 **Lane 2, Fix: it broke.** Know the cause? Say it, test first. Don't, or it's flaky or slow? `/diagnosing-bugs`. No command that goes red on the bug, no theorising: that rule is the whole skill.
 
-**Lane 3, Review: before merge or ship.** `/code-review main` runs two sub-agents in parallel, one for standards and one for agreed behavior; `security-review` joins automatically whenever the diff touches auth, routes, queries, env, or dependencies. Run it once more before anything goes on the internet.
+**Lane 3, Review before merge or ship.** `/code-review main` checks standards and agreed behavior in parallel. It compares prior architecture decisions, authorized changes and the paths that actually control the result. `security-review` joins automatically whenever the diff touches auth, routes, queries, env, or dependencies. Run it once more before anything goes on the internet.
 
 **Lane 4, Tidy: every few days.** `/improve-codebase-architecture` finds shallow modules and grills you through one. The result is an idea, and ideas go back to Lane 1.
 
-**Inside the recommended `/implement-spec` route:** workers use `tdd`; the orchestrator integrates their commits, runs typecheck and the full suite, then `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. FAILs, surviving mutants, and review findings return to red-test repairs. Read the Claims list closely: code and tests can share the same wrong business rule, which you can recognize even when both are green.
+**Inside the recommended `/implement-spec` route**, workers use `tdd`. Before integrating an affected ticket, the coordinator checks that the designated module still controls the outcome and sends confirmed bypasses back for repair. After integration come typecheck and the full suite, then `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. FAILs, surviving mutants and confirmed findings return to red-test repairs. Read the Claims list closely. Code and tests can share the same wrong business rule.
 
 Each ticket that lands gets an update like `Integrated 3/8 · #47 Export CSV`. After three attempts without progress on the same obstacle, the agent skips an isolated ticket and keeps it open. If other tickets need its result or the impact is unclear, the whole run pauses with a blocker report. Skipped tickets stay in the total.
 

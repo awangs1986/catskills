@@ -126,7 +126,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
 | `/match-story` | Check the product journey, feasibility and proof. Offer one optional technical round and check any route against the story |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
-| `/to-plan` | The active plan governs product design, implementation and acceptance. Revisions link decisions to affected modules, regression checks and tickets |
+| `/to-plan` | The active plan governs product design, implementation and acceptance. Revisions link architecture decisions to affected paths, diagrams when structure changes, regression checks and tickets |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
@@ -240,7 +240,9 @@ Keep the discussion available through `/to-plan`. A fresh session can draft tick
 
 ### The integrated quality loop
 
-Inside `/implement-spec`: workers drive `tdd` at the reviewed ticket boundaries and run fast checks. After integration, the orchestrator runs typecheck and the full suite, then `verify` against the plan, every ticket, and any `test-cases.md`; then `test-audit`; then `code-review` with conditional security review. FAILs, mutation survivors, uncovered criteria, and review findings go back through a red-test repair loop and the affected checks are repeated on the latest integration tip.
+Inside `/implement-spec`, workers use `tdd` at the reviewed ticket boundaries and run fast checks. Before integrating a ticket that changes a governed operation, trace which module controls its result. Repair any confirmed bypass before dependent tickets inherit it.
+
+After integration, the orchestrator runs typecheck and the full suite, then `verify` against the plan, tickets and any `test-cases.md`, followed by `test-audit` and `code-review` with conditional security review. Review compares the original architecture decisions, authorized changes and combined code paths. FAILs, surviving mutants, uncovered criteria and confirmed violations go back through a red-test repair loop. Repeat affected checks on the latest integration tip.
 
 **Read the Claims list.** Code and tests can agree on the same wrong business rule. Flag a disputed claim so the commitment is corrected before repair. Unverifiable and by-hand cases remain visible to you. The tracker closes only accepted work, with the integration commit and checks recorded; a PR-backed tracker uses closing references and marks the draft ready. Publication and merge follow existing authorization.
 

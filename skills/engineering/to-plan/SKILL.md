@@ -1,6 +1,6 @@
 ---
 name: to-plan
-description: "Write or revise the authoritative development plan. Connect the agreed experience to module boundaries, regression checks and ticket guidance a fresh agent can use."
+description: "Write or revise the authoritative development plan. Connect agreed outcomes to architecture decisions, regression checks and ticket guidance a fresh agent can use."
 disable-model-invocation: true
 ---
 
@@ -51,6 +51,18 @@ Trace the entire experience from the actor's starting situation through each act
 
 Inspect accessible instructions, glossary, ADRs, actual callers, code, existing checks and test commands. Identify current behavior, relevant locations, gaps, prior guarantees and conflicts with historical tests. Distinguish observed facts from proposals. When code is unavailable, keep the baseline unknown. An empty workspace does not establish an empty product. Treat unverified adjacent features and coupling as hypotheses only. Describe the smallest lookup that would settle each consequential uncertainty. Leave assumptions out of agreed behavior, ticket scope and acceptance.
 
+### Find the owner before choosing a route
+
+Start from each operation the change introduces or alters. Follow its entry points to the result, then trace who can authorize that result or write the state. Find the governing decisions by responsibility, even when the owner's files stay untouched. Searching only for callers of the owner misses paths that bypass it.
+
+For each **architecture invariant** (a property the project requires across changes), record its source, purpose, scope, owner and exceptions under its binding ID. Apply it to every path performing the governed operation, including new entry points. When a rule reserves a decision to one owner, give each path a check that would expose a copy or an ignored decision even if today's outputs match. Allow indirect routes that preserve the obligation. Treat existing deviations as findings and keep exceptions within their stated scope.
+
+Prefer extending a suitable public interface over copying its rule. Where practical, keep the underlying operation private or use existing dependency checks. For a separate path explain where reuse falls short, what would have to stay in sync and why the trade-off is justified. Past implementation choices alone cannot bind future work. Apply the project's existing approval rules to replacements and preserve the link to the original decision.
+
+When responsibilities, dependencies or state ownership change, include a focused Mermaid diagram in the plan. Give the view a stable anchor, label the baseline revision, node responsibilities and arrow meanings, and distinguish observed, proposed and unverified paths. Link the affected nodes to the project's architecture overview and effective decisions where available. Reuse an unchanged view by reference.
+
+For a lasting change, specify how the project's existing architecture index will lead from that responsibility to the current diagram and accepted decision after delivery. If no index exists, propose a minimal pointer where future agents already look. Carry authorized documentation updates with the affected work. Planning writes only the plan.
+
 ### Prefer proven implementations over reinventing them
 
 For substantial new capabilities or consequential technical decisions, investigate relevant mature open-source frameworks, libraries, projects and reference implementations before proposing a custom implementation. Start with reusable code and dependencies already in the repository. Research external options independently when access is available. Read upstream documentation, source, licenses and relevant release or maintenance evidence, not just project names, popularity, generated summaries or memory. Compare credible options against the actual story and project: platform and version compatibility, maturity and maintenance, security, performance, licensing and attribution, integration cost, dependency footprint and future upgrade or replacement cost.
@@ -59,7 +71,7 @@ Prefer an established supported API, library or framework when it fits. Reuse a 
 
 ### Design for the next iteration
 
-Plan for a different agent to change one behavior in a later conversation. Group logic that changes together under a clear owner. Separate independently changing responsibilities behind small stable interfaces. Keep state ownership and dependency direction explicit. Prefer designs that let a follow-up edit stay local, avoid duplicated rules and reduce how much unrelated code the next agent must read. Compare that benefit with complexity, performance, delivery risk and maintenance cost.
+Group logic that changes together under a clear owner. Separate independently changing responsibilities behind small stable interfaces. Keep state ownership and dependency direction explicit. Weigh the benefit of local fixes against complexity, performance, delivery risk and maintenance cost.
 
 For each distinct area of change, group related requirement IDs and give the next agent a short route through the code:
 
@@ -89,7 +101,8 @@ Supersedes: <prior revision | existing requirement ID | before → after and sou
 Sources: <confirmed story reference and revision when present, decisions, rules and pending changes>
 Product design: <agreed purpose, people, end-to-end journey, interactions and success>
 Technical design: <binding decision IDs, then adjustable route, responsibilities, interfaces, data ownership and flow, trade-offs>
-Reuse and architecture rationale: <relevant researched alternatives, selected source/version/license/use and reasons for key boundaries; omit inapplicable fields>
+Reuse and architecture rationale: <relevant alternatives, selected source/version/license/use and reasons for key boundaries>
+Architecture changes: <decision IDs, overview and decision links, focused diagram with anchor and affected nodes when structure changes>
 User-confirmed test boundaries: <none recorded unless each has the user's exact approval, source and boundary>
 Proposed verification: <supplied ideas and agent-selected methods, attributed separately>
 
@@ -113,7 +126,7 @@ Verification methods: <by ID, origin, boundary, setup, command and working direc
 Fallback: <uncertain assumption, first probe, alternative and rollback when relevant>
 
 ## Ticket guidance
-- <ready outcome or interaction> | <binding IDs and shared rules> | <direct prerequisites and why> | <independent demonstration and proof>
+- <ready outcome or interaction> | <binding IDs and shared rules> | <direct prerequisites and why> | <independent demonstration, applicable path checks and diagram references>
 - <blocked IDs> | <specific unresolved condition and independent scope still ready>
 
 ## Open and deferred
@@ -133,7 +146,7 @@ Privately check and repair the plan before returning it.
 3. **Meaning.** Verify that each authority quote is an exact passage, without omissions or invented wording. Check qualifiers and each affected path. Trace changed IDs back to their previous definitions. Remove assumptions from acceptance, including requirements inferred from missing code. For a behavior guarantee, verify the public result. A diff review can support the check but cannot replace it. A compliant alternative must pass. A plausible violation must fail. Check that the same unresolved decision has not been silently settled elsewhere. Verify quotes against the original text.
 4. **Engineering quality.** Check that consequential reuse decisions have trustworthy evidence and a clear reason to adopt, adapt, reference or build. Check that the design's boundaries and contracts support the whole journey without brittle shortcuts or speculative complexity. If an alternative meets the agreement with a simpler, more maintainable design, prefer it. Keep delegated design choices and their checks separate from binding acceptance.
 5. **Plan alone.** Set the conversation aside. Recover the build path, product behavior, design, dependencies and acceptance checks from this file. Reconstruct the ticket coverage by ID, including independent outcomes and their integration.
-6. **Next iteration.** Privately trace a plausible change to one agreed behavior. Can a fresh agent locate its owner, explain which contracts could be affected and select focused checks without rediscovering the whole system? Repair gaps or reconsider unnecessary coupling. Use the exercise only to improve the design. Do not schedule the hypothetical change.
+6. **Next iteration.** Trace one plausible correction in the owning module. Which entry points would still use the old rule? Repair unintended duplication in the design. Make sure a fresh agent can locate the owner, affected contracts and focused regression checks from the plan. Do not schedule the hypothetical change.
 
 Set status against the full requested scope before filtering for tickets. Any unresolved promised outcome or interaction with other work ready means **partial**, even when explicitly omitted from this round of ticketing. Use **draft** when none can proceed and **active** when all current scope is actionable. Separately agreed future work does not block this release. Recommend `/to-tickets <plan reference>` only for ready scope. The user starts that command. Authority over design grants no permission to publish or build.
 

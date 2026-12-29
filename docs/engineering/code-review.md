@@ -1,6 +1,6 @@
 ## What it does
 
-`code-review` reviews the diff between `HEAD` and a fixed point you name (a commit, a branch, a tag, `main`, `HEAD~5`) along two axes. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the active plan, ticket or [spec](https://www.aihero.dev/ai-coding-dictionary/spec) asked for. Each axis runs in its own [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) so neither sees the other's reasoning.
+`code-review` reviews the diff between `HEAD` and a fixed point you name (a commit, a branch, a tag, `main`, `HEAD~5`) along two axes. **Standards** checks project conventions and architecture decisions. **Spec** checks the behavior and any required technical approach in the active plan, ticket or [spec](https://www.aihero.dev/ai-coding-dictionary/spec). Each axis runs in its own [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) so neither sees the other's reasoning.
 
 The skill never merges or re-ranks the two axes. The report ends with a worst issue *per axis* and declines to name a single winner across them. A change can pass one axis and fail the other. Code that follows every convention but implements the wrong thing passes Standards and fails Spec. Code that does exactly what the [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) asked but breaks the repo's conventions does the reverse. A blended verdict lets the passing axis hide the failing one.
 
@@ -41,15 +41,23 @@ A plan path works without tracker setup. Completed plans count as history unless
 | | Standards | Spec |
 | --- | --- | --- |
 | Question | Is it built right? | Is it the right thing? |
-| Reads | The repo's documented standards, plus the smell baseline | Active commitments and ticket checks |
+| Reads | Standards and decisions at the merge base, authorized changes and the smell baseline | Active commitments and ticket checks |
 | Reports | Documented breaches (can be hard), and smells (always judgement calls) | Missing or partial requirements, scope creep, requirements implemented wrongly |
 | Every finding cites | The standards file and the rule, or the named smell plus the hunk | The binding source and criterion |
 
 This design exists to avoid a generic review skill that does not know your standards. Such a skill flags what is deliberate in your codebase and misses the invariants your codebase depends on. So the repo's own documentation is the [primary source](https://www.aihero.dev/ai-coding-dictionary/primary-source) on the Standards axis, and **the repo always overrides**.
 
-The **smell baseline** sits under the repo's standards. It is twelve code smells from chapter 3 of Fowler's _Refactoring_: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest. Each is a labelled heuristic ("possible Feature Envy"), never a hard violation. Each states what the smell is and how to fix it, so a finding comes with a fix attached rather than only a complaint. Both axes skip anything your linter already enforces.
+The **smell baseline** sits under the repo's standards. It is twelve code smells from chapter 3 of Fowler's _Refactoring_: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest. Each is a labelled heuristic ("possible Feature Envy"), never a hard violation. Each states what the smell is and how to fix it, so a finding comes with a fix attached rather than only a complaint. The reviewer reuses verified tool results and checks what falls outside their coverage.
 
 ## Common questions
+
+**How does the review find a shortcut if the original module never changed?**
+
+It traces the new entry point to its effect and works backward to find who actually decided the outcome. That reveals paths that skip the owner entirely or call it and then ignore its answer. The reviewer compares the original decision, intended change and integrated code, including interactions between tickets.
+
+**What if the same change also updates the diagram or the rule?**
+
+The reviewer checks the earlier version at the merge base and looks for the authority behind the revision. An approved replacement can pass. A diagram redrawn to match a shortcut cannot approve it. The report distinguishes new violations from older drift, possible risks and missing evidence.
 
 **It collides with Claude Code's own `/code-review`. What do I do?**
 
@@ -88,7 +96,8 @@ No. It diffs `<fixed-point>...HEAD`. The three-dot form measures from the merge-
 
 - It refuses to start on a bad ref or an empty diff, before any sub-agent is spawned.
 - The report arrives as two separate blocks under `## Standards` and `## Spec`, not one merged list.
-- Every Standards finding names either a rule in one of your repo's files or one of the twelve smells, with the hunk quoted; every Spec finding quotes the applicable commitment.
+- Each architecture violation identifies the decision, actual path and consequence. A review can distinguish an allowed alternative from a new bypass even when both produce the expected output.
+- Standards findings cite the governing rule or the named smell with its hunk. Spec findings identify the applicable commitment.
 - The closing summary gives a worst issue per axis and declines to pick an overall winner.
 - With no applicable source, the report identifies the missing evidence and skips that axis.
 

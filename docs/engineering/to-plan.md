@@ -44,7 +44,13 @@ The agent checks the agreement in both directions. Each promise must have a home
 
 For significant new work, the agent compares the repository's existing implementations with relevant mature open-source frameworks, libraries and reference projects. It checks upstream source, compatibility, maintenance and license obligations before recommending direct reuse, an API integration or a reference implementation. The plan gives a specific version, source and integration rationale where relevant. Custom code remains a valid choice when the alternatives do not fit or would cost more to maintain.
 
-The design keeps related behavior together and makes shared contracts explicit. A new agent can start at the relevant entry point, follow the state and see why another caller might be affected. For a small change with one known owner and no shared impact, the plan can fit in four short lines after the title. The plan also explains when an edit really must cross module boundaries.
+An **architecture invariant** is a property the project requires across changes. The plan identifies who owns each affected decision, why it matters, which operations it covers and where exceptions apply. It asks what would happen if the owner corrected the rule tomorrow. Any entry point still using the old rule needs a closer look.
+
+| What changes | What you see in the plan |
+| --- | --- |
+| A new path performs a governed operation | The governing words and ID, the responsible module and a check that can expose a bypass even if the result looks right |
+| Ownership, dependencies or responsibilities change | A focused Mermaid diagram with a stable anchor and baseline revision. It separates observed relationships, proposed changes and unverified paths, with links to existing architecture records |
+| The structure stays the same | A reference to the existing view when useful. A local edit with no shared impact can still fit in four short lines after the title |
 
 ## How much freedom does an implementer have?
 
@@ -58,6 +64,14 @@ The design keeps related behavior together and makes shared contracts explicit. 
 The plan quotes your approval when you specify where to test. It keeps suggested checks and their sources separate. Confirming the story alone leaves the agent free to select appropriate tests within project rules.
 
 ## Common questions
+
+**What keeps the next feature from copying a shortcut?**
+
+The plan applies a decision by the operation it governs, even if the new feature never mentions the original module. It carries the rule and a way to check it into ticket guidance. An old shortcut or a limited exception gives a new feature no permission to bypass the owner. An implementation choice without a binding source stays open to revision.
+
+**Does the plan replace our architecture records?**
+
+No. The plan links to the overview and effective decisions and includes enough detail to draft tickets offline. For a new lasting decision it identifies where future changes should find it. Planning produces one document and leaves your project's decision process intact.
 
 **What if I change just one behavior in a later conversation?**
 
@@ -110,6 +124,7 @@ Each independently promised outcome gets its own checks. Any agreed interaction 
 - You can trace each binding outcome back to an agreement and forward to ticket criteria.
 - A consequential dependency or reuse choice has a credible source and trade-off, and the proposed structure can accommodate likely related changes without broad unrelated edits.
 - A follow-up change leaves unrelated decisions intact. A fresh agent can identify the expected edit, name a shared contract at risk and explain how to check it where relevant.
+- You can tell which paths will pick up a correction in the owner and which would still apply an older rule.
 - An earlier release's temporary restriction stays in its historical context.
 - Planning produces one document. You still approve the breakdown before tickets are published.
 

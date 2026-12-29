@@ -1,5 +1,5 @@
 interface:
   display_name: "To Plan"
-  short_description: "Plan modular changes, regression checks and ticket scope"
+  short_description: "Plan changes around module ownership and ticket evidence"
 policy:
   allow_implicit_invocation: false

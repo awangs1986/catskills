@@ -38,7 +38,7 @@ When [fresh-code](../engineering/fresh-code.md) is installed, its picker path st
 
 When available, the [setup](../engineering/setup-matt-pocock-skills.md) card shows `/setup-matt-pocock-skills quick` for local Markdown tickets and isolated Git worktrees. The full command still supports shared trackers.
 
-With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise from the story to a specific [to-tickets](../engineering/to-tickets.md) check and see which methods can change. The plan card explains how to find the relevant modules and regression checks after a later change. The picker separates planning from ticket drafting. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
+With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise from the story to a specific [to-tickets](../engineering/to-tickets.md) check and see which methods can change. The plan card explains how to find owners, architecture decisions, diagrams for structural changes and regression checks. The picker separates planning from ticket drafting. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
 
 When [refocus](../engineering/refocus.md) is installed, the picker can help you find where a live session went off course. The card explains how to trace a confirmed story through the plan, tickets and actual behavior, even when all the tickets pass.
 
@@ -48,7 +48,8 @@ The selected current files also determine these three routes when installed. Eac
 
 | Your need | What the guide explains |
 | --- | --- |
-| Run all approved tickets | [implement-spec](../engineering/implement-spec.md) finds the active plan or spec for the change. The card explains per-ticket progress, when a stall pauses the run, and how verification, test audit and review precede acceptance |
+| Run all approved tickets | [implement-spec](../engineering/implement-spec.md) finds the active plan or spec. The card explains checks before integration, per-ticket progress, stalls and final verification, audit and review |
+| Check a branch for architecture drift | [code-review](../engineering/code-review.md) traces the actual outcomes against earlier decisions and authorized changes |
 | Write the PR body | [pr](../engineering/pr.md) is model- or user-reachable. It writes a visual summary, before/after evidence, reversibility, and the scope of impact. Writing it does not itself create, publish, or merge the PR |
 | Learn from a coding session | [retro](../engineering/retro.md) is user-invoked. It reads the current or specified session and ranks environment-improvement candidates for you to choose; live bug repair has its own Fix route |
 
