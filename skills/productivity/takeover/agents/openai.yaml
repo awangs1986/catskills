@@ -1,5 +1,5 @@
 interface:
   display_name: "Takeover"
-  short_description: "Recover stalled conversations and rebuild focused context"
+  short_description: "Recover decisions and verify progress before resuming"
 policy:
   allow_implicit_invocation: false

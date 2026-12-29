@@ -9,7 +9,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `ask-matt` | full-map | Team work, unfamiliar combinations, or a task outside the solo kit needs the full map |
 | `askcat` | kit | The user wants the installed skills explained as a friendly guide, even before setup |
 | `cattytest` | kit | The intended outcome is known, but the user needs cases that prove it, not another look at green tests |
-| `code-review` | kit | Review the diff against standards and requirements before merge |
+| `code-review` | kit | Review the diff against standards, architecture decisions and requirements before merge |
 | `codebase-design` | kit | A module's interface, depth, or testing seam needs design work |
 | `diagnosing-bugs` | kit | A real bug is hard to reproduce, flaky, slow, or has an unknown cause |
 | `domain-modeling` | kit | Domain terms or relationships need clarification and documentation |
@@ -17,27 +17,28 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `fresh-code` | bring-back | Reassess existing code after a model upgrade or revisit earlier findings without needing a diff or a known bug |
 | `fresh-spec` | full-map | Periodic spec maintenance sits outside the daily kit; use this standalone to reconcile documentation with current code without erasing requirements |
 | `grill-me` | full-map | A patient, thorough design interview with no repository or persistent docs |
-| `grill-with-docs` | kit | The product picture is shared and design decisions remain in a workspace |
+| `grill-with-docs` | kit | Explicit broader design or architecture interview in a workspace; story readiness uses match-story |
 | `grilling` | kit | The interview primitive; normally used within an interview wrapper |
 | `handoff` | kit | The live session is handing work to another place or person |
-| `implement-spec` | kit | Find the current plan or spec, report each integration, skip isolated stalls or pause on dependencies, then verify, audit and review the integration branch |
+| `implement-spec` | kit | Run approved tickets, check governed paths before integration, report progress, handle stalls by dependency, then verify, audit and review the branch |
 | `pr` | kit | Write a PR body with a visual summary, before/after evidence, and merge impact; standalone before setup, with publication governed by existing authorization |
 | `retro` | kit | Reflect on a session to propose environment improvements; standalone before setup, with the user choosing candidates. Repair requests stay in Fix |
 | `implement` | full-map | Compatibility entry for an explicit old command or existing workflow; recommend implement-spec for new planned builds |
 | `improve-codebase-architecture` | kit | Survey codebase health or find a better seam after diagnosis |
 | `prototype` | kit | A design question needs something runnable or visible to settle it |
-| `refocus` | kit | The current session has drifted from its requirements |
+| `refocus` | kit | The work may have drifted from the confirmed story or original decisions, even when ticket checks pass |
 | `research` | kit | A library, API, or external fact needs primary-source investigation |
 | `security-review` | kit | Check exposure before deployment or a security-sensitive change |
 | `setup-feedback-loops` | kit | Typecheck, tests, smoke checks, logs, or browser feedback need wiring |
-| `setup-matt-pocock-skills` | kit | A tracker-dependent flow needs repo-specific issue and doc conventions |
+| `setup-matt-pocock-skills` | kit | Use `quick` for local Markdown and worktrees or full setup for tracker, labels and docs |
 | `takeover` | kit | A fresh session must recover an old record, export, or handoff |
 | `tdd` | kit | Build one concrete behavior or known fix test-first |
 | `teach` | full-map | Learning a topic over time, rather than touring this skill kit |
-| `tell-a-story` | kit | Align the product experience: 1 user tells, 2 agent tells from source, then revise and confirm |
+| `tell-a-story` | kit | User tells the intended product story; ask about consequential gaps, confirm and save verbatim `story.md` |
+| `match-story` | kit | Check story readiness and offer one optional technical discussion, from overall design to details, consistent with the confirmed story |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
-| `to-plan` | kit | Group agreed outcomes, code and checks by deliverable in one execution plan for direct ticketing before tracker setup |
+| `to-plan` | kit | Plan agreed outcomes, ownership, architecture changes and acceptance checks for ticket drafting before tracker setup |
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
 | `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |

@@ -1,8 +1,8 @@
 ## What it does
 
-`handoff` compacts the conversation you are in into a **handoff document**: one markdown file, written to your OS's temporary directory rather than into the workspace, that a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent) can read to pick the work up.
+Use `handoff` to carry a live task to another [agent](https://www.aihero.dev/ai-coding-dictionary/agent). It leaves a short Markdown note with the goal, decisions, verified progress, outstanding work and one next step. You can hand over a conversation even if the project has no planning files.
 
-What it gives you is **portability**, not compression, so the skill is narrower than it sounds. You need a file only when the work has to *travel*: to a new [harness](https://www.aihero.dev/ai-coding-dictionary/harness), a new directory, a colleague, or a side task you want to fork off. If nothing is travelling, you do not need a handoff. Staying in the [session](https://www.aihero.dev/ai-coding-dictionary/session), `/clear`, a [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) and `/compact` cover the ordinary end-of-phase case, and `/compact` covers it more often than this skill does.
+When the agreement lives in documents, the note says what each one governs and where to find it. The agent saves the file in the OS temporary directory and returns its path. In a read-only [session](https://www.aihero.dev/ai-coding-dictionary/session), you get the text directly.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -31,13 +31,23 @@ That is what the detour through [prototype](../engineering/prototype.md) uses. Y
 
 Three of the five options at a phase boundary preserve different things: `/compact` preserves your intent, `/clear` preserves nothing, `/handoff` preserves the work's ability to move.
 
-## What travels, and what doesn't
+## What travels with the work
 
-The document carries the live thread (what's in flight, why, and what's next) plus a **suggested skills** section naming what the next agent should reach for. The skill redacts secrets before it writes the file.
+| Source in use | What the next person receives |
+| --- | --- |
+| [Story](../engineering/tell-a-story.md) | The intended experience, path, confirmed revision and relevant original entries or corrections by ID |
+| [Plan](../engineering/to-plan.md) or existing spec | Which design and acceptance checks govern this change, where to read them, what is ready and what is blocked |
+| [Tickets](../engineering/to-tickets.md) | References, progress, dependencies and any stalled work |
+| Conversation | Decisions and corrections with their message references, especially anything that lives only in the chat |
+| Work so far | What was actually observed, supporting files or commits, local changes and gaps the destination needs to check |
 
-It deliberately does not carry anything already written down. The document references specs, plans, ADRs, issues, commits and diffs by path or URL, and never copies them. That keeps the file small, and it keeps the settled detail in one place instead of two copies that drift apart.
+The note flags local-only files, omits secrets and suggests skills for the next step. A pointer alone cannot move an ignored file into another checkout.
 
 ## Common questions
+
+**What if we never wrote a story, plan or tickets?**
+
+The note carries the relevant user wording and enough context to resume directly. It preserves unfinished outcomes even when the last exchange discussed only one of them. You can also use any combination of documents without filling in the rest.
 
 **Handoff or compact?**
 `/compact` unless something is travelling. Staying on the same task is a compact, not a handoff. When the harness and directory stay the same and you need to stay in the loop, the phase-boundary tree ends at `/compact` most days. `/handoff` does not summarise better. Its advantage is that the result is a file you can carry somewhere `/compact` can't reach.
@@ -52,7 +62,7 @@ It goes to the temp directory, which is the most-reported problem with the skill
 Some environments clear temp between sessions (Codex is the reported case), and a reboot empties `/private/tmp`. If the next session isn't starting within the hour, or is starting under a different harness, copy the file somewhere durable yourself as soon as it's written. The same applies to anything the document *points at*: if a dispatch references other files in temp, the next agent can't follow it.
 
 **How do I actually hand it to the next agent?**
-Open the fresh session and point it at the path: read this file, then continue. Point at the file rather than pasting the summary into a shell command. The shell mangles a summary that contains backticks or `$(...)` when you interpolate it into `claude "<summary>"`. The usual result is silent truncation rather than an error, so the new agent starts with an incomplete brief and nothing tells you.
+In a fresh session, use [takeover](./takeover.md) with the path or supply the text directly. The incoming agent checks the references and waits for confirmation before continuing.
 
 **Is this the same as `/branch`, `--fork-session`, or the built-in `/handoff`?**
 They are similar, not identical. `/branch` isn't a shipped skill here; `/handoff` is the canonical name. A fork inherits an exact copy of the context; this skill produces a *targeted* compression aimed at a stated next task, in a file. Where a fork will do (same machine, same harness, same directory), a fork is less work. The file is the better choice when the destination is somewhere the fork can't go.
@@ -60,17 +70,15 @@ They are similar, not identical. `/branch` isn't a shipped skill here; `/handoff
 **When does something belong in `CLAUDE.md` instead?**
 Ask whether it's true next month. `CLAUDE.md` is standing context about the project, loaded into every session whether it's relevant or not. A handoff is about one piece of work in flight and is useless once that work lands. If you keep re-explaining a fact, it belongs in `CLAUDE.md`. A half-finished task belongs in a handoff.
 
-**It captures the what, not the why.**
-This is a fair criticism, and people raise it often. Two things help. Pass the argument (tell it what the next session is for), so the skill keeps the reasoning that bears on *that* rather than flattening it. And watch for confident claims the session never verified, such as "X isn't built" or "Y is done". The next agent trusts the document and does not re-check it, so a belief written as a fact becomes a false premise for everything that follows. Read the document before you hand it over, and downgrade anything you only assumed.
+**Will the next agent know why we made a decision?**
 
-**Why is it a skill rather than a slash command?**
-Both work; they suit different situations. As a skill, it ships and updates through the same install path as everything else here, which makes it shareable. Its frontmatter, not the mechanism, is what stops the agent from firing it on its own.
+The note preserves consequential choices and rejected approaches with their reasons. When the reason is unknown, the agent can identify that gap without inventing a rationale.
 
 ## It's working if
 
 - The document is a small fraction of the conversation, and the specs, issues and diffs appear in it as paths and URLs rather than as copied text.
 - You can read it cold, without the original session open, and know what to do next.
-- The fresh agent starts working instead of asking you to re-explain the setup.
+- A fresh agent can tell what was agreed, which sources to check and what remains, even for a conversation-only task.
 - In the fork case, your original session is unchanged when you come back to it.
 - The suggested-skills section names the skill you'd have reached for yourself.
 - Nothing in it is a key, a token, or a password.

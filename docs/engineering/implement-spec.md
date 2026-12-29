@@ -14,6 +14,7 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 | Your situation | Next step |
 | --- | --- |
+| A quick local ticket contains the agreed inline plan | `/implement-spec` with that ticket’s actual Markdown path |
 | One active change has approved tickets | `/implement-spec` |
 | Several changes are in flight | `/implement-spec .scratch/search/plan.md` to select the search change |
 | Tickets point to a plan in a custom location | Give the ticket references. The agent follows their source links |
@@ -25,23 +26,37 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 ## Prerequisites
 
 - The plan (file, inline text or ticket reference) or a current spec, with approved tickets and real blocking relationships. No separate spec or parent issue is required for a plan.
-- [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has configured the issue tracker and domain pointers.
-- A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) able to run implementer [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) in isolated worktrees. Parallelism is limited by both the graph and the available workers.
+- [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has configured the tracker. For local work, `/setup-matt-pocock-skills quick` and a Git repository with a base commit suffice for setup.
+- A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that supports Git worktrees. Local tickets can run serially when [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) are unavailable.
 - Project check commands. [setup-feedback-loops](./setup-feedback-loops.md) can wire missing checks; an existing feedback-loop record supplies commands and timings.
 
 ## One integration branch, one quality loop
 
-Before dispatch, the agent checks each commitment and forbidden effect against the actual ticket criteria for each affected path. A missing product or weak check goes back to [to-tickets](./to-tickets.md) for a targeted correction. An explicitly scoped subset keeps other work visible and any unfinished parent open.
+Before dispatch, the agent compares tickets with the active plan revision in both directions. Every promised outcome and forbidden effect needs evidence on each affected path. Extra restrictions, stale decisions and missing products go back to [to-tickets](./to-tickets.md) for targeted corrections. On a partial plan only independent approved work runs. The agent checks the revision again at acceptance. A parent or PR covering outstanding work stays open or in draft.
 
 Workers use the reviewed boundaries recorded in each approved ticket. User confirmations and agent selections remain distinct. Routine technical decisions stay with the worker. Any explicit approval required by the project still applies.
 
-Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh from the integration tip before handing work back. Successfully integrated ticket work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
+Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh from the integration tip before handing work back. For a change to an operation with a binding architecture decision, the coordinator checks the actual path on that base before merging. A focused check or code trace shows who controls the result. A bypass gets repaired before later tickets can inherit it.
+
+Successfully integrated work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
 
 After integration, the orchestrator runs typecheck and the full suite, then [verify](./verify.md) against the plan, every ticket's criteria, and any `test-cases.md`; then [test-audit](./test-audit.md); then [code-review](./code-review.md), whose conditional security review also applies. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
 
 Read the audit's **Claims** list. If a business rule is wrong, clarify the requirement before repairing the implementation. Unverifiable and by-hand cases stay visible. The final **Checks run** record lists actual commands, results, evidence, the integration commit, tracker state, and worktree cleanup.
 
 ## Common questions
+
+**Can a ticket pass its functional tests and still need a fix before integration?**
+
+Yes. Two paths can produce the same answer today while only one honors the project's decision. The ticket records the applicable rule and evidence that it controls the result. A permitted indirect route can pass. A confirmed bypass needs repair. Missing evidence leaves that ticket pending while the agent investigates. The usual approval and stall rules still apply.
+
+**Does every ticket need a full architecture review?**
+
+No. The check covers changed operations subject to an existing decision. It runs against the current integration tip, including for repairs. The full [code review](./code-review.md) still checks the combined result for interactions that individual tickets could miss.
+
+**Where is my local ticket updated if the worker cannot see it?**
+
+The coordinator keeps the tracker in the original checkout, gives the worker the necessary source and ticket contents and records the resulting integration commit. Integration unlocks dependent work. The ticket stays open until final acceptance. No Git remote is needed.
 
 **What happens if I just type `/implement-spec` in a new session?**
 
@@ -95,6 +110,7 @@ The orchestrator computes progress from recorded integration commits as well as 
 - You can follow each product's requirements from ticket checks to evidence or a named outstanding item. Closing references cover only accepted work.
 - Independent ready tickets use separate worktrees and run concurrently when workers are available.
 - Newly integrated blockers unlock dependent tickets without restarting the coordinator.
+- For a governed operation, you can find the checked revision, decision and path evidence on the ticket before the progress count advances.
 - Each progress update names the ticket that landed. Skips leave the total intact and blocking failures explain what needs to change before resuming.
 - The integrated result has verification evidence, readable Claims, and a review of its latest commits.
 - No known FAIL, audit repair, or review finding is hidden by a green test summary.

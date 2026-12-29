@@ -371,3 +371,35 @@ for (let mask = 1; mask < 2 ** workflowCards.length; mask++) {
     }
   });
 }
+
+
+test("match-story keeps its own picker result and makes technical discussion optional", () => {
+  const { data, inventory } = fixture();
+  const card = {
+    name: "match-story", invoke: "you", beta: false,
+    oneLiner: "Check an original story for consequential planning gaps.",
+    when: "You already told the product story and want to know whether planning can begin.",
+    see: "READY with no further product questions when complete. One optional technical discussion.",
+    example: "/match-story",
+    tip: "You can discuss the design or leave it to planning.",
+    working: "The technical discussion starts only if you opt in.",
+    broken: "The agent repeats the invitation or changes the story to fit the design.",
+    file: "skills/engineering/match-story/SKILL.md",
+  };
+  data.chapters[0].skills.push(card);
+  inventory.skills.push({ name: card.name, invoke: card.invoke, beta: card.beta });
+  const research = data.picker.questions[0].options.pop();
+  data.picker.questions[0].options.push({ label: "Story readiness or research", next: "q2" });
+  data.picker.questions.push({ id: "q2", text: "What is needed?", options: [
+    research, { label: card.when, skill: card.name, prompt: card.example },
+  ] });
+  assert.deepEqual(validateGuide(data, inventory), []);
+  const { document, window } = mount(data, inventory);
+  [...document.querySelectorAll("#pk button")].find((b) => b.textContent === "Story readiness or research").dispatchEvent(new window.Event("click"));
+  [...document.querySelectorAll("#pk button")].find((b) => b.textContent === card.when).dispatchEvent(new window.Event("click"));
+  assert.equal(document.querySelector(".picker .result .ex").textContent, card.example);
+  assert.equal(document.querySelector(".picker .result a").getAttribute("href"), "#skill-match-story");
+  assert.ok(document.querySelector("#skill-match-story .tells .ok").textContent.includes(card.working));
+  data.picker.questions[1].options[1] = research;
+  assert.ok(validateGuide(data, inventory).some((error) => error.includes("important installed route: match-story")));
+});

@@ -116,7 +116,7 @@ for (const full of walk(repo)) {
   const text = readFileSync(full, "utf8");
   if (rel !== "CHANGELOG.md" && text.includes("\u2014")) problem(`${rel}: contains an em-dash`);
   // The Chinese poster generator carries Chinese strings for its PNG output.
-  const CJK_OK = new Set(["README.zh-CN.md", "docs/engineering/poster/build_poster_zh.py"]);
+  const CJK_OK = new Set(["README.zh-CN.md", join("docs", "engineering", "poster", "build_poster_zh.py")]);
   const prose = stripConversationMarker(text);
   if (!CJK_OK.has(rel) && !/^README\.md$/.test(rel) && /[\u4e00-\u9fff]/.test(prose)) problem(`${rel}: contains non-English (CJK) text`);
   if (rel === "README.md") {

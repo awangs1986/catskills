@@ -1,11 +1,11 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match the active plan, issue or spec?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review a branch, PR or committed changes since a fixed point. Compare project standards and architecture decisions with the code, and agreed behavior with the active plan, issue or spec. Report both reviews side by side. Use for diff reviews, architecture drift in a change or requests to review since a ref."
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
-- **Standards**: does the code conform to this repo's documented coding standards?
+- **Standards**: does the change follow the project's standards and preserve its governing architecture decisions?
 - **Spec**: does the code deliver the active plan's commitments or the originating issue's agreed behavior?
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
@@ -28,12 +28,18 @@ Use the supplied execution plan or other explicit source and its in-scope ticket
 
 ### 3. Identify the standards sources
 
-Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
+Read the repo's coding standards and contribution guides. For affected operations find the applicable architecture decision records (ADRs) and diagrams. Use the three-dot diff's merge base for the prior rules, views, checks and implementation, including sources modified or removed in this diff. Identify intended changes and their authority from the plan, project rules and accepted decisions. An expired plan alone cannot impose a continuing rule.
+
+**Architecture review brief for Standards** (pass this with the sources in step 4)
+
+Compare the decisions in force at the base, intended changes and actual integrated code. Trace affected entry points forward to their effects and trace those effects back to whoever actually controls them. Follow unchanged files and interactions across commits where needed. Look for paths that never call the designated owner, duplicate its rule or ignore its decision. A call alone cannot prove control. Allow equivalent indirect routes and exceptions within their documented scope.
+
+If a decision, diagram or enforcing check changed, independently verify what authorized the change and what the check still covers. Matching code and diagrams alone prove no approval. Cite the rule, actual code path and consequence for each new violation. Separate prior drift, advisory risks, authorized evolution and gaps in evidence. Give the smallest missing check for an unresolved path. Without a binding source, describe a structural concern as a risk.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
-- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
+- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Skip duplicate findings already covered by tooling. Still review changes to the checks themselves and paths outside their coverage.
 
 Each smell reads *what it is* → *how to fix*; match it against the diff:
 
@@ -55,14 +61,14 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The merge base, standards sources, relevant prior and proposed decisions and evidence for their scope. Paste **the architecture review brief and smell baseline from step 3** in full. Supply relevant excerpts for sources the reviewer cannot access.
+- The brief: "Report documented breaches with file, rule and affected path. Name baseline smells and quote the hunk. Treat smells as judgement calls and honor project standards over the baseline. Reuse verified tooling results within their coverage. Keep observations separate from violations. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
 - The active plan or equivalent source, in-scope tickets and relevant decisions.
-- The brief: "Report missing, partial, extra or incorrect behavior. Cite the binding requirement or acceptance check for each finding, preserving its ID. A different implementation that meets the commitments is valid. Flag conflicts with historical tests without imposing expired restrictions. Under 400 words."
+- The brief: "Report missing, partial, extra or incorrect behavior. Cite the binding requirement or acceptance check for each finding, preserving its ID. Check evidence for each explicitly required technical route on every applicable path. Equivalent implementations are valid where the method is adjustable. Flag conflicts with historical tests without imposing expired restrictions. Under 400 words."
 
 If the requirements source is unavailable, explain the skipped axis in the final report.
 

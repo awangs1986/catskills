@@ -1,10 +1,8 @@
 ## What it does
 
-`setup-matt-pocock-skills` answers three questions about one repo: where issues live, what the triage labels are called, and where the domain docs sit. It records the answers as markdown files under `docs/agents/`.
+Use `/setup-matt-pocock-skills quick` to start a small local task. On an unconfigured project, the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) writes just `docs/agents/issue-tracker.md`. It skips the questionnaire and leaves project instructions, triage labels, domain docs and Git settings alone.
 
-Those files are the only thing that varies between repos. The skills themselves are identical everywhere. They read `docs/agents/issue-tracker.md` at run time and do what it says. That is why the set is not tied to GitHub, and why you never edit a skill file to point it at another tracker. Invoking it with "link the skills to a custom issue tracker" works with anything you can connect to programmatically, with no changes to the skills.
-
-It is a prompt-driven skill, not a deterministic script. It reads your `git remote`, `CLAUDE.md` and `GLOSSARY.md`, proposes what it found, and waits for you to confirm before it writes anything.
+The same command without arguments opens the full setup. You can choose local Markdown, GitHub, GitLab or a custom tracker and review the proposed configuration before it is written.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -12,24 +10,34 @@ Conversation follows the [shared style](../../.agents/conversation-style.md): wa
 
 ## When to reach for it
 
-You invoke this by typing `/setup-matt-pocock-skills`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own. Its metadata marks it non-invokable on purpose, so no other skill can fire it for you.
+You start this skill yourself. Choose the mode that fits the project.
 
-Set up the tracker before [triage](./triage.md), [wayfinder](./wayfinder.md), publishing a spec or tickets, or executing tracked work. [to-plan](./to-plan.md) and a [ticket preview](./to-tickets.md) work without a tracker. You can set one up mid-project.
+| What you need | Command |
+| --- | --- |
+| Local Markdown tickets and isolated Git worktrees | `/setup-matt-pocock-skills quick` |
+| Shared tracker, triage, domain docs or custom conventions | `/setup-matt-pocock-skills` |
+| A plan or ticket preview only | [to-plan](./to-plan.md) or [to-tickets](./to-tickets.md) directly |
 
-## Prerequisites
+## Quick local workflow
 
-It writes into the repo you run it in:
+1. Run `/setup-matt-pocock-skills quick` once. A compatible local tracker is reused. A conflicting tracker stays untouched.
+2. Use `/to-tickets` with your agreed request or existing plan. Approve the proposed ticket size and local publication. Each ticket goes into `.scratch/<change>/issues/<NN>-<slug>.md` by default. A single well-defined task can keep its inline plan in the same file.
+3. Start [implement-spec](./implement-spec.md) with the returned reference. If the tickets are already approved, skip step 2. The coordinator records progress in the original checkout while each active ticket gets its own Git branch and worktree. Accepted tickets get the integration commit and check results.
+
+You need a Git repository with a base commit to start worktrees. You can prepare local tickets before that. The skill leaves initialization, commits and remote publication to separately authorized work.
+
+## Full setup files
 
 | It writes | Where |
 | --- | --- |
 | `issue-tracker.md` | `docs/agents/` |
 | `domain.md` | `docs/agents/` |
 | `triage-labels.md` | `docs/agents/`, only when the `triage` skill is installed |
-| An `## Agent skills` block | whichever of `CLAUDE.md` or `AGENTS.md` already exists |
+| An `## Agent skills` block | The chosen `CLAUDE.md` or `AGENTS.md` |
 
-You commit all of it as markdown. There is no user-level or global mode. The config lives in the repo, so every repo gets its own copy.
+Full setup lets you review the proposed files before writing. The tracker choice also offers `quick` if you want to skip the remaining questions.
 
-## The three decisions
+## Full setup decisions
 
 It starts each section with the recommended answer, and skips any question its exploration already answered. Most runs need only two confirmations.
 
@@ -48,11 +56,19 @@ The tracker options:
 | **Local markdown** | files under `.scratch/<feature>/` in this repo | nothing, not even a remote |
 | **Other** | wherever you say | one paragraph from you describing the workflow |
 
-The first three ship as templates in the skill and work out of the box. Local markdown is a full option, not a fallback. The skill supports a solo project with no remote. One caveat: don't use local markdown if you use GitHub. They are alternatives, so pick one.
+The first three ship as templates. A Git remote can host the code while you keep tickets entirely local.
 
 "Other" is a full option too. It is how Jira, Linear, Azure DevOps and Beads all work. You describe the workflow, the skill records your prose in `docs/agents/issue-tracker.md`, and the downstream skills follow the prose. Users have already built this: a Jira-over-[MCP](https://www.aihero.dev/ai-coding-dictionary/mcp) variant, a Gitea CLI shaped like `gh`, a hand-built local dashboard.
 
 ## Common questions
+
+**Will quick setup change my existing tracker?**
+
+It leaves a compatible local file and any custom paths intact. A conflicting setup needs an explicit decision. Rerunning quick setup never resets ticket status.
+
+**Do I have to set up feedback loops first?**
+
+Quick mode uses the checks already available in the project. It preserves verification and approval rules. [setup-feedback-loops](./setup-feedback-loops.md) can help if checks are missing.
 
 **Do I have to use GitHub?**
 
@@ -60,7 +76,7 @@ No. GitHub, GitLab and local markdown under `.scratch/` all ship as ready-made t
 
 **Do I need to re-run it after updating the skills?**
 
-The direct answer after v1.1 was yes. The skill's own closing message is softer. It tells you to re-run only to switch trackers or start over. Both are defensible. The seed templates change between versions, so a `docs/agents/issue-tracker.md` from an older release can go out of date against the skills that now read it. If a downstream skill does something different from what the docs describe, re-run setup. It is cheap.
+Only revisit setup to change the configuration or refresh an outdated template. Use full setup for changes to existing conventions.
 
 **It wrote to `CLAUDE.md`, but I'm on Codex.**
 
@@ -87,9 +103,10 @@ One long-standing complaint says yes, in these words: *"having a skill to set up
 
 ## It's working if
 
-- `docs/agents/issue-tracker.md` and `docs/agents/domain.md` exist, plus `triage-labels.md` if `triage` is installed.
-- An `## Agent skills` section appears in the instruction file your harness reads, with a one-line summary pointing at each of those files.
-- The tracker it proposed matches the remote you use, and the label strings match labels that exist in your tracker.
+- Quick setup leaves a single tracker file and gives the next command. Running it again preserves the file and existing work.
+- Full setup creates `docs/agents/issue-tracker.md` and `docs/agents/domain.md`, plus `triage-labels.md` when applicable.
+- Full setup adds one `## Agent skills` section linking to the configured files.
+- The tracker matches the way you want to manage this project.
 - Afterwards, `/to-tickets` publishes without asking you where issues live, and `/triage` applies labels rather than inventing them.
 - Nothing in the skill files themselves changed. If setup edited a `SKILL.md`, something went wrong.
 

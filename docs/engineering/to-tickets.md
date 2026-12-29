@@ -25,7 +25,7 @@ Tickets that `to-tickets` produced are agent-ready by construction. Don't run [t
 
 ## Prerequisites
 
-For a preview, supply the plan. You can do this before setting up a tracker. To publish, configure local Markdown files or an issue tracker and its labels with [setup-matt-pocock-skills](./setup-matt-pocock-skills.md). A parent issue is optional.
+A preview needs only the agreement. For publication, configure the tracker through [setup-matt-pocock-skills](./setup-matt-pocock-skills.md). Local Markdown works without a label mapping or parent issue. Remote trackers follow their configured conventions.
 
 ## Tracer bullets, not layers
 
@@ -33,7 +33,7 @@ A **horizontal** slice ships one layer of the change. Nothing works until every 
 
 This is the rule people break most often. One team ran a 26-ticket stack sliced by layer (corpus, producer, aggregator, selector) and got roughly twenty agent runs per closed ticket, about three quarters of them rework. Their own post-mortem traced every failure class back to the horizontal slicing rather than to the implementations.
 
-After drafting, the agent rereads the original plan and checks the design, shared contracts, compatibility, exclusions and forbidden effects. Each promise needs an observable check, and each new requirement needs a source. The agent fixes the draft before showing it and repeats the review after edits and before publication.
+When a plan governs, the agent checks every ticket against the active revision. It carries the product behavior, relevant design steps, real prerequisites and proof into each slice. Every binding criterion must trace to an obligation. The preview names any required technology, the evidence of its use and the tickets it affects. Adjustable methods stay in implementation notes. A proposed test does not become user-approved through ticket publication. Open and deferred decisions stay outside ready work without turning into prohibitions. The agent checks again after edits and before publication.
 
 ## Blocking edges
 
@@ -60,6 +60,10 @@ Where even the batches can't stay green alone, they share an integration branch 
 
 ## Common questions
 
+**Can I turn a small request into one local ticket?**
+
+Yes. After `/setup-matt-pocock-skills quick`, give `/to-tickets` the settled change. If it fits one ticket and no plan or spec already governs, the approved ticket can carry its own inline plan and approval record. Use the returned file path with [implement-spec](./implement-spec.md), even in another session. Existing plans stay authoritative.
+
 **What do I have to decide?**
 
 For a ready breakdown, you decide whether to publish at the proposed ticket size. The dependency column explains what can run together. The agent handles the technical review. A preview alone needs no approval question and publishes nothing.
@@ -70,7 +74,7 @@ The agent keeps confirmed boundaries and chooses public interfaces that can prov
 
 **Can someone draft the tickets with only my plan?**
 
-Yes. Give them the complete file. The agent reads every deliverable and interaction, then applies shared rules to each affected path. It traces the checks to their IDs and keeps the implementation route and fallback in separate notes. Older plans with global tables still work. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
+Yes. Give them the complete file. The agent reads every deliverable and interaction, then applies shared rules to each affected path. With explicit binding IDs, the preview uses those IDs and flags missing obligations for plan repair. Additional design details stay in notes. Older plans with global tables still work. If the plan treats a guess like a requirement, the agent flags that point and continues with independent work.
 
 **Will a prohibition survive if I put it under exclusions?**
 

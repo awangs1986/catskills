@@ -1,5 +1,5 @@
 interface:
   display_name: "Refocus"
-  short_description: "Re-anchor a long session on its requirements and report drift"
+  short_description: "Trace drift from the confirmed story to the working product"
 policy:
   allow_implicit_invocation: false
