@@ -34,7 +34,7 @@ vibe coding 翻车一般就两种：agent 压根没听懂，做出来个别的�
 - **`/vibe`**：一条命令解决"我现在该干啥"。它看一眼你的仓库，告诉你走哪条道，下一步敲哪条命令。你不用背整张地图。
 - **`/tell-a-story`** 只由你讲故事。你描述成品和使用体验，Agent 引导你补足讲不清的地方，按原文建立索引，确认后保存为 `story.md`。
 - **`/match-story`** 先检查产品是否逻辑闭环、可实施、可验证。三项满足就停止追问产品问题。Agent 只邀请一次，征得你同意后才从整体设计谈到技术细节。技术路线除了满足前三项，还必须与确认过的故事一致。
-- **`/to-plan`** 生成本次开发的权威方案，写清产品设计和技术路线，优先复用成熟实现。方案说明每条共享规则由谁负责，怎样发现新入口绕过了它。架构有变化时，会用 Mermaid 画出局部关系并链接相关决策。每次修订都保留完整约定，单凭这份文件就能用 `/to-tickets` 拆票。
+- **`/to-plan`** 生成本次开发的权威方案，写清产品设计和技术路线，优先复用成熟实现。方案说明每条共享规则由谁负责、怎样发现绕行，用 Mermaid 画出架构变化，并指出重要交付风险。每次修订都通过覆盖审计列清哪些结果已就绪、受阻或已经满足。新会话只凭这份方案就能拆票。
 - **定期维护**。用 `fresh-code` 重查存量代码，按价值排列改进建议。`fresh-agent` 精简长期变臃肿的 AGENTS.md，清理过时内容、合并重复规则；`fresh-spec` 对照当前代码更新过时规格，同时保留未实现需求。
 - **会话兜底**：`refocus`、`handoff`、`takeover`。聊偏了、要换地方、会话直接没了，都有招。
 - **`/askcat`**：一只猫在一个 HTML 页面上，把你装的每个 skill 用大白话讲一遍，说的是你的话。
@@ -226,7 +226,7 @@ npx skills@latest add awangs1986/catskills
 | Skill | 为什么原来缺它 |
 | --- | --- |
 | [`fresh-agent`](./skills/engineering/fresh-agent/SKILL.md) | 精简长期维护后变臃肿的 AGENTS.md：清理有证据表明已过时的内容、合并重复规则、整理结构，保留有效约束和审批要求。 |
-| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | 在一份方案里写清产品设计和技术方案。每条硬性要求都注明依据，可调整的做法单独记录。拆票时能直接查到验收方法、必要的前置条件和受阻范围。 |
+| [`to-plan`](./skills/engineering/to-plan/SKILL.md) | 从每条需求的来源追踪到设计、验收证据和拆票指导。分别标明哪个修订有效、哪些工作已就绪。查看[覆盖审计示例](./docs/examples/plan-coverage.md)。 |
 | [`fresh-code`](./skills/engineering/fresh-code/SKILL.md) | 用新模型重查长期未改的功能，区分可复现的错误、具体改进和待验证的疑点。把选中的编号交给 `/to-plan`。 |
 | [`fresh-spec`](./skills/engineering/fresh-spec/SKILL.md) | 对照当前代码更新过时 spec，提供来源证据，保留未实现需求并标明尚未解决的差异。 |
 | [`vibe`](./skills/engineering/vibe/SKILL.md) | 上游有个 `ask-matt`，二十七个 skill 全覆盖的路由器。一个人用不了那么多，这里换成一张小地图：每个岔路都有默认走法，再加一张 First run 卡片，和一段"隔两周回来，上次做到哪" |

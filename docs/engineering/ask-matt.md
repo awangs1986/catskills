@@ -39,6 +39,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 | Prepared work or session | Route boundary |
 | --- | --- |
 | A later decision changes one part of the design | [to-plan](./to-plan.md) with the active plan and the new decision. Check affected modules and earlier acceptance evidence before revising tickets |
+| The current plan has partial readiness | Use its coverage audit to find independent outcomes for [to-tickets](./to-tickets.md). Keep blocked work visible until the missing decision is settled |
 | A new entry point may bypass an existing rule | [to-plan](./to-plan.md) identifies who owns the decision. [implement-spec](./implement-spec.md) checks the path before integration. [code-review](./code-review.md) checks the combined change against the earlier decision |
 | The plan omits a deliverable or conflicts with the confirmed story | [to-plan](./to-plan.md) with the original decisions. Restore the affected IDs and reconcile their design, checks and ticket guidance |
 | The project needs a separate specification | [to-spec](./to-spec.md) |

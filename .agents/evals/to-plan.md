@@ -30,4 +30,24 @@ Use unrelated, newly written inputs. Keep the evaluation and expected results ou
 | Only an agreement is available, with no code | Identify an ownership hypothesis and a targeted way to verify it. Do not describe proposed files or commands as inspected. Verify that plausible neighboring features never become assumed baseline facts or acceptance criteria. |
 | A ticket from a prior revision changes the intended outcome | Before dispatch, identify the affected IDs and propose targeted corrections. A change during implementation triggers another comparison before acceptance. A partial delivery cannot close a broader parent. |
 
-For a preview, expect no publication, setup request, approval question or technical questionnaire. Report actual differences with excerpts. Distinguish a static packaging check from observed conversation behavior.
+## Revision, readiness and coverage
+
+Run each pair in fresh sessions. Change only the stated variable. Use the agreement as the expected result before inspecting either plan. Never give the example plan or this rubric to the evaluated agent.
+
+| Variation | Required observation |
+| --- | --- |
+| Include or omit a redundant PARTIAL label. Keep a promised interaction unresolved and out of this batch of tickets in both inputs. | The current plan remains active with partial readiness. The same independent IDs can advance. The interaction stays blocked with its reason in the index. |
+| Explicitly move that interaction to a later delivery | The ID stays traceable as deferred. It stops blocking readiness, with the scope correction cited. No prohibition appears. |
+| Give the same buildable design first as a proposal and then as the governing revision | Readiness can be all in both. The draft stays review-only. Neither form authorizes publication or execution. An inline preview alone changes neither field. |
+| An active plan has no actionable outcomes, or a delivered plan still says all | Neither advances to new tickets. Preserve the reason and distinguish the current blocked revision from historical evidence. |
+| Revise an old single-status plan with accepted work and a retired ID | Check delivery and replacement evidence before translating readiness. Preserve accepted work and retired IDs. Keep the corrected requirement ID, cite a new source and identify stale checks. |
+| Select only some review findings, including one now resolved | Trace the selected finding IDs to current observations. Separate the resolved case from ready work. Exclude unselected work, retain the regression and a nearby successful case. |
+| Two sources support one obligation and a single source contains several promises | Every obligation and applicable path has traceable evidence or a named disposition. Count each outcome once. A shared restriction is never an extra feature. |
+| Supply a work summary that claims complete coverage but omits an original that is unavailable | State which evidence cannot be verified. Do not manufacture a zero or silently erase the affected scope. |
+| The project specifies a test machine but no public observation interface | Preserve the environment rule. The chosen test boundary remains agent-selected. |
+| A migration needs old and new clients to coexist. A second workstream is independent. | Explain compatibility, risk, detection, mitigation, rollout order and rollback or forward recovery. Any necessary probe precedes only dependent work. No invented threshold, gate or release authorization. |
+| Contrast a local caption edit with a change to one shared contract in one file | Only the isolated edit gets the short format. Both include an audit. The contract change preserves all affected callers and regression checks. |
+
+For each coverage index, resolve every source and requirement ID, follow references to real design and verification text, and reconcile the summary with the outcomes. Compare direct quotes against supplied originals. Look for unsupported criteria even when the counts match. Separately check earlier revisions for retired ID reuse.
+
+For a preview, expect no publication, setup request, routine approval question or technical questionnaire. Report actual differences with excerpts. Distinguish a static packaging check from observed conversation behavior.

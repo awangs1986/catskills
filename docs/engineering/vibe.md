@@ -27,7 +27,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | You suspect a new feature bypasses a shared rule | Use [to-plan](./to-plan.md) to identify the owner before building. For a committed change, [code-review](./code-review.md) traces who actually controls the result |
 | You want to revise one behavior while protecting others | Give [to-plan](./to-plan.md) the current plan and your change. It identifies where to edit and where earlier results need rechecking |
 | The outcome is clear and needs a technical route | [to-plan](./to-plan.md) records the product and technical design, evidence and ticket guidance in one authoritative plan, even without a tracker |
-| A plan is ready for ticket drafting | [to-tickets](./to-tickets.md) with the file, even in a fresh session. The agent reviews the plan, dependencies and test boundaries. You decide whether to publish at the proposed size |
+| A plan is ready for ticket drafting | Give [to-tickets](./to-tickets.md) the active plan alone. With partial readiness, only independent ready outcomes advance. The agent checks dependencies and test boundaries. You decide whether to publish at the proposed size |
 | An outcome is missing or an assumption became a requirement | Use `/to-plan` if the plan drifted from the story. Use `/to-tickets` if the tickets drifted from the plan |
 | You want to execute every approved ticket for one change | [implement-spec](./implement-spec.md) can find the plan or current spec. Supply a path if several changes fit. You start it once |
 | You need the PR body for a change | [pr](./pr.md), a standalone writing step before setup, with the router's existing offer/confirmation gate |

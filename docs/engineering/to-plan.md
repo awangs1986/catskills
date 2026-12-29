@@ -32,13 +32,29 @@ Supply the original discussion or decision sources. With repository access, the 
 | Part | What another agent can recover |
 | --- | --- |
 | Scope and revision | Which agreement and code baseline govern, what changed and which tickets need reconciliation |
+| Lifecycle and readiness | Whether this revision governs and how much of the remaining agreement can move forward |
 | Product design | Who uses the result, how their journey unfolds, what changes, which interactions matter and what they can observe at the end |
 | Technical design | Proven implementations and relevant alternatives, module boundaries, interfaces, data and control flow, state ownership, constraints, failure handling, trade-offs, dependencies and fallback |
 | Change impact | Where to start, which modules need edits, which callers need checking and which existing results should still hold |
+| Delivery risks | Material failure modes, how to recognize them and what to do during rollout or recovery |
 | Acceptance | Which outcomes and prohibitions are binding, why each one is justified, and how to prove it on every affected path |
 | Ticket guidance | The first independently demonstrable work, required outputs, safe parallelism, integration checks and blocked scope |
 
-The agent checks the agreement in both directions. Each promise must have a home. Each mandatory detail in the plan must have a source that supports exactly that obligation. Finally the agent rereads the plan in isolation to check that the next agent can reconstruct the work.
+The **coverage audit** at the end accounts for ready, blocked and already satisfied outcomes. It separates deferrals and retirements and flags missing sources, unmapped promises or unsupported criteria. A complex plan includes an index from each source through its requirement ID, design and checks to ticket guidance or an explicit reason to hold the work. See the [annotated example](../examples/plan-coverage.md).
+
+## Which work can move forward?
+
+The plan answers two questions separately. **Lifecycle** identifies the governing revision. Only `active` can guide new work. A `draft` can be reviewed. A `delivered` or `superseded` revision is history.
+
+**Readiness** covers the remaining agreement before anyone selects a batch of tickets.
+
+| Readiness | Meaning for an active plan |
+| --- | --- |
+| `all` | All remaining outcomes can go to ticket drafting. Real dependencies still determine build order. |
+| `partial` | Independent outcomes can advance. The plan identifies what blocks the rest. |
+| `none` | Nothing remains actionable. The plan records the reason. |
+
+Leaving work out of this batch or deciding to answer a question later keeps the promise visible. Moving it out of the current delivery requires an explicit decision. Previously accepted outcomes stay linked to their evidence, with regression checks when affected.
 
 ## Reuse and architecture
 
@@ -50,7 +66,9 @@ An **architecture invariant** is a property the project requires across changes.
 | --- | --- |
 | A new path performs a governed operation | The governing words and ID, the responsible module and a check that can expose a bypass even if the result looks right |
 | Ownership, dependencies or responsibilities change | A focused Mermaid diagram with a stable anchor and baseline revision. It separates observed relationships, proposed changes and unverified paths, with links to existing architecture records |
-| The structure stays the same | A reference to the existing view when useful. A local edit with no shared impact can still fit in four short lines after the title |
+| The structure stays the same | A reference to the existing view when useful. A ready local edit with one owner and no shared impact, migration or material rollout risk can fit in four lines after the title |
+
+The agent considers performance, resource use, security, privacy, accessibility, data integrity and recovery. Only material risks appear in the plan. A migration may need compatibility checks, signals to watch, a stopping condition and a safe way to roll back or recover forward. The agent investigates uncertainty before the work that depends on the result. Routine edits need no risk register.
 
 ## How much freedom does an implementer have?
 
@@ -61,9 +79,17 @@ An **architecture invariant** is a property the project requires across changes.
 | Illustration | Preserve the intended comparison without importing incidental details. |
 | Open or deferred work | Record it separately with the reasons and affected scope. Neither status creates a prohibition. |
 
-The plan quotes your approval when you specify where to test. It keeps suggested checks and their sources separate. Confirming the story alone leaves the agent free to select appropriate tests within project rules.
+A **test boundary** is the public interface where you can observe the promised result. The plan quotes your approval if you specified one. It records the machine or environment separately. Confirming the story alone leaves the agent free to select appropriate checks within project rules.
 
 ## Common questions
+
+**Will an older plan with a single status still work?**
+
+Yes. The agent treats the old `active`, `partial` and `draft` labels as hints about readiness. It checks the original scope and whether the revision has been delivered or replaced before using it. Existing identifiers survive. Without project conventions, new sources, requirements and questions start at `SRC-01`, `REQ-01` and `GAP-01`.
+
+**Does a complete coverage audit mean the feature passed?**
+
+No. It tells you where the plan accounts for each promise. Several sources can support one requirement, and one source can contain several. An unverified source stays visible. Runtime evidence comes from the implementation and verification steps.
 
 **What keeps the next feature from copying a shortcut?**
 
@@ -87,7 +113,7 @@ Send just `plan.md` to an agent with [to-tickets](./to-tickets.md). It contains 
 
 **What if the plan only covers part of the story?**
 
-An omitted deliverable is a planning error. A partial plan identifies every blocked outcome and its reason. Only the independent ready work proceeds to tickets. A draft has no executable scope yet. Once a release ships or the plan is superseded, it becomes history.
+An omitted deliverable is a planning error. A plan with partial readiness still accounts for the whole agreement. Only the independent ready work in the active revision proceeds to tickets.
 
 **Do I have to run `/to-spec` before or after this?**
 
@@ -121,7 +147,9 @@ Each independently promised outcome gets its own checks. Any agreed interaction 
 
 - A fresh agent can locate the first change, see which assumptions need checking and explain how to demonstrate success.
 - Each section and the shared rules it names explain how to accept that deliverable. Each shared restriction has a check on every affected path.
-- You can trace each binding outcome back to an agreement and forward to ticket criteria.
+- You can follow each binding outcome back to an agreement and forward to a ticket check or a named reason it cannot proceed.
+- You can distinguish a blocked promise from work you explicitly postponed, even if neither appears in this batch of tickets.
+- For a risky release, the plan identifies a failure signal and a recovery option. A local edit still has a short coverage statement.
 - A consequential dependency or reuse choice has a credible source and trade-off, and the proposed structure can accommodate likely related changes without broad unrelated edits.
 - A follow-up change leaves unrelated decisions intact. A fresh agent can identify the expected edit, name a shared contract at risk and explain how to check it where relevant.
 - You can tell which paths will pick up a correction in the owner and which would still apply an older rule.

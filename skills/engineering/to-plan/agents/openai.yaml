@@ -1,5 +1,5 @@
 interface:
   display_name: "To Plan"
-  short_description: "Plan changes around module ownership and ticket evidence"
+  short_description: "Plan architecture, delivery risks and ticket coverage"
 policy:
   allow_implicit_invocation: false
