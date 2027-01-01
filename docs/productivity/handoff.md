@@ -36,7 +36,7 @@ Three of the five options at a phase boundary preserve different things: `/compa
 | Source in use | What the next person receives |
 | --- | --- |
 | [Story](../engineering/tell-a-story.md) | The intended experience, path, confirmed revision and relevant original entries or corrections by ID |
-| [Plan](../engineering/to-plan.md) or existing spec | Which design and acceptance checks govern this change, where to read them, what is ready and what is blocked |
+| [Plan](../engineering/to-plan.md) or existing spec | Which design and checks govern, the plan ID and revision, the index pointer for related work when available, what is ready and what is blocked |
 | [Tickets](../engineering/to-tickets.md) | References, progress, dependencies and any stalled work |
 | Conversation | Decisions and corrections with their message references, especially anything that lives only in the chat |
 | Work so far | What was actually observed, supporting files or commits, local changes and gaps the destination needs to check |

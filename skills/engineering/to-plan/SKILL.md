@@ -1,12 +1,20 @@
 ---
 name: to-plan
-description: "Write or revise a self-contained development plan with sourced requirements, architecture, delivery risks, ticket guidance and a coverage audit."
+description: "Write or revise a self-contained development plan and maintain a repository index of related plans, decisions and revisions."
 disable-model-invocation: true
 ---
 
 # To Plan
 
 Write **one self-contained Markdown plan**. Its active revision governs product design, engineering, ticket scope and technical acceptance for this change. A fresh agent must be able to draft faithful tickets from the plan alone, without the chat, repository, story or an intermediate spec. Planning grants no permission to set up a tracker, publish, implement or release.
+
+## Before planning, find the repository index
+
+On every invocation with a repository, read its root agent instructions first. Follow the plan index pointer. If absent or broken, check project conventions and existing plan catalogs, including `docs/plans/`, before choosing a location. Reuse the canonical index and its format. A general docs index can link to it. Prefer `docs/plans/index.md` when creating one. Preserve unrelated indexes and resolve competing locations from project guidance.
+
+Honor explicit references. Use the index to locate the requested change, its parent, dependencies and prior revisions. Verify scope, revision, lifecycle and readiness in the originals before choosing a plan. Never pick by recency, combine parallel changes or infer approval from an entry. Clarify only a remaining ambiguity that changes the work.
+
+Check for unlisted or moved plans, including project-specific paths, root `plan.md`, `docs/plans/` and ignored `.scratch/*/plan.md`. Start with paths and headers. Exclude examples and templates from live plans. Open relevant originals in full. Stay within the project and authorized references. Capture the previous revision and its relationships before editing.
 
 ## 1. Recover the full agreement
 
@@ -70,7 +78,7 @@ Screen each change for maintainability, performance and resource use, security, 
 
 ## 4. Determine what the plan can govern
 
-Give every plan, including an inline preview, its own revision starting at `r1` unless the project specifies otherwise. Keep it distinct from the story revision. On a material change advance it, preserve the full agreement and record the prior revision, before and after, source, reason, affected tickets and stale evidence by ID. Recheck consumers even when their files stay unchanged.
+Keep a stable plan ID across revisions and moves. Use the project convention or an unused `PLAN-01` style ID. Give each distinct plan its own ID and revision starting at `r1`, including inline previews. Keep the story revision separate. On a material change advance the plan revision, preserve the full agreement and record the prior revision, before and after, source, reason, affected tickets and stale evidence by ID. Recheck consumers even when their files stay unchanged.
 
 Record two independent fields. A preview describes the output format. It grants no approval.
 
@@ -87,13 +95,14 @@ State the resulting ticket scope in the plan. Only ready outcomes of the active 
 
 Use the project's document language, otherwise the user's. Write facts once. Include the substance of each obligation in the plan even when linking to originals. Both formats must let a fresh agent recover scope, authority, readiness, design, verification and ticket guidance.
 
-**Local edit.** Use a title and four short lines for one ready change inside one known module. Use the longer format for shared impact, changes to contracts, dependencies or ownership, migrations or material release risks. Combine revision, scope and states on line one, sourced IDs and observable change on line two, owner, edit and preserved behavior on line three, and check, ticket guidance and audit on line four. Include any mandated boundary and its source. Expand if material facts would be lost. Run the same audit.
+**Local edit.** Use a title and four short lines for one ready change inside one known module. Use the longer format for shared impact, changes to contracts, dependencies or ownership, migrations or material release risks. Combine plan ID, revision, scope and states on line one, sourced IDs and observable change on line two, owner, edit and preserved behavior on line three, and check, ticket guidance and audit on line four. Include any mandated boundary and its source. Expand if material facts would be lost. Run the same audit.
 
 **Other changes.** Adapt this outline, omitting irrelevant sections. Repeat the deliverable section for each independent product and agreed interaction. Define shared rules once and attach the ID and a local check to each affected path.
 
 ```md
 # <change>
-Plan revision: <revision> | Scope: <original purpose, delivery and code base>
+Plan ID: <stable ID> | Plan revision: <revision> | Scope: <original purpose, delivery and code base>
+Related plans: <relationship, plan ID and revision, link, relevant output or decision>
 Lifecycle: <draft / active / superseded / delivered> | Readiness: <all / partial / none>
 Ready: <IDs> | Blocked: <IDs, reasons and resolution> | Satisfied: <IDs and evidence>
 Sources and revisions: <references, corrections, prior decisions, approvals and changes>
@@ -135,7 +144,24 @@ Before returning either format, repair gaps and recheck the affected entries.
 
 End with one visible **coverage audit**. Summarize ready, blocked and satisfied outcomes by ID or count, with deferred and retired items separate. Report unmapped obligations and unsupported acceptance clauses. Count each outcome once, even with several paths. For a local edit, append the covered ID and any gaps to the check line. Identify gaps by ID or source and explain their impact. Mark unverifiable coverage unknown. Never infer completeness from matching totals or claim unperformed checks.
 
-Use the requested path, project convention or `.scratch/<change>/plan.md`, in that order. Read existing content first. For a saved plan report path, revision, lifecycle, readiness and material gaps. Recommend `/to-tickets <plan reference>` only for ready work in the active revision. The user starts that command. For previews or read-only workspaces return only the Markdown plan without conversational text or closing marker.
+## 7. Save and maintain the repository index
+
+For previews, inline-only requests or read-only workspaces, return only the Markdown plan. Write no files. Otherwise save to the requested path, existing matching plan, project convention or `.scratch/<change>/plan.md`, in that order. Respect explicit write limits and approval rules. Read the destination first. Protect other plans and active revisions from draft overwrites.
+
+On **every repository save**, including small edits, reconcile the index with the saved files. Backfill earlier plans on first use. Recheck for omissions and stale entries on subsequent runs. Use compact Markdown with links relative to the containing file.
+
+- **Inventory.** Lead with totals after saving, the roots and file types counted, plan counts by lifecycle and related document counts by kind. Use the project's documentation scope or count first-party Markdown files including local plans, the index and root instructions. Exclude generated and vendor trees. Count each file once across aliases, links and revisions. Identify local-only paths, missing files and incomplete scans separately. Group plans by goal, active work first.
+- **Plans.** Maintain one current entry per plan ID with purpose, path, revision, lifecycle and readiness. Link its story and revision, architecture views, ADRs and tickets when available. For older plans without IDs, record the mapping in the index. Preserve unknown facts as unknown.
+- **Relationships.** Record directed links such as `part of`, `depends on` with the required output, `extends` and `supersedes` only where sources support them. A new sibling or draft leaves other plans in force. Carry essential terms into the plan itself.
+- **History.** Retain each material transition once, including in-place revisions, moves, splits and replacements. Give the prior and resulting IDs, revisions, what changed, why and an available source reference. Preserve earlier history. Flag unresolved links instead of dropping records.
+
+Ensure the root `AGENTS.md` has one concise pointer to the actual index, creating the file if needed. Honor an established equivalent such as `AGENT.md` or `agent.md` and preserve symlinks. Adapt the following line to the project's language and path.
+
+```md
+Before planning or resuming work, including after context compaction, open the [plan index](docs/plans/index.md). Find the matching active plan, follow relevant dependencies and verify the revision in the plan itself.
+```
+
+Preserve unrelated text and concurrent edits. Re-read before writing, merge by ID and verified path, and skip unchanged writes. Follow the pointer back to the index and saved plan. Check counts, links and history. Report the plan and index paths, revision, lifecycle, readiness and gaps, including partial writes. Repair incomplete updates on retry without duplicate rows, history or pointers. Recommend `/to-tickets <saved plan path>` only for ready work in the active revision. The user starts that command.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

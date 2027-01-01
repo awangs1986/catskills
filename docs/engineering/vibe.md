@@ -25,7 +25,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | Something broke, flaky, or slow | Fix lane, split on whether you already know the cause: `tdd` straight in, or the gated `diagnosing-bugs` loop |
 | A branch you want checked | `/code-review main`, and what to do with each axis of findings |
 | You suspect a new feature bypasses a shared rule | Use [to-plan](./to-plan.md) to identify the owner before building. For a committed change, [code-review](./code-review.md) traces who actually controls the result |
-| You want to revise one behavior while protecting others | Give [to-plan](./to-plan.md) the current plan and your change. It identifies where to edit and where earlier results need rechecking |
+| You want to revise one behavior while protecting others | Give [to-plan](./to-plan.md) your change. The agent can follow the index linked from the root instructions to recover the right plan, dependencies and revision history |
 | The outcome is clear and needs a technical route | [to-plan](./to-plan.md) records the product and technical design, evidence and ticket guidance in one authoritative plan, even without a tracker |
 | A plan is ready for ticket drafting | Give [to-tickets](./to-tickets.md) the active plan alone. With partial readiness, only independent ready outcomes advance. The agent checks dependencies and test boundaries. You decide whether to publish at the proposed size |
 | An outcome is missing or an assumption became a requirement | Use `/to-plan` if the plan drifted from the story. Use `/to-tickets` if the tickets drifted from the plan |

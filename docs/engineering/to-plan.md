@@ -1,6 +1,6 @@
 ## What it does
 
-The active `plan.md` is **the authority for developing the current change**. It explains the intended product, records how to build it and gives [to-tickets](./to-tickets.md) enough information to draft and check tickets without the original conversation or repository.
+The active `plan.md` is **the authority for developing the current change**. It explains the intended product, records how to build it and gives [to-tickets](./to-tickets.md) enough information to draft and check tickets without the original conversation or repository. A repository index helps the next session find that plan and its history.
 
 Your confirmed story remains the source of product intent. The plan preserves that meaning across the design, implementation, and acceptance checks. If the design conflicts with the story, revise the design. A changed product decision must be reflected in the plan before dependent tickets change.
 
@@ -19,13 +19,27 @@ You invoke this by typing `/to-plan`. The agent won't reach for it on its own.
 | The team can describe success and wants a technical approach | `/to-plan` in the discussion or with a reference to it |
 | You selected findings from [fresh-code](./fresh-code.md) | `/to-plan <report path> <selected IDs>` keeps the selected IDs and checks the evidence against current code |
 | People disagree about a result or a counterexample | [grill-with-docs](./grill-with-docs.md) to settle that question |
-| You changed one part of an existing feature | `/to-plan` with the current plan and your correction. The revision identifies the affected design, tickets and checks |
+| You changed one part of an existing feature | Describe the correction to `/to-plan`. It looks up the existing plan, then identifies the affected design, tickets and checks |
+| A long discussion was compacted and several plans are in flight | Start at the plan index linked from the root agent instructions. Find the work by goal and check the linked revision before resuming |
 | A current plan already covers the outcomes | [to-tickets](./to-tickets.md) with that plan |
 | The project explicitly requires a published [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](./to-spec.md) remains available |
 
 ## Prerequisites
 
-Supply the original discussion or decision sources. With repository access, the agent checks the relevant code and tests. Otherwise it marks the baseline as unknown and labels proposed files and commands. Planning needs no tracker. The default location is `.scratch/<change>/plan.md`. You can also request an inline plan.
+Supply the original discussion or decision sources. With repository access, the agent checks the relevant code and tests. Otherwise it marks the baseline as unknown and labels proposed files and commands. Planning needs no tracker. New plans default to `.scratch/<change>/plan.md`. Inline previews and read-only requests leave files untouched.
+
+## Finding a plan after context compaction
+
+Every repository run starts at the root agent instructions. The first save links the project's existing plan index or creates `docs/plans/index.md` and links it from `AGENTS.md`. An existing project equivalent such as `agent.md` works too. That single pointer tells future sessions when to read the index and how to verify the selected plan.
+
+| In the index | What you can recover |
+| --- | --- |
+| Inventory | How many project documents were found, the counting scope, distinct plan files by lifecycle and related documents by type. Local-only files and gaps are visible |
+| Plans grouped by goal | Stable plan ID, purpose, file link, revision, lifecycle and readiness, plus relevant stories, architecture views, decisions and tickets |
+| Relationships | Parent work, the specific output required from a dependency, extensions and confirmed replacements |
+| History | Which revision changed, what changed and why, including moves and splits. A revision saved at the same path keeps its earlier history |
+
+Each save refreshes the index, including the four-line plan for a small change. Follow the links for the relevant branch of work. The plan itself still contains the requirements, design and checks a fresh ticket writer needs.
 
 ## What belongs in one plan
 
@@ -83,6 +97,18 @@ A **test boundary** is the public interface where you can observe the promised r
 
 ## Common questions
 
+**Will the first run pick up plans I wrote months ago?**
+
+Yes, when the files are available. The agent checks project-specific locations, `docs/plans/`, the root plan and hidden `.scratch/` plan folders, including local plans Git ignores. It can assign an older plan a stable ID in the index while preserving the original file. Missing documents or uncertain relationships remain visible as gaps.
+
+**What if two plans are active or the index is stale?**
+
+The agent checks the requested scope and linked originals. Separate workstreams can be active at the same time. A draft may propose a replacement while the original plan still governs. The next save reconciles stale entries and preserves unrelated notes. If two candidates still fit and would change the work, the agent asks which one you mean.
+
+**Does the index travel to another checkout?**
+
+The pointer, index and referenced files each need to be available there. A local-only plan can be recovered in the same checkout after compaction. A second checkout needs access to the underlying file too.
+
 **Will an older plan with a single status still work?**
 
 Yes. The agent treats the old `active`, `partial` and `draft` labels as hints about readiness. It checks the original scope and whether the revision has been delivered or replaced before using it. Existing identifiers survive. Without project conventions, new sources, requirements and questions start at `SRC-01`, `REQ-01` and `GAP-01`.
@@ -97,7 +123,7 @@ The plan applies a decision by the operation it governs, even if the new feature
 
 **Does the plan replace our architecture records?**
 
-No. The plan links to the overview and effective decisions and includes enough detail to draft tickets offline. For a new lasting decision it identifies where future changes should find it. Planning produces one document and leaves your project's decision process intact.
+The plan links to the overview and effective decisions and includes enough detail to draft tickets offline. For a new lasting decision it identifies where future changes should find it. The index links back to those sources. Your project's decision process still applies.
 
 **What if I change just one behavior in a later conversation?**
 
@@ -154,7 +180,8 @@ Each independently promised outcome gets its own checks. Any agreed interaction 
 - A follow-up change leaves unrelated decisions intact. A fresh agent can identify the expected edit, name a shared contract at risk and explain how to check it where relevant.
 - You can tell which paths will pick up a correction in the owner and which would still apply an older rule.
 - An earlier release's temporary restriction stays in its historical context.
-- Planning produces one document. You still approve the breakdown before tickets are published.
+- A fresh session can follow the root pointer to the correct revision and trace dependencies. Saving it again leaves a single entry and a single pointer.
+- A ticket writer can work from the selected plan alone. You still approve the breakdown before publication.
 
 ## Where it fits
 

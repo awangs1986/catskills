@@ -38,7 +38,7 @@ When [fresh-code](../engineering/fresh-code.md) is installed, its picker path st
 
 When available, the [setup](../engineering/setup-matt-pocock-skills.md) card shows `/setup-matt-pocock-skills quick` for local Markdown tickets and isolated Git worktrees. The full command still supports shared trackers.
 
-With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise to a [to-tickets](../engineering/to-tickets.md) check or see why it is blocked in the coverage audit. The plan card explains how to find owners, architecture decisions, diagrams, risks and regression checks. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
+With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise to a [to-tickets](../engineering/to-tickets.md) check or see why it is blocked in the coverage audit. The plan card explains how to find related plans and history through the repository index, then locate owners, architecture decisions, diagrams, risks and regression checks. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
 
 When [refocus](../engineering/refocus.md) is installed, the picker can help you find where a live session went off course. The card explains how to trace a confirmed story through the plan, tickets and actual behavior, even when all the tickets pass.
 

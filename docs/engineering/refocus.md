@@ -23,7 +23,7 @@ Type `/refocus` in the current session. Only you can start the check.
 
 ## Prerequisites
 
-You can supply a story, plan, spec, ticket or issue. With no argument the agent follows the current change, including the project's story location and `.scratch/<change>/story.md`. A confirmed inline story works too. No tracker setup or new document is required.
+You can supply a story, plan, spec, ticket or issue. With no argument the agent follows the current change, including the project's story location and `.scratch/<change>/story.md`. A plan index can lead it back to earlier revisions and their sources. A confirmed inline story works too. No tracker setup or new document is required.
 
 ## Where did the change go off course?
 

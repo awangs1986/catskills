@@ -27,7 +27,7 @@ For a task contained entirely in conversation, work directly from those messages
 ## Which source answers which question?
 
 - A confirmed **story** defines the intended experience. Point to original entries, confirmation and relevant corrections. Keep drafts and proposals separate.
-- The current **plan** governs product and technical design, binding constraints, ticket scope and acceptance. Give its own revision, the story revision it uses if any, ready work and blocked IDs. A current spec can serve an existing spec workflow.
+- The current **plan** governs product and technical design, binding constraints, ticket scope and acceptance. Give its ID and revision, the story revision it uses if any, ready work and blocked IDs. For related plans, include the repository index pointer when available and verify the relevant links. A current spec can serve an existing spec workflow.
 - **Tickets** track execution. Link the tracker or files and identify approved, integrated, pending and stalled work, dependencies and progress when known.
 - **Current artifacts and checks** establish what exists and what was observed. Report a disagreement with the intended result at the earliest known point. Keep the source and consequence visible.
 

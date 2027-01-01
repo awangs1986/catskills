@@ -126,7 +126,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
 | `/match-story` | Check the product journey, feasibility and proof. Offer one optional technical round and check any route against the story |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
-| `/to-plan` | The active plan governs product design, implementation and acceptance. Revisions link architecture decisions to affected paths, diagrams when structure changes, regression checks and tickets |
+| `/to-plan` | The active plan governs product design, implementation and acceptance. Each save updates the repository index with related plans and revision history. Follow the root agent instructions to recover the right plan after compaction |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
@@ -436,6 +436,7 @@ docs/adr/NNNN-*.md                  decisions you don't want re-argued
 docs/agents/issue-tracker.md        where issues live (written by setup)
 docs/agents/domain.md               how to read the domain docs (written by setup)
 docs/agents/feedback-loops.md       the check commands and their timings (written by setup-feedback-loops)
+docs/plans/index.md                 default index of saved plans, their relationships and revision history
 .scratch/<feature>/story.md         the approved product story, when used
 .scratch/<feature>/plan.md          product and technical design governing this change until delivery or supersession
 .scratch/<feature>/spec.md          optional product draft or existing spec, check its scope

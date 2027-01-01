@@ -282,7 +282,7 @@ skill 本身英文写的，下面是中文说明，名字命令跟英文版一�
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**：扫一遍代码库，找值得加深的模块，出一份看得懂的 HTML 报告，你挑一个，它追着你问到底。
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** 加 `quick` 就能用本地 Markdown 工单和 Git worktree。也可以运行完整向导配置跟踪器、标签和领域文档。
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**：把别的 skill 要用的反馈回路(typecheck、lint、测试、格式化、冒烟测试、开发日志、浏览器、pre-commit 门禁)接好，每条都亲手弄红一次，命令记到 `docs/agents/feedback-loops.md`。每个仓库跑一次，换技术栈再跑。
-- **[to-plan](./skills/engineering/to-plan/SKILL.md)** 记录本次开发的产品设计和技术方案。拆票、实施和验收都以当前有效版本为准。
+- **[to-plan](./skills/engineering/to-plan/SKILL.md)** 记录本次开发的产品设计和技术方案。每次保存都会维护仓库的方案索引，默认放在 `docs/plans/index.md`。上下文压缩后，沿着 `AGENTS.md` 中的指针就能找回当前方案、关联文档和修订历史。
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** 按需发布传统规格文档。
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** 对照当前方案检查工单有没有漏掉承诺或擅自增加要求。Agent 自行复核依赖和测试边界。你只需决定是否按这个粒度发布。
 - **[implement](./skills/engineering/implement/SKILL.md)**：兼容旧调用；新开发优先使用 `/implement-spec`。

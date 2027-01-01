@@ -27,7 +27,7 @@ The agent follows paths and message references for the same change. It distingui
 | Available source | What it establishes |
 | --- | --- |
 | [Confirmed story](../engineering/tell-a-story.md) | The experience you approved, including the effective revision and any corrections |
-| [Current plan](../engineering/to-plan.md) | The product and technical design, acceptance criteria and which work can proceed |
+| [Current plan](../engineering/to-plan.md) | The product and technical design, acceptance criteria and which work can proceed. The repository index helps locate moved plans and their successors |
 | Tickets | What was approved, integrated, blocked or left unfinished |
 | Conversation | Original goals, decisions and corrections, including agreements never written elsewhere |
 | Files and observations | Which results the new session can verify and which remain uncertain |

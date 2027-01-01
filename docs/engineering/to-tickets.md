@@ -15,6 +15,7 @@ You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-c
 | Where you are | What to run |
 | --- | --- |
 | Someone sent you a complete plan, with no chat or repository | `/to-tickets plan.md` to draft the breakdown in a fresh session |
+| You have a plan ID or lost the path after compaction | The agent can find the plan through the repository index and verify the actual revision. Related plans stay outside the ticket set unless included in the agreed scope |
 | You have a spec issue and the build spans several sessions | `/to-tickets`, or `/to-tickets #<spec_issue>` |
 | The agreement is still in the conversation | Use [to-plan](./to-plan.md) for a portable technical handoff. `/to-tickets` can also read the thread directly |
 | A small planned change fits one context window | Prepare one demoable ticket if sufficient, then [implement-spec](./implement-spec.md) |

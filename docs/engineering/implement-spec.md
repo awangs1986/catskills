@@ -60,7 +60,7 @@ The coordinator keeps the tracker in the original checkout, gives the worker the
 
 **What happens if I just type `/implement-spec` in a new session?**
 
-The agent follows the ticket references and project conventions. For example, `.scratch/search/issues/` leads it to `.scratch/search/plan.md`, even when Git ignores that directory. It checks the change, release and ticket criteria. A current spec can supply the agreement if the plan is absent. With multiple plausible changes, it shows the candidates and asks which to use before dispatch.
+The agent follows ticket references, the repository plan index when available and project conventions. For example, `.scratch/search/issues/` leads it to `.scratch/search/plan.md`, even when Git ignores that directory. It checks the actual plan, release and ticket criteria. Related plans keep their own execution scope. A current spec can supply the agreement if the plan is absent. With multiple plausible changes, it shows the candidates and asks which to use before dispatch.
 
 **Do I have to start each newly available ticket?**
 

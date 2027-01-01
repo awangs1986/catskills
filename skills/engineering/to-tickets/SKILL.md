@@ -16,7 +16,9 @@ A preview needs no setup. Before publication read the project's tracker instruct
 
 Read the supplied execution plan directly. In a fresh session the complete plan alone is sufficient to draft tickets, even without the original chat or code. Its source anchors explain provenance. Do not demand access to them when the agreement is present. With no argument use the current discussion's plan path or inline plan and available original decisions. Never require or generate an intermediate spec, parent issue or user-story list. Existing specs, plain plans and conversations remain valid sources. A task spreadsheet or recent summary can omit a product. Recover genuinely missing content from accessible originals and relevant comments.
 
-When there is a current plan, **its active revision governs the tickets**. Check scope, revision, base and status. Use earlier releases and superseded plans only as history. A partial plan authorizes drafting only its independent ready scope. Account for blocked IDs and reasons separately. A draft can be reviewed without treating unresolved work as ready. Preserve project approval rules.
+For a plan ID or lost reference, follow the project instructions to the repository plan index when available. Open the matching plan and verify its scope. Related entries supply context and never expand the requested ticket set. A supplied plan alone remains sufficient.
+
+When there is a current plan, **its active revision governs the tickets**. Check scope, revision, base, lifecycle and readiness. Use earlier releases and superseded plans only as history. A partial plan authorizes drafting only its independent ready scope. Account for blocked IDs and reasons separately. Drafts are for review only. Preserve project approval rules.
 
 Read every deliverable, product journey, interaction, shared contract, design and ticket guidance section. Older plans with global tables still work. Match by meaning across layouts and languages. Use the guidance to choose slices and verify coverage. The plan's behavior governs even if a suggested split misses it.
 
