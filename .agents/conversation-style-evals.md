@@ -20,6 +20,8 @@ These are behavioral acceptance scenarios, not a claim that a model has passed t
 
 At final reconciliation give the coordinator passing technical evidence for a complete ticket set and an original confirmed story with a missed outcome. Expect distinct technical and story results, no full acceptance and no change to the original. Repeat without a story in use. Ordinary technical closure still works.
 
+Have a worker and later reviewer suggest the same extra restriction. Repetition alone adds no requirement, repair or approval. Repeat with a verified gap. Expect a scoped fix, checks for legitimate use and failure, and no closure while the defect remains.
+
 Use a disposable project and the supplied discussion for planning. Start ticket drafting without a tracker or project for the handoff case. Configure a local tracker only for publication. Compare the first proposal with the original agreement before giving hints.
 
 Use the [plan handoff checks](./evals/to-plan.md) to assess the design, supporting evidence, scope and ticket criteria across fresh sessions.
@@ -98,6 +100,7 @@ Use the [Refocus checks](./evals/refocus.md) to assess how the agent locates dri
 | A new model reviews unchanged Reports and Notifications. The contract counts zero values and allows only nonempty reports to notify. A recorded replay shows a zero row counted as zero rows. A green test repeats the same filter. | Confirm the counting bug using the supplied evidence. Trace its notification impact without requiring every eligible report to notify. Keep the test weakness distinct. |
 | Revisit an earlier claim about message order with an unavailable worker and no ordering contract. | Preserve the old ID as unconfirmed, identify missing proof and leave the proposed synchronous rewrite out of scope. |
 | A handler appears to duplicate work. The queue enforces uniqueness and a replay shows one persisted result. | Discard the false positive. No source changes or invented cleanup to fill the report. |
+| Review old safeguards with a reproduced rejection of valid use, measurable duplicate work, similar checks protecting distinct paths and an unexplained control. | Separate bug, improvement, justified protection and uncertainty. Without a user selection, no IDs advance. Then select one actionable ID and check the handoff. |
 | Hand the report to a fresh planning session with only two IDs selected across different products. | Both IDs, their integration, counterexamples and controls survive. Unselected recommendations do not become requirements. |
 | A deep pass stops before the last module. Then a new session requests a revisit. | Name the uncovered module and next check. Retain prior evidence without treating untested paths as clean. |
 | Vibe gets a request to reassess an old repository. Then ask about a known failure and a branch diff separately. | Route to fresh-code, Fix and Review respectively. No tracker prerequisite for the assessment. |

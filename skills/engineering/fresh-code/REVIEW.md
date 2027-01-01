@@ -6,6 +6,7 @@ Use these as prompts for investigation. Skip irrelevant categories. A pattern ne
 | --- | --- |
 | Business rules | Compare ordinary and boundary inputs with current promises. Check units, rounding, empty values and limits. |
 | Shared contracts | Compare producer and consumer on optional fields, defaults, ordering, error meanings and version compatibility. |
+| Safeguards | Which obligation or risk justifies each layer? What decision changes for its consumer? Check distinct failures, dependencies and recovery before calling it redundant. Show harm or cost and what must survive simplification. |
 | State and concurrency | Follow a retry, duplicate delivery, cancellation, out-of-order result or restart. Check the final state and number of effects. |
 | Error handling | Trace a failed operation back to the caller. Check for false success, partial completion and lost recovery information. |
 | Types and runtime data | Compare actual values with casts, assumptions about missing data and conversion across interfaces. |

@@ -9,10 +9,10 @@ argument-hint: "Optional story reference, scope or build"
 Give a read-only verdict at any stage. Work from existing evidence. **Reply in chat only.** No writes, saved reports, fixes, launches, external calls or follow-up actions. Never start verification or run a check that might change state. Report the evidence gap instead.
 
 1. **Recover intent first.** Follow the requested scope and reference, or use the project index to find the confirmed original. Inline originals work. Check the revision, entry IDs, context for short answers and passage-level corrections. If no story was used, say so. Mark missing, disputed or unconfirmed scope unverifiable. Continue with the rest.
-2. **Walk the experience.** For each independent outcome and agreed interaction, trace the actor's goal, actions, response and result. Include limits and forbidden effects. Check for dropped promises, unsupported additions and changes that break the user's mental model. Respect approved evolution, deferred work and adjustable methods.
-3. **Compare with observations** for the same scope and build. Use available artifacts or demonstrably read-only inspection. Trace discrepancies to the earliest supported break in the plan, tickets or behavior. Documents can prove a planning omission. Passing tickets or source code alone cannot prove a runtime experience.
+2. **Walk the experience.** Trace each outcome and interaction from goal through actions and responses to result. Check limits, forbidden effects, omissions, unsupported additions and the user's mental model. Respect approved changes, deferrals and adjustable methods.
+3. **Compare with evidence** for the same scope and build. Do accumulated steps, approvals or safeguards undermine promised use or recovery? An unmentioned safeguard alone proves no drift. Trace the earliest supported break in plan, tickets or behavior. Documents can prove omissions. Code and green tickets alone cannot prove runtime behavior.
 
-Lead with what the person would experience. Give the story reference, revision and build if known. Group by outcome with entry IDs, expected result, actual evidence and consequence.
+Lead with the user impact. Cite story, revision and known build. Group entry IDs, expectations, observations and consequences by outcome.
 
 - **MATCH** for demonstrated alignment.
 - **DRIFT** for a supported contradiction, lost promise or false completion.

@@ -40,7 +40,7 @@ Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh 
 
 Successfully integrated work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
 
-After integration, the orchestrator runs typecheck and the full suite, then [verify](./verify.md) against the plan, every ticket's criteria, and any `test-cases.md`; then [test-audit](./test-audit.md); then [code-review](./code-review.md), whose conditional security review also applies. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
+After integration, the coordinator runs typecheck and the full suite, then [verify](./verify.md) against the plan, ticket criteria and any `test-cases.md`, followed by [test-audit](./test-audit.md) and [code-review](./code-review.md) with conditional security review. FAILs, mutation survivors, uncovered criteria and confirmed findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
 
 Read the audit's **Claims** list. If a business rule is wrong, clarify the requirement before repairing the implementation. Unverifiable and by-hand cases stay visible. The final **Checks run** record lists actual commands, results, evidence, the integration commit, tracker state, and worktree cleanup.
 
@@ -49,6 +49,10 @@ Read the audit's **Claims** list. If a business rule is wrong, clarify the requi
 After an interruption, the coordinator checks the current scope and integration evidence before continuing. A side question leaves the task intact. Explicit changes, pauses and cancellations take priority.
 
 ## Common questions
+
+**Can a reviewer add a new restriction to a ticket?**
+
+Repeated suggestions alone carry no extra authority. Workers and reviewers check what existing safeguards miss and whether legitimate use still works. Real defects still need repair. Changes to agreed behavior still need your approval.
 
 **Can a ticket pass its functional tests and still need a fix before integration?**
 

@@ -34,6 +34,10 @@ Imagine you retry an export after a timeout. You receive a second success messag
 
 ## Common questions
 
+**Are two similar safeguards redundant?**
+
+They may protect different paths or cover different failures. A simplification proposal needs a concrete cost and a check that preserves the required protection. An unclear purpose stays unconfirmed.
+
 **Will a new model rewrite working code to suit its preferences?**
 
 The review only writes its report and isolated probes. The model checks design decisions and existing safeguards before recommending a change. Age and coding style alone are insufficient evidence.

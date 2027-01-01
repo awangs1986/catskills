@@ -43,7 +43,7 @@ Split compound promises into linked obligations. Allow several sources per ID. K
 
 **Only commitments, forbidden effects and binding decisions bind acceptance.** For each, include a minimal check, source ID or location and decisive original words or precise rule in the file. Quote only contiguous original text. Paraphrase without quotes when combining passages. Preserve who, where, when, limits, exceptions and duration. Could a compliant alternative fail the check? Move unsupported details to adjustable design or verification.
 
-Read proposals in context even when phrased as commands. Discussing a method or listing options cannot mandate it or exclude alternatives. Suggestions, past code, proposed safeguards, tools, layouts, thresholds and failure responses need independent authority to bind. A missing, open, excluded or postponed feature creates no prohibition by itself.
+Discussion, commands in proposals and option lists alone cannot mandate a method or exclude alternatives. Code, tests and notes repeating one assumption provide no independent authority. Require a source for mandatory safeguards, tools, layouts and thresholds. Check only promised failure behavior. Omit incidental response details from checks. Omission, uncertainty, exclusion or deferral alone forbids nothing.
 
 A **test boundary** is the public interface where the result and a meaningful failure can be observed. Record the execution environment separately. Default to no user-confirmed boundaries. Quote the user's exact instruction or approval to claim one. A story approval or proposed check alone is insufficient. Cite project mandates under their own IDs. Choose other checks yourself and distinguish supplied ideas from agent selections.
 
@@ -59,7 +59,7 @@ A **path** runs from an entry point to an observable effect. Its **owner** is th
 
 For each **architecture invariant** required across changes, give its binding ID, source, purpose, scope, owner and exceptions. Apply it to every relevant path including new ones. When one owner must decide, give each path a check that exposes copied logic or an ignored decision even if outputs match. Allow compliant indirect paths. Existing drift sets no precedent.
 
-Keep related rules together behind small stable interfaces. Prefer extending a suitable interface. Where practical, restrict direct access to the underlying operation or reuse dependency checks. Justify a separate path by the limits of reuse and the cost of keeping it consistent. Prefer the simplest design that covers the original purpose and keeps likely fixes local. Avoid speculative features and layers.
+Choose the simplest complete design that keeps fixes local. Extend small stable interfaces around related rules. Where practical, restrict direct access or reuse dependency checks. Justify separate paths by reuse limits and upkeep. Avoid speculative layers.
 
 For each changed area, identify the entry point, owner and focused test by verified path or symbol. Label proposed locations. Trace contracts to readers, writers and callers. Separate likely edits from regression checks. Explain necessary cross-module changes, the outcomes to preserve, their sources and how to detect breakage. Flag conflicting historical tests.
 
@@ -69,7 +69,9 @@ When responsibilities, dependencies or state ownership change, include a focused
 
 For substantial capabilities or consequential decisions, inspect in-repo options first. Research relevant mature open-source frameworks, libraries and reference implementations before recommending custom work when access permits. Check upstream docs, source, maintenance, platform and version fit, security, performance, licensing, attribution and integration, upgrade and replacement costs. Explain the choice against credible alternatives. For selected external work include URL, version or commit, license and notices, actual API or source location, reuse mode and constraints. Mark unverified claims. Skip irrelevant research for trivial edits. Install nothing and copy no implementation during planning.
 
-Screen each change for maintainability, performance and resource use, security, privacy, data integrity, compatibility, accessibility, observability and recovery. Write only material findings beside affected IDs. Apply the same sourcing rules to quality targets. Keep engineering precautions adjustable. Missing targets alone create no new requirements or blockers.
+Check maintainability, performance, resource use, security, privacy, data integrity, compatibility, accessibility, observability and recovery. Record only material risks by ID. Quality targets need authority. Missing targets alone create no obligations or blockers.
+
+Before adding or extending safeguards, identify the obligation, credible risk or failure existing controls leave uncovered. Weigh legitimate use and recovery. Keep optional safeguards and their checks outside binding criteria.
 
 - For a material risk, name the failure, likely impact, evidence for likelihood or uncertainty, signal, mitigation and fallback. A **probe** is the smallest investigation that could change the design. Schedule it before the work that depends on its result. Preserve independent progress.
 - For a migration, mixed versions or hard-to-reverse rollout, give the applicable sequence, compatibility in both directions, post-release signals, when to halt and how to roll back or recover forward. Include flags only when useful. Respect existing release permissions.

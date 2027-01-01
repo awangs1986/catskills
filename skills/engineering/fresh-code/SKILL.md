@@ -24,11 +24,11 @@ Combine a focus with a path or goal. Use a supplied report for a revisit, otherw
 
 ## 2. Follow behavior across the system
 
-Map entry points to outcomes using current agreements, public contracts, examples, glossary and design decisions. Separate enduring requirements from historical plans. Treat existing tests as claims to examine. A green test and its implementation may share the same mistaken assumption.
+Map entry points to outcomes using current agreements, contracts, examples, glossary and decisions. Separate lasting requirements from historical plans. Code, tests and notes can share one mistaken assumption.
 
-For each product, follow a real input through callers, state changes and downstream consumers. Compare what each side promises and observes. Check at least one plausible failure or boundary case per reviewed journey. Follow shared obligations through every affected route. Account for every named target, including integration between them.
+Cover all targets and interactions in scope. Trace real inputs through callers, state changes and consumers. Compare promises with observations. Check a plausible failure or boundary per journey and shared obligations on every affected route.
 
-Use [REVIEW.md](REVIEW.md) to select relevant checks. Prioritize consequences over stylistic differences. Before ranking anything, independently reread each cited location, look for a guard or intentional exception elsewhere, and merge symptoms with the same cause. Discard disproved claims and preference-only rewrites. A clean report is valid.
+Select checks from [REVIEW.md](REVIEW.md). Before ranking, reread each cited location, check for other safeguards and intentional exceptions, and group symptoms by cause. Discard disproved or stylistic claims. A clean report is valid.
 
 ## 3. Try to disprove each candidate
 
@@ -61,7 +61,7 @@ Save one new Markdown report under the project's review convention or `.scratch/
 - Start the findings with an index of `ID | verdict | impact | confidence | effort`. Give new findings, including improvements, unused IDs such as `FC-01`. Rank by consequence and confidence, then cost. Keep uncertainties separate.
 - For each ID, lead with what a person or caller experiences. Include location and symbol, requirement source, expected and actual results, reproduction or measurement.
 - For each actionable ID, include the smallest credible change, affected contracts, dependencies, behavior to preserve, and concrete regression and control checks with expected outcomes. Include enough facts to interpret them without the chat. Keep proposals distinct from requirements.
-- End with coverage gaps and the planning selection. Resolve a selection such as "all confirmed bugs" to specific IDs. For selected work, suggest `/to-plan <report path> <selected IDs>` when available, or reference the inline report and IDs. Account for each selected ID across all products. The user starts planning, ticket approval and implementation separately. An audit alone authorizes none of them.
+- End with coverage gaps. Only the user selects work. Map their choice to actionable IDs across products. Only then suggest `/to-plan <report path> <selected IDs>` or cite the inline report and IDs. Review authorizes no planning, publication or implementation.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

@@ -97,6 +97,10 @@ A **test boundary** is the public interface where you can observe the promised r
 
 ## Common questions
 
+**Do repeated tests and notes make an old safeguard mandatory?**
+
+They can all reflect one assumption. The plan checks what current rules or risks require, what existing protection covers and how a new restriction would affect normal use or recovery.
+
 **Will the first run pick up plans I wrote months ago?**
 
 Planning follows the relevant originals. For a project-wide inventory including older local plans, use `/setup-cat-skills rebuild`.

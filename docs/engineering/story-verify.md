@@ -12,6 +12,10 @@ Type `/story-verify` at any stage, or let the agent use it for a story acceptanc
 
 ## Common questions
 
+**Can every ticket pass while the story fails?**
+
+Yes. Several releases can add enough prerequisites to block a promised task or recovery path. The comparison identifies the impact on the person using it. An extra safeguard alone does not prove drift.
+
 **Can I use it before implementation is finished?**
 
 Yes. An outstanding promise is pending. A promise dropped from a supposedly complete plan can already be identified as drift.

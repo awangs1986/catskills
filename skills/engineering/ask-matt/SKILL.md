@@ -48,7 +48,7 @@ The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-diction
 A starting situation that generates work, then merges onto the main flow.
 
 - **You can picture the product but cannot write its requirements** → **`/tell-a-story`**. The user tells the story; the agent asks only about consequential gaps and saves the exact original entries with a category index in `story.md` after confirmation. After confirmation, expect one offer of `/match-story`. A direct request for `/to-plan` still wins. No setup needed.
-- **Does the result still match the story?** Use **`/story-verify`** for a read-only comparison at any stage. `verify` collects fresh runtime evidence. `/refocus` recovers a session.
+- **Does the result still match the story?** **`/story-verify`** checks outcomes and added barriers without writes. `verify` gathers evidence. `/refocus` recovers a session.
 - **You have a story and want to check readiness or discuss its technical approach** → **`/match-story <story reference>`**. Once the whole journey makes sense, can be delivered and has observable proof, product questions stop. Let `match-story` offer the technical round once. Preserve a choice already made. If accepted, the discussion moves from overall design to details and checks the route against the story. Carry the decisions and any blocked outcomes into `/to-plan`.
 
   For broader design exploration beyond the story, offer **`/grill-with-docs`** when requested. Go directly to **`/to-plan`** when the user wants the plan. Product drafts do not authorize ticket publication. Use **`/cattytest`** for designing proof cases.
@@ -70,7 +70,7 @@ Not feature work, just upkeep.
 - **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
 
 - **`/fresh-agent`** streamlines AGENTS.md and related instructions that have accumulated over a long-running project. It edits the files to remove proven stale guidance, merge repeated rules, and group scattered instructions, then explains the changes. Effective constraints and explicit approvals remain. Use it for bloated project instructions; `/writing-for-agents` is the general authoring reference.
-- **`/fresh-code`** reviews existing behavior even without a diff. Revisit unchanged paths after a model upgrade, separate reproduced bugs from improvements and open questions, then let the user take selected report IDs to `/to-plan`. For a known failure use `diagnosing-bugs`.
+- **`/fresh-code`** reviews existing code, including potentially redundant safeguards, even without a diff. Revisit after model upgrades. Separate bugs, improvements and uncertainty. Only user-selected findings go to `/to-plan`. For a known failure use `diagnosing-bugs`.
 - **`/fresh-spec`** refreshes an existing spec against current code with source evidence. It updates stale facts while retaining unmet requirements and recording unresolved differences. Use `/to-spec` only for an explicit published spec workflow, or `/refocus` to bring a drifting session back to that intent.
 
 ## Vocabulary underneath

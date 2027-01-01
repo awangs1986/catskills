@@ -22,11 +22,11 @@ If a prerequisite is missing, name just the missing step. Use `/to-plan` for an 
 
 ## Execute the graph
 
-Implement the current change on a single **integration branch**. Apply the steps below to the requested scope and respect its blockers. Resolve accepted work using the tracker's conventions.
-
-The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
+Use one **integration branch**. Dispatch approved tickets as their dependencies clear. Close accepted work per the tracker.
 
 Give workers the current plan reference, relevant IDs, tickets, research notes and previous commits. Include applicable project decisions, exceptions and diagram references, even for an inline plan or older spec. If an uncommitted source is unavailable in a worktree, pass the relevant original sections and shared constraints directly.
+
+For initial work and repairs, add or tighten safeguards only for a requirement, credible risk or failure existing controls miss. Preserve required controls and investigate unclear ones. Check legitimate use alongside failure paths.
 
 Use background implementer subagents for independent tickets when available and authorized.
 
@@ -88,7 +88,7 @@ Repair confirmed bypasses before merging. Investigate missing evidence and hold 
    - Run the final typecheck and full test suite using the project's configured commands.
    - Invoke the "verify" skill against the plan's commitments and forbidden effects, any supplied stories, every ticket's acceptance criteria and associated `test-cases.md`. Carry IDs into the evidence. Send each FAIL back through an implementer invoking "tdd" with a new red test. Keep unresolved FAILs open and report UNVERIFIABLE and by-hand cases to the user.
    - Invoke the "test-audit" skill with the same requirements and tickets. Send its **Next red tests** (mutation survivors, uncovered criteria, or empty claims) through the same repair loop. Keep its **Claims** list visible and unchanged for the user. A disputed business rule needs requirements clarification before repair.
-   - Invoke the "code-review" skill on the integrated result with the original base, active plan and tickets. Its own instructions govern conditional security review. Check each finding against its cited source, have a worker fix confirmed findings and apply step 5 to the fixes. Record evidence when rejecting an unsupported finding. Report unrelated historical drift and advisory risks, including judgement-call smells, separately without expanding scope.
+   - Invoke the "code-review" skill on the integrated result with the original base, active plan and tickets. Follow its conditional security review. Check findings against their sources. Treat repeated suggestions as one claim. Decline speculative hardening with evidence. Have workers fix confirmed findings through step 5. Report advisory risks and unrelated drift separately.
    - After a fix, rerun the affected checks and review the latest integration tip. Apply the same stall rules to repeated repairs. Proceed to acceptance only when no known FAIL, audit repair, or review finding remains unresolved. Preserve explicit approval requirements and report any acceptance decision the user still needs to make.
 
 8. Reconcile evidence by deliverable against the current plan revision. For story-led work, keep technical results separate from the confirmed experience. Reuse the story comparison from verification only for the same story revision, scope and integration tip. If missing or stale, invoke the "story-verify" skill when available. Check known conflicts even without it. Flag missing evidence as unverified. Storyless work uses the existing technical checks.
