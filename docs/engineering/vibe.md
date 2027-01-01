@@ -4,7 +4,7 @@
 
 It gives a short, considerate explanation and a route card, then stops. It does not tell the product story, grill, write a plan or [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or start coding; where a lane's first step is a model-invoked skill (`tdd`, `diagnosing-bugs`, `code-review`) it offers to fire that one on a "go", and otherwise you type what the card names.
 
-It is a curated subset, not the full map. The kit is twenty-nine skills chosen for solo work; `wayfinder`, `triage`, `to-questionnaire` and the rest are named as deliberately out, each with the moment to bring it back. The full map stays [ask-matt](ask-matt.md).
+It is a curated subset, not the full map. The kit is thirty skills chosen for solo work; `wayfinder`, `triage`, `to-questionnaire` and the rest are named as deliberately out, each with the moment to bring it back. The full map stays [ask-matt](ask-matt.md).
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -19,6 +19,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | You can picture using the product but cannot write its requirements | [tell-a-story](./tell-a-story.md), before setup or sizing if needed; save the confirmed user-authored story |
 | You want to check a story before planning | [match-story](./match-story.md) checks the whole journey, feasibility and observable proof. It offers one optional discussion of the technical approach and checks it against the story |
 | You want a guide to the commands you have | [askcat](../productivity/askcat.md), without a setup detour |
+| You want to compare the actual product with the confirmed original | [story-verify](./story-verify.md) uses existing evidence without side effects |
 | You need proof cases, running evidence, or an audit of existing tests | [cattytest](./cattytest.md), [verify](./verify.md), or [test-audit](./test-audit.md), selected by what is missing rather than overlapping keywords |
 | A library or API fact needs checking | [research](./research.md), which is part of the solo kit |
 | An idea with unresolved questions | Discuss it, use `/grill-with-docs` for consequential choices, then `/to-plan` and `/to-tickets`. A tiny clear change can go directly to `tdd` |
@@ -35,7 +36,7 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 | The codebase feels harder to change than it should | `/improve-codebase-architecture`, and how the idea it produces goes back onto Build |
 | A ticket stalls during an active build | Keep the worktrees and progress records. The coordinator skips isolated stalls or pauses to report affected tickets. Resume from the same plan after unblocking |
 | Outside a ticket run, you've asked for the same change three times and it's still wrong | Not a fifth attempt. Discard, clear, write one input / expected / actual example; whether you can write it picks the lane |
-| The session is open but the product feels wrong, even with passing tickets | [refocus](refocus.md) compares the confirmed story and decisions with the plan, tickets and actual behavior, then waits for you to check its findings |
+| A detour or context loss interrupted your work | [refocus](./refocus.md) checks the active task and progress using the project index when available, then confirms where to resume |
 | The session is moving or has already ended | [handoff](../productivity/handoff.md) carries decisions and source references. [takeover](../productivity/takeover.md) checks them on arrival. Both work with just a conversation |
 | A grill question only running code can settle | The prototype detour: `/handoff` the question, [prototype](prototype.md) in a fresh session, the decision comes back to the grill |
 | A greenfield product with decisions spanning several sessions | [wayfinder](./wayfinder.md), with story alignment first if the destination is still unclear |
@@ -45,9 +46,9 @@ You invoke this by typing `/vibe`; the agent won't reach for it on its own.
 
 ## Prerequisites
 
-Publication and implementation assume [setup-matt-pocock-skills](setup-matt-pocock-skills.md) has configured the tracker. Plans, ticket previews, stories, the Askcat guide, clarifications, PR bodies, retrospectives, and session care are routed before setup checks. Evidence and research skills retain their own prerequisites instead of acquiring a tracker dependency from the router. An explicit command wins over a generic setup suggestion.
+Publication and implementation assume [setup-cat-skills](setup-cat-skills.md) has configured the tracker. Plans, ticket previews, stories, the Askcat guide, clarifications, PR bodies, retrospectives, and session care are routed before setup checks. Evidence and research skills retain their own prerequisites instead of acquiring a tracker dependency from the router. An explicit command wins over a generic setup suggestion.
 
-For quick local ticket work, the card suggests `/setup-matt-pocock-skills quick` when needed. With a local tracker, it goes straight to ticket drafting or execution of approved work. No first-run interview is needed.
+For an inherited project with lost navigation, use `/setup-cat-skills rebuild`. FULL configures a tracker and index. For quick local ticket work, the card suggests `/setup-cat-skills quick` when needed. With a local tracker, it goes straight to ticket drafting or execution of approved work. No first-run interview is needed.
 
 For other requests, a repo with no tracker, feedback-loop record, or glossary gets the first-run card. A missing tracker in an otherwise configured repo routes to setup. Local markdown is the solo default; GitHub works the same way with issues in place of files.
 

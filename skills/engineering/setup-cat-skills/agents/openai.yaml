@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Cat Skills"
+  short_description: "Set up a project, start quick tickets or rebuild its index"
+policy:
+  allow_implicit_invocation: false

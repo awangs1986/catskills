@@ -106,6 +106,8 @@ The template contains its own SVG illustrations. No external images, fonts, netw
 
 Chapters may use `start`, `story`, `build`, `fix`, `review`, `tidy`, `session`, or `other` for the built-in palette. Other unique slugs can choose a `color` from that set. A card-level `mood` overrides its chapter; `tell-a-story` defaults to `storyteller` even in another chapter.
 
+When installed, give `story-verify` its own picker result with `invoke` set to `agent`. Distinguish comparing existing observations from `verify` gathering evidence, `match-story` checking readiness and `refocus` recovering a session.
+
 ## Marker font maintenance
 
 The template embeds a tiny, two-glyph Noto Sans SC subset for the fixed conversation marker, so it renders offline even on a machine without CJK fonts. It is renamed Askcat Marker; the original SIL OFL 1.1 license is included in the template and in [assets/OFL.txt](assets/OFL.txt). The rest of the guide uses system fonts.

@@ -24,7 +24,7 @@ You invoke this by typing `/ask-matt`; the agent won't reach for it on its own.
 
 The router names skills; it does not install them. Everything it points at has to be installed for the recommendation to be actionable, and it only knows the promoted skills in this repo.
 
-Planning and ticket previews work before setup. For small local tasks, `/setup-matt-pocock-skills quick` sets up Markdown tickets for execution in Git worktrees. Configure a tracker through [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) before triage, publication or execution. PR writing and session retrospectives can run independently.
+Planning and ticket previews work before setup. For small local tasks, `/setup-cat-skills quick` sets up Markdown tickets for execution in Git worktrees. Configure a tracker through [setup-cat-skills](./setup-cat-skills.md) before triage, publication or execution. PR writing and session retrospectives can run independently.
 
 ## Flows, not skills
 
@@ -46,6 +46,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 | A commitment has no ticket acceptance check | [to-tickets](./to-tickets.md) with the plan and existing tickets to review the gap |
 | A plan is ready to split | [to-tickets](./to-tickets.md) reviews the design, blockers and test boundaries. You decide whether to publish at the proposed size |
 | Reassess old code after a model upgrade | [fresh-code](./fresh-code.md) checks existing behavior, ranks supported findings and leaves implementation to a separate step |
+| Check product drift without changing state | [story-verify](./story-verify.md) compares available evidence with confirmed story entries |
 | Run all approved tickets for one change | [implement-spec](./implement-spec.md) finds the active plan or spec and reports progress per integration. Isolated stalls stay open while independent work continues. A blocked dependency pauses the run |
 | A change needs a PR body | [pr](./pr.md) writes the visual summary, evidence, and merge impact; publication and merge follow existing task authorization |
 | The current or a supplied session deserves reflection | [retro](./retro.md) ranks environment-improvement candidates for you to choose. Repair a live failure through the bug flow first unless you choose another order |
@@ -104,7 +105,7 @@ Check the changelog for a rename before assuming it is gone. `writing-great-skil
 
 ## Fork integration
 
-For solo work, [vibe](./vibe.md) keeps a curated route map. [tell-a-story](./tell-a-story.md) records the user's intended experience, [match-story](./match-story.md) checks readiness and offers an optional technical discussion grounded in the story, [cattytest](./cattytest.md) designs proof cases, and [verify](./verify.md) / [test-audit](./test-audit.md) inspect outcomes and tests. [fresh-agent](./fresh-agent.md) and [fresh-spec](./fresh-spec.md) maintain instructions and specs. In a live session, [refocus](./refocus.md) shows where the plan, tickets or actual behavior first diverged from the confirmed story or original decisions. Use [handoff](../productivity/handoff.md) to pass on decisions and source references. [takeover](../productivity/takeover.md) can recover them from a conversation alone. [askcat](../productivity/askcat.md) helps you explore the skills.
+For solo work, [vibe](./vibe.md) keeps a curated route map. [tell-a-story](./tell-a-story.md) records the user's intended experience, [match-story](./match-story.md) checks readiness and offers an optional technical discussion grounded in the story, [cattytest](./cattytest.md) designs proof cases, and [verify](./verify.md) / [test-audit](./test-audit.md) inspect outcomes and tests. [fresh-agent](./fresh-agent.md) and [fresh-spec](./fresh-spec.md) maintain instructions and specs. In a live session, [refocus](./refocus.md) uses the project index when available to recover the goal, check progress and locate drift. Use [handoff](../productivity/handoff.md) to pass on decisions and source references. [takeover](../productivity/takeover.md) can recover them from a conversation alone. [askcat](../productivity/askcat.md) helps you explore the skills.
 
 ## Where it fits
 

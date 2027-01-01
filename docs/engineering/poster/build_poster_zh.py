@@ -204,8 +204,8 @@ paste_cat(cat_teacher, 1640, 10)
 bubble(1100, 40, 1600, 215, "不知道下一步敲什么？\n先来 /vibe。\n我带你找到下一步。", (1650, 150), size=27)
 
 # =================== SETUP BAND ===================
-panel(80, 330, 1920, 650, "setup", "第 0 步 · 地基", "每个仓库做一次，发布 issue 或动手开发之前先配好")
-node(430, 510, 560, 150, "setup", cmd="/setup-matt-pocock-skills", cmd_size=30, label="issue 存哪，词汇表放哪", note="个人项目：选本地 Markdown")
+panel(80, 330, 1920, 650, "setup", "第 0 步 · 地基", "发布工单前配置跟踪器。只写方案可以跳过。")
+node(430, 510, 560, 150, "setup", cmd="/setup-cat-skills", cmd_size=30, label="A 完整 FULL（默认）或 B 快速 QUICK", note="用 rebuild 单独重建索引")
 arrow([(715, 510), (785, 510)])
 node(1105, 510, 620, 150, "setup", cmd="/setup-feedback-loops", cmd_size=30, label="typecheck · lint · 测试 · 冒烟\n日志 · 浏览器 · 一条命令全跑", note="每条检查都亲眼看它红一次")
 text(1450, 400, "为啥先接反馈回路？", F(28), fill=LANES["setup"]["dark"])
@@ -267,7 +267,7 @@ text(IX0 + 24, IY0 + 255, "先在集成分支跑类型检查与完整测试，�
 
 # clipboard cat + bubble (bottom of build panel)
 paste_cat(cat_clip, 120, 2300)
-bubble(400, 2315, 1200, 2485, "重点看 test-audit 的 Claims 清单！每行都是一条业务规则。测试和代码可能错在同一个地方，还一起变绿，工具抓不住，你扫一眼就行。", (395, 2400), size=26)
+bubble(400, 2315, 1200, 2485, "随时用 /story-verify 对照原始故事检查成品，只读现有证据。再看看 test-audit 的 Claims 清单有没有漏掉的规则。", (395, 2400), size=26)
 
 # =================== RIGHT COLUMN ===================
 RX0, RX1 = 1300, 1920
@@ -304,10 +304,10 @@ bubble(1480, 2440, 1900, 2540, "扫一扫：改一处不再跳七个文件。", 
 panel(80, 2640, 1920, 3120, "focus", "会话出状况？三招", "这个窗口跑偏了 · 要主动离开 · 旧会话没了")
 paste_cat(cat_dizzy, 130, 2730)
 SX = [520, 1000, 1480]
-node(SX[0], 2800, 420, 120, "focus", cmd="/refocus", label="还开着，跑偏了，不换地方")
+node(SX[0], 2800, 420, 120, "focus", cmd="/refocus", label="沿索引找回目标和当前进度")
 node(SX[1], 2800, 420, 120, "focus", cmd="/handoff", label="还开着，工作要搬走")
 node(SX[2], 2800, 420, 120, "focus", cmd="/takeover", label="会话没了 / 太长了不敢信")
-text(SX[0], 2895, "对照当前方案、ticket、领域词汇表和你说过的决定，检查做出来的东西（丢了 / 偏了 / 矛盾了），问一轮，答案写回 ticket。然后再 compact。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
+text(SX[0], 2895, "有索引就从索引定位，核对当前任务和实际进度。把插话留下待议，确认下一步再继续。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[1], 2895, "离开的会话写个小文件放临时目录：换目录、换工具、分叉支线任务、绕道做原型。没有东西要带走？那就不需要它。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[2], 2895, "额度用完、崩溃、关掉，或者换了工具。新会话自己读记录（ID / 导出 / URL / handoff），十句话以内复述项目，问一次。你确认之前它是只读的。", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 
@@ -339,7 +339,7 @@ text(1090, 3405, "写不出来 → 不是 bug，是需求没对上 → /refocus 
 # =================== FOOTER ===================
 d.line([(80, 3720), (1920, 3720)], fill=(210, 200, 185), width=3)
 text(80, 3745, "第一次来？空仓库里敲 /vibe：一张 First run 卡片带你九步走完整个闭环，每步都跟你确认。", F(27), fill=INK, maxw=1840)
-text(80, 3788, "完整手册：skills/engineering/vibe/WORKFLOW.md   ·   29 个精选 skill，17 个你来敲，12 个 agent 自己用   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
+text(80, 3788, "完整手册：skills/engineering/vibe/WORKFLOW.md   ·   30 个精选 skill，17 个你来敲，13 个 agent 自己用   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
 text(80, 3828, "对齐目标，写方案，拆工单。先变红，再变绿。跑起来，看 Claims，合并前做审查。跑偏了用 refocus，换会话用 takeover。", F(26), fill=LANES["build"]["dark"], maxw=1840)
 
 # =================== PRODUCT STORY ON-RAMP ===================
@@ -374,7 +374,7 @@ text(910, 568, "补齐关键缺口，\n原话一字不改。", F(24, False), max
 arrow([(1325, 575), (1410, 575)], color=LANES["story"]["edge"], width=5, head=18)
 node(1650, 575, 440, 170, "story", cmd="story.md", label="保留用户原话", note="你确认后才保存", cmd_size=29)
 text(440, 678, "先讲 → 补足 → 确认 → 保存", F(28), fill=LANES["story"]["dark"])
-text(440, 730, "故事确认后，只邀请一次讨论技术路线。你愿意才从整体谈到细节，方案必须符合原始故事。", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
+text(440, 730, "保存后会主动问一次是否用 /match-story 检查故事。也可以直接进入 /to-plan。", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
 
 # =================== PERIODIC MAINTENANCE ===================
 # Insert above the footer so all three maintenance skills are visible beside the map.

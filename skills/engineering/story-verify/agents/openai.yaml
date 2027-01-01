@@ -1,0 +1,3 @@
+interface:
+  display_name: "Story Verify"
+  short_description: "Compare the product with its story without making changes"

@@ -10,15 +10,15 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[implement-spec](./implement-spec/SKILL.md)** runs approved tickets from a plan or spec, checks governed paths before integration, reports progress, handles stalls by dependency and verifies, audits and reviews the result.
 - **[ask-matt](./ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[vibe](./vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
-- **[tell-a-story](./tell-a-story/SKILL.md)**: Capture the user-authored product story verbatim, ask about meaningful gaps, and save the confirmed `story.md`. No coding or issue publication.
+- **[tell-a-story](./tell-a-story/SKILL.md)** saves the confirmed story verbatim and offers an optional `/match-story` check.
 - **[match-story](./match-story/SKILL.md)** checks the whole journey, feasibility and observable proof, then offers one optional discussion of a technical approach consistent with the story.
-- **[refocus](./refocus/SKILL.md)** traces the confirmed story and original decisions through the plan, tickets and actual behavior. It shows where the first difference affects the user.
+- **[refocus](./refocus/SKILL.md)** recovers the current goal and progress after interruptions or compaction. It uses the index when available and confirms where to resume.
 - **[grill-with-docs](./grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./setup-matt-pocock-skills/SKILL.md)** offers `quick` for local Markdown tickets and Git worktrees, or full tracker, label and domain setup.
+- **[setup-cat-skills](./setup-cat-skills/SKILL.md)** offers FULL for a project index and tracker, QUICK for local tickets, or `rebuild` for navigation alone.
 - **[setup-feedback-loops](./setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
-- **[to-plan](./to-plan/SKILL.md)** writes a self-contained plan for ticket drafting and maintains the repository index of related plans, dependencies and revisions.
+- **[to-plan](./to-plan/SKILL.md)** writes a standalone development plan and updates its entry in an existing index.
 - **[to-spec](./to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
 - **[to-tickets](./to-tickets/SKILL.md)** checks the draft against the plan, resolves dependencies and selects public test boundaries before asking whether to publish at that ticket size.
 - **[implement](./implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.
@@ -40,7 +40,8 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[tdd](./tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model by challenging terms, stress-testing with scenarios, and updating `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface.
-- **[verify](./verify/SKILL.md)**: Run the built thing and walk its acceptance criteria and user stories as a user would, one wrong path each, with a screenshot or captured output per verdict. Observes, never fixes; `implement-spec` calls it after the suite is green.
+- **[story-verify](./story-verify/SKILL.md)** checks the actual experience against the confirmed story at any stage. It reports drift and missing proof in chat without making changes.
+- **[verify](./verify/SKILL.md)** runs the product and gathers evidence per criterion. Technical results and story findings stay separate.
 - **[security-review](./security-review/SKILL.md)**: Check a diff for the five security failures solo-built apps actually ship: secrets in the bundle, routes without per-record authorisation, unvalidated input, data access that bypasses RLS, unaudited dependencies. A conditional third sub-agent of `code-review`.
 - **[test-audit](./test-audit/SKILL.md)**: Do the tests behind a change protect the business logic or only pass? Translates each test into a plain-language claim the domain expert can judge, maps claims to the acceptance criteria, and runs a targeted mutation probe. `implement-spec` calls it after `verify`.
 - **[code-review](./code-review/SKILL.md)** reviews a diff in parallel against project standards and architecture decisions (**Standards**) and the agreed plan, ticket or spec (**Spec**).

@@ -30,7 +30,7 @@ This symlinks every skill into `~/.claude/skills`, `~/.agents/skills` and `~/.pi
 npx skills@latest add awangs1986/catskills
 ```
 
-Pick the skills you want and which agents to install them on. **Make sure `setup-matt-pocock-skills` and `vibe` are among them.** The files land in your project as ordinary files you own; pull updates when you want them with `npx skills update`.
+Pick the skills you want and which agents to install them on. **Make sure `setup-cat-skills` and `vibe` are among them.** The files land in your project as ordinary files you own; pull updates when you want them with `npx skills update`.
 
 </canonical-block>
 

@@ -30,7 +30,7 @@ Supply the original discussion or decision sources. With repository access, the 
 
 ## Finding a plan after context compaction
 
-Every repository run starts at the root agent instructions. The first save links the project's existing plan index or creates `docs/plans/index.md` and links it from `AGENTS.md`. An existing project equivalent such as `agent.md` works too. That single pointer tells future sessions when to read the index and how to verify the selected plan.
+Planning checks project guidance for an existing index. Without one, saving writes only the plan. [Setup](./setup-cat-skills.md) owns index creation and the root pointer.
 
 | In the index | What you can recover |
 | --- | --- |
@@ -39,7 +39,7 @@ Every repository run starts at the root agent instructions. The first save links
 | Relationships | Parent work, the specific output required from a dependency, extensions and confirmed replacements |
 | History | Which revision changed, what changed and why, including moves and splits. A revision saved at the same path keeps its earlier history |
 
-Each save refreshes the index, including the four-line plan for a small change. Follow the links for the relevant branch of work. The plan itself still contains the requirements, design and checks a fresh ticket writer needs.
+Each authorized save updates only the relevant entries in an existing index. Follow the links for the relevant branch of work. The plan itself still contains the requirements, design and checks a fresh ticket writer needs.
 
 ## What belongs in one plan
 
@@ -99,11 +99,11 @@ A **test boundary** is the public interface where you can observe the promised r
 
 **Will the first run pick up plans I wrote months ago?**
 
-Yes, when the files are available. The agent checks project-specific locations, `docs/plans/`, the root plan and hidden `.scratch/` plan folders, including local plans Git ignores. It can assign an older plan a stable ID in the index while preserving the original file. Missing documents or uncertain relationships remain visible as gaps.
+Planning follows the relevant originals. For a project-wide inventory including older local plans, use `/setup-cat-skills rebuild`.
 
 **What if two plans are active or the index is stale?**
 
-The agent checks the requested scope and linked originals. Separate workstreams can be active at the same time. A draft may propose a replacement while the original plan still governs. The next save reconciles stale entries and preserves unrelated notes. If two candidates still fit and would change the work, the agent asks which one you mean.
+The agent checks the requested scope and linked originals. Separate workstreams can be active at the same time. A draft may propose a replacement while the original plan still governs. The next save updates this plan’s entry and preserves unrelated notes. If two candidates still fit and would change the work, the agent asks which one you mean.
 
 **Does the index travel to another checkout?**
 

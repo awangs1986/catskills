@@ -50,7 +50,13 @@ Read [OUTPUTS.md](OUTPUTS.md) for the exact structure and destination. On explic
 
 The story is independent of the technical execution plan and tickets. Keep it referenced by path and approved revision in later work so the final product can be compared with the complete story, not only the derived acceptance criteria. Only the user can authorize a changed product story. An implementation failure or an expired technical proposal is not a reason to rewrite it.
 
-If the user explicitly requests a product SPEC or draft BACKLOG, use the same approved original entries as sources for that separate derivative artifact; do not modify `story.md`. Recommend `/match-story <story reference>` to check remaining planning-relevant ambiguity without another broad interview. A complete story can go straight to `/to-plan` when requested. This skill does not select a stack, publish tickets, write product code, or claim the built product was verified.
+Keep any requested SPEC or draft BACKLOG separate. Stop before planning, publishing, building or claiming acceptance.
+
+## 5. Offer the next step once
+
+After saving the finished, confirmed story (or returning it inline), ask one short yes/no question about checking it with `/match-story` before planning. Include the exact reference, revision and scope so the user need not repeat them. Offer a user-operated command when supported, otherwise give one copyable `/match-story <reference>`.
+
+Wait. Only the user can invoke matching. Silence, a decline or a pause starts nothing. Skip the offer when already answered or when the user chose a next step, including direct planning. Leave the optional technical discussion to matching.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

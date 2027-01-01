@@ -138,7 +138,9 @@ Scope: <first version or later, as agreed>
 
 A dependency must explain why the outcome cannot be delivered first; mere preferred order is not blocking. Keep each slice small enough to demonstrate on its own. If technical uncertainty prevents a credible slice, mark it blocked by that decision rather than guessing the architecture. `to-tickets` later handles implementation sizing, issue publication, and tracker-native blocking links; these drafts are inputs to that work, not a second issue tracker.
 
-## Check the translation before handing it back
+## Check separately requested derivatives
+
+Only for a requested SPEC or BACKLOG. For the story alone, return to the optional matching offer in the main instructions.
 
 - Every in-scope behavior in the agreed story is covered by the chosen output's criteria or explicitly marked open. Deferred entries remain deferred.
 - Every criterion and work item traces back to a confirmed entry or decision. Remove invented scope.

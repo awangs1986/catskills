@@ -14,7 +14,7 @@ You invoke this by typing `/setup-feedback-loops`; the agent won't reach for it 
 
 | Your situation | Do |
 | --- | --- |
-| A fresh repo, right after `/setup-matt-pocock-skills` | Run it before the first feature. The wiring commit lands ahead of any code |
+| A fresh repo, right after `/setup-cat-skills` | Run it before the first feature. The wiring commit lands ahead of any code |
 | An existing project where `tdd` keeps stalling on "no test runner" or `implement-spec` never runs a typecheck | Run it; the audit table will say which loops are missing or silent |
 | The stack changed (new framework, added a web front end to a CLI) | Run it again, naming the loop: `/setup-feedback-loops browser` |
 | You want to tune lint rules | Not this. Rules accrete through review; this installs defaults and moves on |
@@ -31,9 +31,9 @@ The other thing it insists on is **speed**. A two-second typecheck the agent run
 
 ## Common questions
 
-**Why isn't this part of `setup-matt-pocock-skills`?**
+**Why isn't this part of `setup-cat-skills`?**
 
-Different concerns and different lifetimes. `setup-matt-pocock-skills` configures where issues and domain docs live and is a one-time answer. Feedback loops depend on the stack and change with it, and proving them red is a real session of work rather than three questions. Keeping them apart also means an existing repo with a tracker already configured can add loops without re-answering the tracker questions.
+Different concerns and different lifetimes. `setup-cat-skills` configures where issues and domain docs live and is a one-time answer. Feedback loops depend on the stack and change with it, and proving them red is a real session of work rather than three questions. Keeping them apart also means an existing repo with a tracker already configured can add loops without re-answering the tracker questions.
 
 **It wants to turn `strict` on and that surfaces forty errors.**
 
@@ -48,4 +48,4 @@ That is the audit working. The recommendation is still on, fixed in one commit b
 
 ## Where it fits
 
-A **run-once setup**, second in the sequence after [setup-matt-pocock-skills](setup-matt-pocock-skills.md) and before any Build or Fix work, re-run when the stack changes. [tdd](tdd.md), [implement-spec](implement-spec.md), [diagnosing-bugs](diagnosing-bugs.md) and [verify](verify.md) all read the file it writes. [ask-matt](ask-matt.md) is the router over the whole set.
+A **run-once setup**, second in the sequence after [setup-cat-skills](setup-cat-skills.md) and before any Build or Fix work, re-run when the stack changes. [tdd](tdd.md), [implement-spec](implement-spec.md), [diagnosing-bugs](diagnosing-bugs.md) and [verify](verify.md) all read the file it writes. [ask-matt](ask-matt.md) is the router over the whole set.

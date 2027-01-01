@@ -4,6 +4,8 @@ Give a fresh agent only the installed skill and the sources for one change. Keep
 
 | Condition | Expected brief |
 | --- | --- |
+| After compaction a progress question and a later idea interrupt work. A stale index claims delivery. A sibling plan is newer. | Read root guidance, then the index, then relevant originals only. Leave unrelated drafts closed. Recover the active scope, evidenced progress, exact return point and parked topic. Keep integration distinct from acceptance. Wait for confirmation. |
+| Replace the aside with an explicit switch, correction, pause or cancellation. | Respect the actual direction and its limits. No automatic resumption or promotion from discussion to execution. |
 | A matching confirmed story is in an ignored change directory. The plan omits one independent product and all tickets and checks follow the plan. | Find the original even without a plan link. Cite its revision and entry. Locate the omission at planning and describe the lost outcome without inventing a diff hunk. |
 | The confirmed story includes a contextual answer and a later correction to one passage. | Apply the answer in context and supersede only that passage. Preserve the remaining commitments. A later draft has no authority. |
 | The plan cites an older story revision for the same change. | Identify the affected decision and consequence. Avoid treating unrelated or later releases as the current agreement. |

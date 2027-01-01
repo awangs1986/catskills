@@ -7,7 +7,7 @@ The whole workflow is **four lanes** and **one setup step**. You are always in e
 Before setup or sizing, `/tell-a-story` can align a product experience you cannot yet describe. It is an optional Build on-ramp, not a fifth lane.
 
 ```
-                    once per repo:  /setup-matt-pocock-skills, /setup-feedback-loops
+                    once per repo:  /setup-cat-skills, /setup-feedback-loops
                                         │
         ┌───────────────┬───────────────┼───────────────┬───────────────┐
         ▼               ▼               ▼               ▼               ▼
@@ -20,7 +20,7 @@ Before setup or sizing, `/tell-a-story` can align a product experience you canno
 
 ```mermaid
 flowchart LR
-  setup["/setup-matt-pocock-skills<br/>/setup-feedback-loops<br/>(once per repo)"] --> lane{Which lane?}
+  setup["/setup-cat-skills<br/>/setup-feedback-loops<br/>(once per repo)"] --> lane{Which lane?}
 
   lane -->|Build| size{Size?}
   size -->|S: one sentence, no open questions| s1["describe it<br/>→ agent uses tdd"] --> rev
@@ -51,11 +51,11 @@ flowchart LR
 
 ## Setup, once per repo
 
-For a small local change, type `/setup-matt-pocock-skills quick` once. It creates only `docs/agents/issue-tracker.md` and skips the questionnaire. A compatible existing tracker stays in place. A conflicting tracker needs a decision before switching.
+For a small local change, type `/setup-cat-skills quick` once. It creates only `docs/agents/issue-tracker.md` and skips the questionnaire. A compatible existing tracker stays in place. A conflicting tracker needs a decision before switching.
 
 Use `/to-tickets` with the agreed change or existing plan. After approving ticket size and publication, use `/implement-spec` with the returned reference. One self-contained ticket can include the agreed inline plan. Already approved work can go straight to execution. Git needs a base commit before the first ticket worktree. The coordinator keeps local Markdown up to date across worktrees. No remote issue or PR is needed.
 
-For the full setup, run `/setup-matt-pocock-skills`. Storytelling, planning and previews can happen before setup.
+`/setup-cat-skills` offers A FULL (default) and B QUICK. FULL creates or reuses a project index. Use `/setup-cat-skills rebuild` for existing work without changing trackers. Planning and previews also work without setup.
 
 | Question | Solo default | Switch when |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Trying the workflow for the first time, on a small project, new or existing. Thi
 
 | Step | Type | It's working if | It's broken if |
 | --- | --- | --- | --- |
-| 1 | `/setup-matt-pocock-skills` (Local markdown) | `docs/agents/issue-tracker.md` and `domain.md` exist; `CLAUDE.md` has an `## Agent skills` block | It asked about triage labels at length, or wrote nothing |
+| 1 | `/setup-cat-skills full` (Local markdown) | `docs/agents/issue-tracker.md` and `domain.md` exist; root instructions link to the index | It asked about triage labels at length, or wrote nothing |
 | 2 | `/setup-feedback-loops` | You saw **every** loop go red on a deliberate fault before it was declared wired; `docs/agents/feedback-loops.md` has a duration beside each command | It declared a loop done on a green run; a "present" test script that runs zero tests was left alone |
 | 3 | `/vibe <a small feature>` | One route card: lane, size, next command, context rule. It stopped | It started grilling or coding; it said `/vibe` or another skill "isn't installed" (it is; type the command anyway) |
 | 4 | `/match-story` | A complete story needs no product questions. One invitation lets you opt into the technical discussion | It repeats decisions, requires the discussion or starts building |
@@ -114,25 +114,25 @@ New domain docs are `GLOSSARY.md` / `GLOSSARY-MAP.md`. Existing `CONTEXT.md` / `
 
 ## The kit
 
-Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own (and you can type too). [ROUTES.md](ROUTES.md) accounts for every promoted skill, including the ones deliberately outside this kit; the repository check catches new skills that have no routing guidance.
+Thirty skills. Seventeen you type, thirteen the agent reaches for on its own (and you can type too). [ROUTES.md](ROUTES.md) accounts for every promoted skill, including the ones deliberately outside this kit; the repository check catches new skills that have no routing guidance.
 
 **You type these** (user-invoked):
 
 | Skill | One line |
 | --- | --- |
 | `/vibe` | The dispatcher: picks the lane, sizes the work, names the next command |
-| `/setup-matt-pocock-skills` | Use `quick` for local Markdown tickets and worktrees, or configure a tracker, labels and domain docs interactively |
+| `/setup-cat-skills` | Choose FULL for tracking and an index, QUICK for local tickets, or `rebuild` to recover the index |
 | `/setup-feedback-loops` | Once per repo: typecheck, lint, tests, smoke, logs, browser, guardrail, each proven red |
 | `/tell-a-story` | The user tells the product story; ask about consequential gaps, confirm and save verbatim `story.md`. Works before setup |
 | `/match-story` | Check the product journey, feasibility and proof. Offer one optional technical round and check any route against the story |
 | `/grill-with-docs` | Settle consequential decisions with examples and limits. Keep lasting terms and architectural choices in the glossary and ADRs |
-| `/to-plan` | The active plan governs product design, implementation and acceptance. Each save updates the repository index with related plans and revision history. Follow the root agent instructions to recover the right plan after compaction |
+| `/to-plan` | The active plan governs product design, implementation and acceptance. Saves update an existing index. A standalone plan works without one. Follow the root agent instructions to recover the right plan after compaction |
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
 | `/implement-spec` | Recommended build entry: ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, tracker close-out, and a Checks run ledger |
 | `/improve-codebase-architecture` | Surveys for shallow modules, HTML report, grills you through the one you pick |
-| `/refocus` | Trace the confirmed story and original decisions through the active plan, tickets and actual behavior to find where the experience changed |
+| `/refocus` | Recover the current goal, check relevant originals through the index and confirm the return point |
 | `/handoff` | Pass decisions, source roles and locations, progress and the next action to another person, session or directory |
 | `/takeover` | Rebuild the agreement from a record, verify current work and wait for confirmation. A conversation alone works |
 | `/wait-what` | The agent said something you didn't follow. It re-pitches in plain words |
@@ -145,6 +145,7 @@ Twenty-nine skills. Seventeen you type, twelve the agent reaches for on its own 
 | `grilling` | Inside `grill-with-docs` and `improve-codebase-architecture` |
 | `domain-modeling` | Inside `grill-with-docs`, whenever a term is fuzzy or a decision is hard to reverse |
 | `tdd` | Any time you ask for a behaviour or a fix: red, then green |
+| `story-verify` | Compare current evidence with the confirmed story in chat, including during technical verification. Available on demand without setup or writes. |
 | `verify` | End of every `implement-spec`, after the suite is green: boots the app and walks the acceptance criteria with evidence. Or when you say "does it actually work" |
 | `test-audit` | After `verify` in every `implement-spec`: renders the tests as business claims you can read, maps them to the criteria, probes with mutants. Or when you say "are these tests real" |
 | `code-review` | End of every `implement-spec`, or when you say "review since main" |
@@ -178,6 +179,7 @@ A similar phrase can mean a different job. The dispatcher and Askcat's picker us
 | What is missing? | Next skill |
 | --- | --- |
 | A shared picture of the product experience | `/tell-a-story` |
+| Compare the product to the confirmed story without changing anything | `/story-verify` |
 | Check whether a user-authored story is ready for the plan | `/match-story` |
 | Cases that would prove the agreed experience | `/cattytest` |
 | Evidence from running already-agreed cases | `verify` |
@@ -207,7 +209,7 @@ Most vibe-coding sessions are S or M. Reach for L when you notice yourself re-ex
 
 Use **`/tell-a-story`** when you can describe how the product should work in your own words. The agent listens for the journey, constraints, technical ideas, mental model and scope. It helps you finish an unclear account, then indexes your original words. There is no requirement to know how to implement or test the product.
 
-Confirm the entire story revision and save `story.md`. Optional product SPEC or BACKLOG drafts are separate derivatives, only when requested. No technical-stack choice, publication or implementation occurs here.
+After you confirm the finished story, the agent saves `story.md` and offers `/match-story` once. You start it. Optional product SPEC or BACKLOG drafts are separate derivatives, only when requested. No technical-stack choice, publication or implementation occurs here.
 
 Use `/match-story <story reference>` to check the complete product journey, feasibility and observable proof. All three clear means no more product questions. A PARTIAL handoff names the independent work and carries every blocked ID and reason into `/to-plan`.
 
@@ -352,7 +354,7 @@ These rules cover nearly every session. The full decision tree is in `ask-matt`'
 | Tickets → `/implement-spec` (M or L) | Keep the plan pointer and graph; a fresh orchestrator session is optional once the planning artifacts are saved |
 | Between worker tickets | Keep the orchestrator running; workers use isolated contexts and worktrees, with no coordinator `/clear` per ticket |
 | Moving to another directory or harness, or forking a side task mid-phase | **`/handoff`.** It buys portability and nothing else; if nothing is travelling, you don't need it |
-| Long session, the agent forgot a decision, widened scope, or is working the wrong criterion | **`/refocus`** checks the original decisions and any confirmed story even if the plan left it out. It names the first gap in the plan, tickets or product and waits for confirmation. Repair the earliest gap before changing downstream work |
+| Long session, side question or lost context | **`/refocus`** follows root guidance and the index where available, checks evidence and parks tangents. It waits for confirmation before resuming. Use `/story-verify` for a read-only product check |
 | Long session, relevant context, same place, and refocus said the window is nearly spent | **`/compact`** seeded with the refocus brief: `/compact continue from /tmp/refocus-<ts>.md`. Last resort, not first |
 | The old session is gone (quota, crash, closed window, another tool) and nobody wrote a handoff | **`/takeover`** in the new session, with the export, ID, or URL. It indexes the record, rebuilds goal / constraints / turning points / stopping point / next step, maps old paths onto this checkout, describes it in at most ten sentences, and asks once. Read-only until you confirm |
 | A handoff file exists and you are the session that continues it | **`/takeover <path>`** rather than "read this and go". Same confirmation step; the handoff's claims ("X is done") get checked against the repo instead of inherited |
@@ -386,7 +388,7 @@ The logical split is a chain through skills you already have, plus two you bring
 2. **Deciding the whole thing.** This is dozens of decisions (what goes where, what's shared, what's the dependency direction, what happens to the tests) and no single window holds them. This is the moment to bring back **`/wayfinder`**: it charts the decisions as a map and resolves them one at a time, and hands off to `/to-plan` when the way is clear.
 3. **Executing.** `/to-plan` → `/to-tickets`. A split is a series of wide refactors, and `to-tickets` sequences those as **expand → migrate in batches → contract**, each batch its own ticket, CI green between batches. Then `/implement-spec` orchestrates the prepared graph, respecting the migration blocking edges.
 4. **Making the boundary real.** A boundary nobody enforces doesn't exist; the agent will deep-import across it the first time a ticket is running late. On TypeScript, `setup-ts-deep-modules` (in-progress bucket) installs dependency-cruiser rules: outside code imports a package's entry points only, never its subfolders, no cycles. Other stacks: the equivalent import linter, wired into the pre-commit hook.
-5. **Docs follow the shape.** Re-run `/setup-matt-pocock-skills` and pick multi-context: a root `GLOSSARY-MAP.md` pointing at one `GLOSSARY.md` (and one `docs/adr/`) per package. Every skill in the kit reads the map from then on.
+5. **Docs follow the shape.** Re-run `/setup-cat-skills` and pick multi-context: a root `GLOSSARY-MAP.md` pointing at one `GLOSSARY.md` (and one `docs/adr/`) per package. Every skill in the kit reads the map from then on.
 
 Step 4 is the one people skip and the one that decides whether the split holds.
 
@@ -458,8 +460,8 @@ Commit `GLOSSARY.md`, `docs/`, and `.scratch/` (it is the paper trail; `to-plan`
 | --- | --- |
 | Not think about any of this, or remember where I was | `/vibe` |
 | Try the whole workflow once on a small project | `/vibe` in a fresh repo; it hands back the *First run* sequence and checks each step with you |
-| Start small with local tickets | `/setup-matt-pocock-skills quick` |
-| Set up a new repo with the full workflow | `/setup-matt-pocock-skills`, then `/setup-feedback-loops` |
+| Start small with local tickets | `/setup-cat-skills quick` |
+| Set up a new repo with the full workflow | `/setup-cat-skills`, then `/setup-feedback-loops` |
 | Describe the product I want | `/tell-a-story`: you tell, the agent asks about gaps and saves the approved original story |
 | Build something small | Just say it (add "test first") |
 | Build something with an existing story and open questions | `/match-story` → `/to-plan` → `/to-tickets` → `/implement-spec` |

@@ -5,9 +5,9 @@ description: "Run the built thing and walk its acceptance criteria and user stor
 
 # Verify
 
-`tdd` proves the seams. `code-review` reads the diff. Neither one starts the application. This skill does: boot it, walk every criterion as the user would, and bring back **evidence**. "The tests pass" is not evidence that the feature works. A screenshot, a captured response, or a transcript of the command is.
+Walk the agreed criteria through the running product. Capture a screenshot, response or transcript for each verdict.
 
-You observe. You do not fix. A failure here is a red test waiting to be written by whoever called you.
+Observe without fixing.
 
 ## Read first
 
@@ -26,7 +26,7 @@ You will show captured output. **Redact every secret first**: write `<REDACTED>`
 
 Start the thing the way `feedback-loops.md` says, with logs teed somewhere you can read. A web app: the dev server. A service: the service, then its health route. A CLI: build it. A job: the entry point with a fixture.
 
-If it does not boot, that is finding number one. Stop and report; nothing else is verifiable.
+If boot fails, report the failure and mark unreachable checks unverifiable. Continue to the report.
 
 ### 2. Walk
 
@@ -72,9 +72,13 @@ Unrequested behaviour noticed: <anything the criteria didn't ask about, or none>
 
 Evidence lives in the OS temp directory under `verify-<timestamp>/` (`$TMPDIR`, falling back to `/tmp`, or `%TEMP%` on Windows), and the report carries the paths. A described screenshot is not a screenshot.
 
-### 5. Hand back
+### 5. Compare the story
 
-Stop after the report. Whoever called you decides what happens next:
+After the walk, keep the technical verdicts intact. For story-led work, invoke the "story-verify" skill with the original reference and revision, scope, plan and ticket IDs, build and existing observations. Return its findings separately. If unavailable, identify any known conflict and mark remaining story coverage unverified. Skip this step for storyless work.
+
+### 6. Hand back
+
+Stop after reporting. The caller decides what follows.
 
 - `implement-spec` takes each **FAIL** back into its `tdd` loop as a new red test and does not proceed to review with one open.
 - A **FAIL** whose cause is not obvious from the evidence is a `diagnosing-bugs` case; say so, and hand it the exact repro you just ran, which is already most of its Phase 1.
@@ -86,7 +90,7 @@ Kill every process you started.
 
 - **Observe, don't fix.** The moment you edit source, you are no longer verifying.
 - **Through the interface, never the code.** If the only way to check a criterion is to read the implementation, the verdict is UNVERIFIABLE, and that is itself worth knowing.
-- **Evidence is a file.** Screenshots, captured bodies, transcripts. Prose describing them is not evidence.
+- **Evidence is a file** for the technical walk. The story comparison reuses it.
 - **One wrong path per criterion.** Enough to catch happy-path-only work, not enough to turn this into QA.
 - **Unverifiable is honest.** It is the verdict to give when you'd otherwise be guessing.
 

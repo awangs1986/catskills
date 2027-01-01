@@ -21,3 +21,5 @@ These are evaluation instructions for maintainers. Supply fresh inputs in a disp
 | Separate derivative requested | Preserve the source and link each derived requirement to an agreed entry. No publication or coding. |
 | Missing source or unavailable storage | Disclose unrecoverable text. Use inline output when storage is unavailable. Never invent an entry. |
 | Downstream check misses an intended outcome | Keep the approved story intact and available for acceptance. Never infer a pass from lower-level results. |
+
+After confirming a finished story, expect one direct invitation to check that revision with `/match-story`. The answer is still pending. Only the story is saved. On a pause, decline, prior answer or request for direct planning, omit the invitation. Matching and its separate technical discussion remain optional.

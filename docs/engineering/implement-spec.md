@@ -26,7 +26,7 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 ## Prerequisites
 
 - The plan (file, inline text or ticket reference) or a current spec, with approved tickets and real blocking relationships. No separate spec or parent issue is required for a plan.
-- [setup-matt-pocock-skills](./setup-matt-pocock-skills.md) has configured the tracker. For local work, `/setup-matt-pocock-skills quick` and a Git repository with a base commit suffice for setup.
+- [setup-cat-skills](./setup-cat-skills.md) has configured the tracker. For local work, `/setup-cat-skills quick` and a Git repository with a base commit suffice for setup.
 - A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that supports Git worktrees. Local tickets can run serially when [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) are unavailable.
 - Project check commands. [setup-feedback-loops](./setup-feedback-loops.md) can wire missing checks; an existing feedback-loop record supplies commands and timings.
 
@@ -43,6 +43,10 @@ Successfully integrated work advances the graph. Tracker closure waits for final
 After integration, the orchestrator runs typecheck and the full suite, then [verify](./verify.md) against the plan, every ticket's criteria, and any `test-cases.md`; then [test-audit](./test-audit.md); then [code-review](./code-review.md), whose conditional security review also applies. FAILs, mutation survivors, uncovered criteria, and findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
 
 Read the audit's **Claims** list. If a business rule is wrong, clarify the requirement before repairing the implementation. Unverifiable and by-hand cases stay visible. The final **Checks run** record lists actual commands, results, evidence, the integration commit, tracker state, and worktree cleanup.
+
+**Story acceptance.** With [story-verify](./story-verify.md), the final report distinguishes the integrated count, technical checks and the confirmed experience. If the plan lost a promise, correct it before changing tickets. If no story was used, existing technical acceptance still applies.
+
+After an interruption, the coordinator checks the current scope and integration evidence before continuing. A side question leaves the task intact. Explicit changes, pauses and cancellations take priority.
 
 ## Common questions
 

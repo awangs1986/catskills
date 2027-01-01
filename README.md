@@ -1,23 +1,44 @@
-<p align="center"><strong>BASED ON <a href="https://github.com/mattpocock/skills">MATT POCOCK'S SKILLS</a></strong><br>Upstream v1.3.1, synchronized through <a href="https://github.com/mattpocock/skills/commit/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d">4588b32</a>. Cat Skills adds the solo workflow and cat guide.</p>
-
 <p align="center">
-  <img src="./docs/engineering/poster/cats/cat_teacher.png" alt="A ginger-and-white tabby with glasses and a pointer, the Cat Skills teacher" width="220">
+  <strong>BASED ON <a href="https://github.com/mattpocock/skills">MATT POCOCK'S SKILLS</a></strong>
+  <a href="https://github.com/mattpocock/skills/commit/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d">v1.3.1</a> ·
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="#quick-start">Quick start</a>
 </p>
 
-<h1 align="center">Cat Skills</h1>
+<h1 align="center">
+  <a href="./docs/engineering/cat-skills-full.png">
+    <img src="./docs/engineering/cat-skills-full.png" width="900" alt="Cat Skills, from story to delivery. Three cats guide the FULL workflow from setup and story through planning, approved tickets, technical checks, story acceptance and the next iteration.">
+  </a>
+</h1>
 
 <p align="center">
-  <strong>A complete vibe-coding workflow for one developer and one agent, taught by cats.</strong><br>
-  Works in Claude Code, Codex, Pi, and any agent that reads <code>SKILL.md</code> folders.
+  <strong>Did the code work? Did you get the experience you described?</strong><br>
+  The cats check both before closing the tickets. <a href="./docs/engineering/cat-skills-full.png">Open the full-size guide</a>
 </p>
 
-<p align="center">
-  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
-</p>
+<details>
+<summary><strong>Follow the FULL workflow in text and copy the commands</strong></summary>
+
+| Step | Command or action | What happens |
+| --- | --- | --- |
+| 01 | [`/setup-cat-skills`](./skills/engineering/setup-cat-skills/SKILL.md) → **A. FULL** | Set up the tracker and project index once. |
+| 02 | [`/tell-a-story`](./skills/engineering/tell-a-story/SKILL.md) | Describe what a person should be able to do. Confirm the original words saved in `story.md`. |
+| 03 | [`/match-story`](./skills/engineering/match-story/SKILL.md) | Check that the journey makes sense, can be built and has an observable result. |
+| 04 | Technical discussion **(optional)** | Discuss the approach inside `/match-story` or go straight to planning. |
+| 05 | [`/to-plan`](./skills/engineering/to-plan/SKILL.md) | Capture product design, architecture and acceptance checks in `plan.md`. |
+| 06 | [`/to-tickets`](./skills/engineering/to-tickets/SKILL.md) | Review the proposed work and approve the breakdown before publication. |
+| 07 | [`/implement-spec`](./skills/engineering/implement-spec/SKILL.md) | Start once. The agent runs approved tickets as their dependencies clear. |
+| 08 | Technical checks | Run tests, use [`verify`](./skills/engineering/verify/SKILL.md) to observe behavior, audit coverage and review the code. |
+| 09 | Original story check · [`/story-verify`](./skills/engineering/story-verify/SKILL.md) | Compare the evidence with the confirmed story. You can also run this read-only check at any time. |
+| 10 | Update delivery status | Close only accepted tickets. Keep missing outcomes and evidence visible. |
+| 11 | Next iteration | If the intended experience changes, revisit the story. Update the plan before revising tickets. |
+
+</details>
+
+This workflow pairs one developer with one agent. It works in Claude Code, Codex, Pi and other tools that read `SKILL.md` folders.
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#the-workflow-at-a-glance">The workflow</a> ·
+  <a href="#the-workflow-at-a-glance">All four workflow lanes</a> ·
   <a href="#what-cat-skills-does">What it does</a> ·
   <a href="#meet-the-cats">Meet the cats</a> ·
   <a href="#reference">All skills</a>
@@ -45,7 +66,7 @@ The inherited skills follow the current upstream collection; retired commands ar
 
 ## What Cat Skills does
 
-The workflow covers the nine jobs a solo developer keeps doing by hand, and gives each one a skill.
+The workflow covers ten recurring jobs in solo development.
 
 | Job | What used to go wrong | What you type | What the agent does |
 | --- | --- | --- | --- |
@@ -55,6 +76,7 @@ The workflow covers the nine jobs a solo developer keeps doing by hand, and give
 | **Build and verify the change** | Driving every ticket by hand becomes slow when several are ready | `/implement-spec` | Schedules ready tickets in isolated worktrees, integrates them on one branch, verifies the result, audits tests, reviews, and closes out with evidence |
 | **Design the tests that matter to you** | Everything is green and it still doesn't do what you asked; the agent's tests check what it understood, not what you wanted | `/cattytest` | Interviews you from the user's side: what had to be true afterwards, how each existing gate can pass while that's missing, what a person does step by step, what evidence shows the apple is in the basket; writes a test-cases sheet `verify` walks |
 | **Prove it works** | "All tests pass" and the app does not boot | automatic: `verify` | Runs the built thing, walks each acceptance criterion as a user would, screenshot or captured output per verdict |
+| **Check the result against your story** | Tickets pass but a promised outcome is missing | `/story-verify` | Compare the original story with existing evidence at any time. No writes or launches. |
 | **Find and fix bugs** | The agent guesses, patches the symptom, breaks something else | say it, or `/diagnosing-bugs` | A bug you understand becomes a failing test first. A bug you do not becomes six gated phases: red loop → minimise → hypothesise → instrument → fix → regression test |
 | **Check code quality** | Tests that can never fail, routes without auth, secrets in the bundle | automatic: `test-audit`, `code-review`, `security-review` | Translates every test into a business claim you can read and mutates the code to see if it catches anything; reviews the diff on two axes (standards, agreed outcomes) in parallel; checks the five security failures solo apps actually ship |
 | **Check the architecture** | Every change touches seven files and you stopped noticing | `/improve-codebase-architecture` | Surveys the codebase for shallow modules, hands you an HTML report, grills you through the one you pick, which becomes the next thing you build |
@@ -66,7 +88,7 @@ Five more jobs cover maintenance and session care.
 | **Simplify accumulated instructions** | `/fresh-agent` | Edits bloated AGENTS.md files, removes proven stale guidance, and consolidates repeated rules; preserves effective constraints and explicit approvals |
 | **Revisit existing code** | `/fresh-code` | Follows real usage across modules, checks old assumptions and records evidence. Use `/fresh-code revisit` to compare with an earlier report |
 | **Refresh a stale spec** | `/fresh-spec` | Updates the spec from current code evidence, retaining unmet requirements and identifying unresolved differences |
-| **Check where a long session went off course** | `/refocus` | Compare the confirmed story and original decisions with the plan, tickets and actual behavior. See where the first difference arose, then confirm or correct the brief before work resumes |
+| **Recover after an interruption** | `/refocus` | Follow the index when available, verify progress and keep side questions separate. Confirm where to resume. |
 | **Carry work into a new session** | `/handoff` before leaving or `/takeover` on arrival | Pass along what the story, plan and tickets govern and where to find them. A chat alone can carry the decisions and next step. The incoming agent checks progress and waits for confirmation |
 
 ## The workflow at a glance
@@ -81,9 +103,9 @@ Four lanes, one setup step, three moves for when a session goes sideways, and op
 
 <p align="center"><sub>Click for full size. The poster is built by <a href="./docs/engineering/poster/build_poster.py"><code>docs/engineering/poster/build_poster.py</code></a> from the handbook, so it stays exact.</sub></p>
 
-**Small local task?** Run `/setup-matt-pocock-skills quick` once, then `/to-tickets` with your request. After approving the breakdown, give the returned reference to `/implement-spec`. A single ticket can carry its inline plan. No setup interview or remote service is required.
+**Small local task?** Run `/setup-cat-skills quick` once, then `/to-tickets` with your request. After approving the breakdown, give the returned reference to `/implement-spec`. A single ticket can carry its inline plan. No setup interview or remote service is required.
 
-**Full project setup.** Use `/setup-matt-pocock-skills` for a shared tracker, triage labels and domain docs. Use `/setup-feedback-loops` to configure and prove project checks.
+**Project setup.** `/setup-cat-skills` offers A FULL (default) or B QUICK. FULL configures tracking, domain docs and an index. Use `/setup-cat-skills rebuild` to recover navigation alone. `/setup-feedback-loops` is optional.
 
 **Lane 1, Build.** If the product experience is unclear, start with `/tell-a-story` even before setup. Confirm your original words in `story.md`. With `/match-story` you can check readiness and choose whether to discuss the technical approach. Reserve Grill for broader design exploration.
 
@@ -101,7 +123,9 @@ For both sizes, approve the ticket breakdown before publication. Then run `/impl
 
 **Lane 4, Tidy: every few days.** `/improve-codebase-architecture` finds shallow modules and grills you through one. The result is an idea, and ideas go back to Lane 1.
 
-**Inside the recommended `/implement-spec` route**, workers use `tdd`. Before integrating an affected ticket, the coordinator checks that the designated module still controls the outcome and sends confirmed bypasses back for repair. After integration come typecheck and the full suite, then `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. FAILs, surviving mutants and confirmed findings return to red-test repairs. Read the Claims list closely. Code and tests can share the same wrong business rule.
+**Inside the recommended `/implement-spec` route**, workers use `tdd`. Before integrating an affected ticket, the coordinator checks that the designated module still controls the outcome and sends confirmed bypasses back for repair. Technical checks include typechecking, the full suite, `verify`, `test-audit` and `code-review`. FAILs, surviving mutants and confirmed findings return to red-test repairs. Read the Claims list closely. Code and tests can share the same wrong business rule.
+
+**For story-led work**, `/story-verify` compares those observations with the original story. A passing ticket can still miss something you asked for. The coordinator records the evidence, closes only accepted work and carries any gaps into the next iteration.
 
 Each ticket that lands gets an update like `Integrated 3/8 · #47 Export CSV`. After three attempts without progress on the same obstacle, the agent skips an isolated ticket and keeps it open. If other tickets need its result or the impact is unclear, the whole run pauses with a blocker report. Skipped tickets stay in the total.
 
@@ -139,7 +163,7 @@ This symlinks every skill into `~/.claude/skills`, `~/.agents/skills` and `~/.pi
 npx skills@latest add awangs1986/catskills
 ```
 
-Pick the skills you want and which agents to install them on. **Make sure `setup-matt-pocock-skills` and `vibe` are among them.** The files land in your project as ordinary files you own; pull updates when you want them with `npx skills update`.
+Pick the skills you want and which agents to install them on. **Make sure `setup-cat-skills` and `vibe` are among them.** The files land in your project as ordinary files you own; pull updates when you want them with `npx skills update`.
 
 </details>
 
@@ -162,7 +186,7 @@ This fork is not in the official marketplace. Add it as a marketplace once, then
 **Quick local workflow**
 
 ```text
-/setup-matt-pocock-skills quick
+/setup-cat-skills quick
 /to-tickets <agreed task or plan>
 /implement-spec <approved ticket or plan path>
 ```
@@ -172,7 +196,7 @@ Setup creates just `docs/agents/issue-tracker.md` when needed. Each approved tic
 **Full setup**
 
 ```
-/setup-matt-pocock-skills
+/setup-cat-skills
 /setup-feedback-loops
 ```
 
@@ -217,11 +241,11 @@ Seven cats, seven coats, each responsible for a part of the loop. The new calico
 - **The detective** never guesses. `diagnosing-bugs` refuses to theorise until there is a command that goes red on the bug, then works the six phases in order.
 - **The guard** reads the diff twice, once for standards and once for agreed behavior, and brings the security checklist whenever the change touches something the internet can reach.
 - **The sweeper** comes by every few days. `improve-codebase-architecture` finds the modules where one change means seven file hops and grills you through fixing one.
-- **The one who lost the thread** is you, three hours into a session. `refocus` re-reads everything from disk and tells you what drifted; `handoff` packs the work for a move; `takeover` rebuilds it in a new session from whatever record survived.
+- **The one who lost the thread** helps you return to work. `refocus` checks the relevant originals, `handoff` prepares a move and `takeover` recovers the work in a fresh session.
 
 ## What this fork adds
 
-Upstream ships twenty-seven skills; this repo ships forty-two. Everything below is new relative to upstream. Each one is a full skill with its own `SKILL.md`, docs page, and changeset.
+This fork ships 43 skills. The following 16 originated here.
 
 | Skill | Why it was missing |
 | --- | --- |
@@ -236,7 +260,8 @@ Upstream ships twenty-seven skills; this repo ships forty-two. Everything below 
 | [`verify`](./skills/engineering/verify/SKILL.md) | A green suite is not a working app. Someone has to run it and walk the acceptance criteria with evidence |
 | [`test-audit`](./skills/engineering/test-audit/SKILL.md) | Agent-written tests pass by construction. Rendering them as business claims and probing with mutants is the only check a non-tester can actually make |
 | [`security-review`](./skills/engineering/security-review/SKILL.md) | Solo-built apps ship the same five holes. A conditional third sub-agent of `code-review` |
-| [`refocus`](./skills/engineering/refocus/SKILL.md) | All tickets passed but the product feels wrong. Check the original story before compacting the session |
+| [`story-verify`](./skills/engineering/story-verify/SKILL.md) | Check the user experience against the original story even when every ticket passes. |
+| [`refocus`](./skills/engineering/refocus/SKILL.md) | Recover the active task and return point after a detour or context loss. |
 | [`takeover`](./skills/productivity/takeover/SKILL.md) | `handoff` needs the old session to be alive and cooperative. `takeover` is the other end of the bridge: rebuild from an export, ID, URL or handoff file, and confirm before continuing |
 | [`askcat`](./skills/productivity/askcat/SKILL.md) | `teach` pointed at the kit itself: one HTML page, every installed skill, plain words, cats |
 | [`cattytest`](./skills/engineering/cattytest/SKILL.md) | The gates the agent writes check what it understood; when the understanding is the bug, they all pass. A grilling session from your side of the screen that designs the cases that check what you *wanted*: the apple in the basket, not a green suite |
@@ -247,12 +272,12 @@ Also changed across the whole repo:
 - **Every skill speaks gently and naturally.** A patient, attentive secretary-like manner, with the literal `喵！` at conversational paragraph boundaries. Commands, quotations, tables, and technical artifacts stay exact; evidence and confirmation gates stay strict. The rule travels with each skill and is written into setup output; the [shared conversation policy](./.agents/conversation-style.md) and automated checks prevent drift.
 - **Routing and onboarding are checked for omissions.** `/vibe` accounts for every promoted skill and handles stories, guides, and session care before setup; `/askcat` deduplicates actual files and validates cards and picker targets instead of trusting an old count or list.
 - **Every skill is host-neutral.** No Claude-only tool names anywhere. Skills say *Invoke the "X" skill*, which is the Skill tool in Claude Code, a skill reference in Codex, and "read that SKILL.md" in Pi or anything else (see [`.agents/invocation.md`](./.agents/invocation.md)).
-- **Skills are written in English; the agent answers in your language.** No skill hard-codes an output language. Full `setup-matt-pocock-skills` setup writes a Language rule into your `CLAUDE.md` / `AGENTS.md`: reply in the language the user writes in, keep names, commands and paths unchanged.
+- **Skills are written in English; the agent answers in your language.** No skill hard-codes an output language. Full `setup-cat-skills` setup writes a Language rule into your `CLAUDE.md` / `AGENTS.md`: reply in the language the user writes in, keep names, commands and paths unchanged.
 - **The handbook and the poster.** [`WORKFLOW.md`](./skills/engineering/vibe/WORKFLOW.md) is the long form: the kit, the four lanes, the context rules, git in this workflow, what to do when the project gets big, and two sessions walked end to end. The poster above is the same thing on one page.
 
 ## Credits and license
 
-Upstream is [mattpocock/skills](https://github.com/mattpocock/skills) by [Matt Pocock](https://www.aihero.dev), originally forked at v1.2.3 and synchronized with upstream v1.3.1 (4588b32). Twenty-seven of the forty-two skills here are his, kept in spirit and adapted only where the solo workflow or host neutrality needed it; the repo's conventions (`CLAUDE.md`, the docs pages, the changeset flow) are his too. The cats, the `/vibe` workflow, the handbook, the poster, and the fifteen skills listed under *What this fork adds* were made for this repo.
+This repository builds on [Matt Pocock](https://www.aihero.dev) and [mattpocock/skills](https://github.com/mattpocock/skills), forked at v1.2.3 and synchronized through v1.3.1 (4588b32). The 27 inherited skills include the setup workflow adapted into `/setup-cat-skills`. This fork adds 16 skills, the cats, the handbook and the workflow posters.
 
 The design of `fresh-code` draws on the planning workflow in [shadcn/improve](https://github.com/shadcn/improve), review topics in [modernize-audit](https://github.com/charlesjones-dev/ai-agent-plugins/tree/main/plugins/ai-modernize) and reproduction practices in [QA Bug Hunter](https://github.com/MartinHar/qa-bug-hunter).
 
@@ -272,15 +297,15 @@ Skills I use daily for code work.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Recommended build entry for a plan and approved tickets. Schedule ready tickets in parallel worktrees, integrate on one branch, then verify, audit tests, review, and close out the tracker with a checks ledger.
 - **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[vibe](./skills/engineering/vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
-- **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)**: Capture the user’s product story verbatim, ask about meaningful gaps, and save `story.md` after confirmation. No coding or issue publication.
+- **[tell-a-story](./skills/engineering/tell-a-story/SKILL.md)** saves your confirmed words verbatim and offers `/match-story` once. You decide whether to continue.
 - **[match-story](./skills/engineering/match-story/SKILL.md)** checks the story, offers one optional technical discussion and hands decisions, proposals and outstanding blockers to planning.
-- **[refocus](./skills/engineering/refocus/SKILL.md)** traces the confirmed story and original decisions through the plan, tickets and actual behavior. It shows where the first difference affects the user.
+- **[refocus](./skills/engineering/refocus/SKILL.md)** recovers the current goal and progress after interruptions or compaction. It uses the index when available and confirms where to resume.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** asks about decisions that change the result or its acceptance, recording stable terms and hard-to-reverse choices in the glossary and ADRs.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** offers `quick` for local Markdown tickets and Git worktrees, or full tracker, label and domain setup.
+- **[setup-cat-skills](./skills/engineering/setup-cat-skills/SKILL.md)** sets up a project index and tracker, starts quick local work or rebuilds navigation.
 - **[setup-feedback-loops](./skills/engineering/setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
-- **[to-plan](./skills/engineering/to-plan/SKILL.md)** records the product and technical design for the change. Each save updates the repository plan index, by default `docs/plans/index.md`. After compaction, follow the pointer in `AGENTS.md` to recover the active plan, related documents and revision history.
+- **[to-plan](./skills/engineering/to-plan/SKILL.md)** writes a self-contained development plan. It follows and updates an existing index. Small projects can use the plan alone.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** checks tickets against the current plan for missing outcomes and extra requirements. The agent reviews dependencies and test boundaries. You decide whether to publish at that size.
 - **[implement](./skills/engineering/implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.
@@ -299,7 +324,8 @@ Skills I use daily for code work.
 - **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[verify](./skills/engineering/verify/SKILL.md)**: Run the built thing and walk its acceptance criteria and user stories as a user would, one wrong path each, with a screenshot or captured output per verdict. Observes, never fixes; `implement-spec` calls it after the suite is green.
+- **[story-verify](./skills/engineering/story-verify/SKILL.md)** checks the actual experience against the confirmed story at any stage. It reports drift and missing proof in chat without making changes.
+- **[verify](./skills/engineering/verify/SKILL.md)** runs the product and gathers evidence per criterion. Technical results and story findings stay separate.
 - **[security-review](./skills/engineering/security-review/SKILL.md)**: Check a diff for the five security failures solo-built apps actually ship: secrets in the bundle, routes without per-record authorisation, unvalidated input, data access that bypasses RLS, unaudited dependencies. A conditional third sub-agent of `code-review`.
 - **[test-audit](./skills/engineering/test-audit/SKILL.md)**: Do the tests behind a change protect the business logic or only pass? Translates each test into a plain-language claim the domain expert can judge, maps claims to the acceptance criteria, and runs a targeted mutation probe. `implement-spec` calls it after `verify`.
 - **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the current plan, ticket or spec?), run as parallel sub-agents so neither pollutes the other.

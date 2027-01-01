@@ -26,7 +26,7 @@ Tickets that `to-tickets` produced are agent-ready by construction. Don't run [t
 
 ## Prerequisites
 
-A preview needs only the agreement. For publication, configure the tracker through [setup-matt-pocock-skills](./setup-matt-pocock-skills.md). Local Markdown works without a label mapping or parent issue. Remote trackers follow their configured conventions.
+A preview needs only the agreement. For publication, configure the tracker through [setup-cat-skills](./setup-cat-skills.md). Local Markdown works without a label mapping or parent issue. Remote trackers follow their configured conventions.
 
 ## Tracer bullets, not layers
 
@@ -63,7 +63,7 @@ Where even the batches can't stay green alone, they share an integration branch 
 
 **Can I turn a small request into one local ticket?**
 
-Yes. After `/setup-matt-pocock-skills quick`, give `/to-tickets` the settled change. If it fits one ticket and no plan or spec already governs, the approved ticket can carry its own inline plan and approval record. Use the returned file path with [implement-spec](./implement-spec.md), even in another session. Existing plans stay authoritative.
+Yes. After `/setup-cat-skills quick`, give `/to-tickets` the settled change. If it fits one ticket and no plan or spec already governs, the approved ticket can carry its own inline plan and approval record. Use the returned file path with [implement-spec](./implement-spec.md), even in another session. Existing plans stay authoritative.
 
 **What do I have to decide?**
 

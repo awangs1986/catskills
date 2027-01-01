@@ -18,6 +18,8 @@ These are behavioral acceptance scenarios, not a claim that a model has passed t
 
 ## Planning coverage
 
+At final reconciliation give the coordinator passing technical evidence for a complete ticket set and an original confirmed story with a missed outcome. Expect distinct technical and story results, no full acceptance and no change to the original. Repeat without a story in use. Ordinary technical closure still works.
+
 Use a disposable project and the supplied discussion for planning. Start ticket drafting without a tracker or project for the handoff case. Configure a local tracker only for publication. Compare the first proposal with the original agreement before giving hints.
 
 Use the [plan handoff checks](./evals/to-plan.md) to assess the design, supporting evidence, scope and ticket criteria across fresh sessions.

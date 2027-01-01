@@ -18,7 +18,7 @@ Read the configured tracker instructions (usually `docs/agents/issue-tracker.md`
 
 Read **all** associated execution tickets, including blocked and already integrated work. Use sibling `issues/` files for the local tracker or the configured tracker's links and references. Pass the reviewed blockers and test boundaries to workers. Preserve the distinction between user-confirmed and agent-selected boundaries. Resolve routine technical choices against the plan and code without asking for another review. Honor explicit approval requirements. Before dispatch, name the chosen source, ticket scope and initial blockers briefly.
 
-If a prerequisite is missing, name just the missing step. Use `/to-plan` for an absent source, `/setup-matt-pocock-skills quick` for a small local tracker, `/setup-matt-pocock-skills` for a shared tracker, or `/to-tickets <source>` to prepare or approve tickets. Never treat discovery as permission to publish tickets or implement an unapproved draft.
+If a prerequisite is missing, name just the missing step. Use `/to-plan` for an absent source, `/setup-cat-skills quick` for a small local tracker, `/setup-cat-skills` for a shared tracker, or `/to-tickets <source>` to prepare or approve tickets. Never treat discovery as permission to publish tickets or implement an unapproved draft.
 
 ## Execute the graph
 
@@ -82,7 +82,7 @@ Repair confirmed bypasses before merging. Investigate missing evidence and hold 
 
 5. Apply the path check above before integrating the candidate. For authorized architecture updates, keep the agreed diagram and decision pointers current without rewriting the history of the decision. Integrate using a **merger subagent** when available and permitted, otherwise integrate directly. Record the integration commit against the ticket and immediately report its first integration as `integrated/total`. Repairs do not advance the count.
 
-6. Repeat steps 4 and 5 without waiting for a command per ticket. Apply the stall rules throughout execution. If only skipped tickets remain, report partial progress. If other work cannot advance, report the blocked IDs and the missing prerequisite or dependency cycle. Preserve completed work.
+6. Between tickets and after an interruption or compaction, match the latest user direction to the active plan, integration evidence and next dependency. Use the existing index if needed. Answer side questions without changing scope. Honor explicit redirects, pauses and cancellations. Continue authorized work without a new command per ticket. Apply the stall rules throughout execution. If only skipped tickets remain, report partial progress. If other work cannot advance, report the blocked IDs and the missing prerequisite or dependency cycle. Preserve completed work.
 
 7. Once all tickets in the approved execution scope are integrated, including those unlocked during the run, run the quality loop on the integration branch. On a partial plan or requested subset, evaluate the delivered IDs and their shared constraints. Report all remaining IDs separately. Never count blocked or omitted work as verified.
    - Run the final typecheck and full test suite using the project's configured commands.
@@ -91,7 +91,11 @@ Repair confirmed bypasses before merging. Investigate missing evidence and hold 
    - Invoke the "code-review" skill on the integrated result with the original base, active plan and tickets. Its own instructions govern conditional security review. Check each finding against its cited source, have a worker fix confirmed findings and apply step 5 to the fixes. Record evidence when rejecting an unsupported finding. Report unrelated historical drift and advisory risks, including judgement-call smells, separately without expanding scope.
    - After a fix, rerun the affected checks and review the latest integration tip. Apply the same stall rules to repeated repairs. Proceed to acceptance only when no known FAIL, audit repair, or review finding remains unresolved. Preserve explicit approval requirements and report any acceptance decision the user still needs to make.
 
-8. Reconcile evidence by deliverable against the current plan revision. If it changed during execution, recheck affected tickets and evidence before acceptance. Attach the integration commit and **Checks run** record to tickets. Close only accepted work per the tracker. Mark a draft PR ready or close a parent only when its entire stated scope is accepted, including work outside a requested subset. Keep unmet criteria unticked and identify user-approved exclusions. Report the integration branch. Publication and merge follow existing task authorization. A plan becomes historical on full delivery or supersession. A draft PR alone does not establish delivery.
+8. Reconcile evidence by deliverable against the current plan revision. For story-led work, keep technical results separate from the confirmed experience. Reuse the story comparison from verification only for the same story revision, scope and integration tip. If missing or stale, invoke the "story-verify" skill when available. Check known conflicts even without it. Flag missing evidence as unverified. Storyless work uses the existing technical checks.
+
+   A missed promise in the plan goes to the user for `/to-plan` before `/to-tickets`. If only tickets lost scope, recommend `/to-tickets`. Repair implementation defects within authorization. Hold affected acceptance, retain independent evidence and report unfinished scope separately.
+
+   If the plan changed during execution, recheck affected tickets and evidence before acceptance. Attach the integration commit and **Checks run** record to tickets. Close only accepted work per the tracker. Mark a draft PR ready or close a parent only when its entire stated scope is accepted, including work outside a requested subset. Keep unmet criteria unticked and identify user-approved exclusions. Report the integration branch. Publication and merge follow existing task authorization. A plan becomes historical on full delivery or supersession. A draft PR alone does not establish delivery.
 
 9. Clean up the worktrees created for this run once their work is safely integrated, preserving any uncommitted work and the project's cleanup approval requirements.
 
@@ -105,6 +109,7 @@ End with a **Checks run** block for the current integration tip, even on a parti
 - typecheck: <command> → <result>
 - tests: <command> → <n passed, n files>; single-file runs: <n>
 - verify: <n criteria> → <pass / fail / unverifiable>, evidence at <path>; test cases: <n walked, n passed, n by hand>
+- story: <revision and scope, matched, drift, pending, unverified or no story in use>
 - test-audit: <n claims>, <n criteria uncovered>, <n of m mutants survived>
 - code-review: Standards <n>, Spec <n>, Security <n or skipped>
 - integration: <branch> <sha>; PR: <URL or none>; worktrees: <cleaned / preserved with reason>

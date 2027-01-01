@@ -19,7 +19,7 @@ This is about **operative** instructions: a skill's own steps telling the agent 
 
 One skill per invocation. A step that needs two skills is two invocations, not one with two names: say so (`Invoke the "grilling" skill and then the "domain-modeling" skill`), not "invoke X and Y," which reads as a single call taking both.
 
-This whole convention only holds when the named skill is **model-invoked**. A user-invoked skill can never be reached this way, full stop: per the invariant above, no other skill can call it, including by naming it as an invocation. When a step's precondition is a user-invoked skill (e.g. `setup-matt-pocock-skills`), phrase it as an instruction for the human to act on: "tell the user to run `/setup-matt-pocock-skills`", never as an invocation.
+This whole convention only holds when the named skill is **model-invoked**. A user-invoked skill can never be reached this way, full stop: per the invariant above, no other skill can call it, including by naming it as an invocation. When a step's precondition is a user-invoked skill (e.g. `setup-cat-skills`), phrase it as an instruction for the human to act on: "tell the user to run `/setup-cat-skills`", never as an invocation.
 
 ## Passive vs active domain work
 

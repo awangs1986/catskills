@@ -30,7 +30,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `research` | kit | A library, API, or external fact needs primary-source investigation |
 | `security-review` | kit | Check exposure before deployment or a security-sensitive change |
 | `setup-feedback-loops` | kit | Typecheck, tests, smoke checks, logs, or browser feedback need wiring |
-| `setup-matt-pocock-skills` | kit | Use `quick` for local Markdown and worktrees or full setup for tracker, labels and docs |
+| `setup-cat-skills` | kit | FULL sets up tracking and an index, QUICK keeps tickets local, `rebuild` restores navigation alone |
 | `takeover` | kit | A fresh session must recover an old record, export, or handoff |
 | `tdd` | kit | Build one concrete behavior or known fix test-first |
 | `teach` | full-map | Learning a topic over time, rather than touring this skill kit |
@@ -42,6 +42,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
 | `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |
+| `story-verify` | kit | Compare existing evidence to the confirmed original at any stage, read-only |
 | `verify` | kit | Walk already-agreed criteria against the running product and collect evidence |
 | `vibe` | kit | Find the next command, resume in-flight work, or learn the first-run sequence |
 | `wait-what` | kit | Rephrase a message with the missing context, without requiring project setup |

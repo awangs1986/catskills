@@ -36,7 +36,7 @@ Story and planning cards use the command alone or a reference you supplied. You 
 
 When [fresh-code](../engineering/fresh-code.md) is installed, its picker path starts with an existing project and no known failure. The card shows how a report separates reproduced errors from improvements and open questions. A specific failure goes to Fix and a branch diff goes to Review.
 
-When available, the [setup](../engineering/setup-matt-pocock-skills.md) card shows `/setup-matt-pocock-skills quick` for local Markdown tickets and isolated Git worktrees. The full command still supports shared trackers.
+When available, the [setup](../engineering/setup-cat-skills.md) card shows `/setup-cat-skills quick` for local Markdown tickets and isolated Git worktrees. The full command still supports shared trackers.
 
 With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise to a [to-tickets](../engineering/to-tickets.md) check or see why it is blocked in the coverage audit. The plan card explains how to find related plans and history through the repository index, then locate owners, architecture decisions, diagrams, risks and regression checks. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
 
@@ -58,6 +58,8 @@ The examples retain a supplied plan or spec path or session record. Working and 
 An installed older implementation entry gets a compatibility card rather than the default build recommendation. If the preferred command is absent, the guide reports that accurately and describes only available choices. An explicitly chosen starting card remains yours to select.
 
 The guide's paragraphs use the same warm conversational voice as the chat. The renderer adds `喵！` at paragraph boundaries; headings, buttons, file paths, and copyable example prompts remain undecorated. Progress ticks live in that browser, not in the project or on a server. If browser storage is blocked, they still work for the open page but do not survive a reload.
+
+The picker separates checking readiness with [match-story](../engineering/match-story.md), checking the result with [story-verify](../engineering/story-verify.md) and recovering the current task with [refocus](../engineering/refocus.md) when installed.
 
 ## Common questions
 

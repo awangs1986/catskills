@@ -30,6 +30,8 @@ The agent listens for your product vision, the steps someone takes, important li
 
 The file preserves your original messages in chronological order. A category index links to them. Your comparisons stay intact. Only the details you adopt become requirements. Corrections govern the passages they change. Code observations stay separate. Once confirmed, your story remains available for final acceptance.
 
+After you confirm the finished story, the agent offers [match-story](./match-story.md) once with the reference ready. You choose whether to start it. You can also go straight to planning.
+
 ## Common questions
 
 **Does the agent write my story or make it sound more professional?**
@@ -53,6 +55,7 @@ Add your corrections as original entries, and confirm a new revision. Do not rew
 - You speak naturally rather than fill out a requirements form.
 - The agent asks about consequential gaps and leaves optional choices open.
 - You can compare the saved entries with your own messages and find exact matches.
+- The invitation leaves you in control and preserves the confirmed revision.
 - A later agent has the original experience, not only a technical decomposition.
 
 ## Where it fits

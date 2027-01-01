@@ -203,8 +203,8 @@ paste_cat(cat_teacher, 1640, 10)
 bubble(1100, 40, 1600, 215, "Not sure what to type?\nStart with /vibe.\nLet's find your next step.", (1650, 150), size=27)
 
 # =================== SETUP BAND ===================
-panel(80, 330, 1920, 650, "setup", "Step 0 · Foundations", "once per repo, before publishing issues or building")
-node(430, 510, 560, 150, "setup", cmd="/setup-matt-pocock-skills", cmd_size=30, label="where issues live, where the glossary goes", note="solo project: pick Local markdown")
+panel(80, 330, 1920, 650, "setup", "Step 0 · Foundations", "Set up a tracker before publishing. Planning works without one.")
+node(430, 510, 560, 150, "setup", cmd="/setup-cat-skills", cmd_size=30, label="A FULL (default) or B QUICK", note="Use rebuild for the index alone")
 arrow([(715, 510), (785, 510)])
 node(1105, 510, 620, 150, "setup", cmd="/setup-feedback-loops", cmd_size=30, label="typecheck · lint · test · smoke\nlogs · browser · one command for all", note="watch every check go red once")
 text(1450, 400, "Why feedback loops first?", F(28), fill=LANES["setup"]["dark"])
@@ -272,7 +272,7 @@ text(IX0 + 24, IY0 + 255, "After integration: typecheck + full suite, then these
 
 # clipboard cat + bubble (bottom of build panel)
 paste_cat(cat_clip, 120, 2300)
-bubble(400, 2315, 1200, 2485, "Read test-audit's Claims list! Each line is one business rule. The test and the code can share the same misunderstanding and be green together; no tool catches that. You can, at a glance.", (395, 2400), size=26)
+bubble(400, 2315, 1200, 2485, "Run /story-verify anytime to compare the actual result with your story. It reads existing evidence only. Check the Claims list from test-audit for missed rules.", (395, 2400), size=26)
 
 # =================== RIGHT COLUMN ===================
 RX0, RX1 = 1300, 1920
@@ -311,10 +311,10 @@ bubble(1480, 2440, 1900, 2540, "Sweep: no more seven-file\nhops per change.", (1
 panel(80, 2640, 1920, 3120, "focus", "Session trouble? Three moves", "drifting in this window · leaving on purpose · the old session is gone")
 paste_cat(cat_dizzy, 130, 2730)
 SX = [520, 1000, 1480]
-node(SX[0], 2800, 420, 120, "focus", cmd="/refocus", label="still open, drifting, staying here")
+node(SX[0], 2800, 420, 120, "focus", cmd="/refocus", label="recover goal and progress")
 node(SX[1], 2800, 420, 120, "focus", cmd="/handoff", label="still open, the work is moving")
 node(SX[2], 2800, 420, 120, "focus", cmd="/takeover", label="session gone / too long to trust")
-text(SX[0], 2895, "Re-reads plan, ticket, domain glossary and your spoken decisions from disk, diffs them against the work (dropped / drifted / contradicted), asks one round, saves the answers to the ticket. Then compact.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
+text(SX[0], 2895, "Follow the index if available. Check the current task and evidence. Park side questions and confirm where to resume.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[1], 2895, "The outgoing session writes a small portable file to the temp dir: new directory, new tool, a forked side task, a prototype detour. Nothing travelling? You don't need it.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 text(SX[2], 2895, "Quota gone, crashed, closed, or another tool. The new session reads the record itself (ID / export / URL / handoff), retells the project in 10 sentences at most, asks once. Read-only until you confirm.", F(23, False), fill=INK, maxw=440, align="center", spacing=1.4)
 
@@ -346,7 +346,7 @@ text(1090, 3405, "Can't write it → not a bug, misaligned requirements → /ref
 # =================== FOOTER ===================
 d.line([(80, 3720), (1920, 3720)], fill=(210, 200, 185), width=3)
 text(80, 3745, "First time? Type /vibe in an empty repo: a First run card walks 9 steps through the whole loop and checks each step with you.", F(27), fill=INK, maxw=1840)
-text(80, 3788, "Handbook: skills/engineering/vibe/WORKFLOW.md   ·   29 curated skills: 17 you type, 12 automatic   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
+text(80, 3788, "Handbook: skills/engineering/vibe/WORKFLOW.md   ·   30 curated skills: 17 you type, 13 automatic   ·   github.com/awangs1986/catskills", F(24, False), fill=GRAY, maxw=1840)
 text(80, 3828, "Agree on goals. Plan, then split. Go red, then green. Run it. Read Claims. Review before merge. Recover with refocus or takeover.", F(26), fill=LANES["build"]["dark"], maxw=1840)
 
 # =================== PRODUCT STORY ON-RAMP ===================
@@ -381,7 +381,7 @@ text(910, 568, "Fill material gaps;\nkeep your exact words.", F(24, False), maxw
 arrow([(1325, 575), (1410, 575)], color=LANES["story"]["edge"], width=5, head=18)
 node(1650, 575, 440, 170, "story", cmd="story.md", label="Your original words", note="Only after you confirm", cmd_size=29)
 text(440, 678, "Tell → clarify → confirm → save", F(28), fill=LANES["story"]["dark"])
-text(440, 730, "After the story check, choose whether to discuss the design. It must fit your story.", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
+text(440, 730, "After saving, the agent offers /match-story once. You can also go straight to /to-plan.", F(24, False), fill=GRAY, maxw=1440, spacing=1.25)
 
 # =================== PERIODIC MAINTENANCE ===================
 # Insert above the footer so all three maintenance skills are visible beside the map.

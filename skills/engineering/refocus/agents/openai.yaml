@@ -1,5 +1,5 @@
 interface:
   display_name: "Refocus"
-  short_description: "Trace drift from the confirmed story to the working product"
+  short_description: "Recover the active task, progress and return point"
 policy:
   allow_implicit_invocation: false

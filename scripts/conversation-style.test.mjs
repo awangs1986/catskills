@@ -43,7 +43,7 @@ test("sync covers all buckets, promoted docs, and the emitted setup block withou
   try {
     put(".agents/conversation-style.md", canonical);
     for (const bucket of ["engineering", "productivity", "in-progress", "misc", "deprecated"]) {
-      const name = bucket === "engineering" ? "setup-matt-pocock-skills" : `${bucket}-example`;
+      const name = bucket === "engineering" ? "setup-cat-skills" : `${bucket}-example`;
       const setup = bucket === "engineering" ? "\n```markdown\n## Agent skills\n\n### Language\nPreserve commands.\n```\n" : "";
       put(`skills/${bucket}/${name}/SKILL.md`, `---\nname: ${name}\n---\n\nAn instruction.\n${setup}`);
       if (["engineering", "productivity"].includes(bucket)) {
@@ -55,7 +55,7 @@ test("sync covers all buckets, promoted docs, and the emitted setup block withou
     assert.equal(skillFiles(root).length, 5);
     for (const { path, updated } of updates) put(path, updated);
     assert.deepEqual(conversationUpdates(root), []);
-    const setup = readFileSync(join(root, "skills/engineering/setup-matt-pocock-skills/SKILL.md"), "utf8");
+    const setup = readFileSync(join(root, "skills/engineering/setup-cat-skills/SKILL.md"), "utf8");
     const emitted = extractBlock(setup, PROJECT_START, PROJECT_END);
     assert.ok(emitted.includes("### Conversation style"));
     assert.ok(emitted.includes(MARKER));

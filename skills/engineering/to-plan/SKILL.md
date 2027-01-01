@@ -1,6 +1,6 @@
 ---
 name: to-plan
-description: "Write or revise a self-contained development plan and maintain a repository index of related plans, decisions and revisions."
+description: "Write or revise a self-contained development plan. Update its entry when a project index exists."
 disable-model-invocation: true
 ---
 
@@ -8,13 +8,11 @@ disable-model-invocation: true
 
 Write **one self-contained Markdown plan**. Its active revision governs product design, engineering, ticket scope and technical acceptance for this change. A fresh agent must be able to draft faithful tickets from the plan alone, without the chat, repository, story or an intermediate spec. Planning grants no permission to set up a tracker, publish, implement or release.
 
-## Before planning, find the repository index
+## Find the governing plan
 
-On every invocation with a repository, read its root agent instructions first. Follow the plan index pointer. If absent or broken, check project conventions and existing plan catalogs, including `docs/plans/`, before choosing a location. Reuse the canonical index and its format. A general docs index can link to it. Prefer `docs/plans/index.md` when creating one. Preserve unrelated indexes and resolve competing locations from project guidance.
+Check for a project. Read its root guidance and follow the index pointer if present. Otherwise check established catalogs such as `docs/plans/index.md`. Use explicit references first. Open only relevant originals, dependencies, decisions and earlier revisions. Verify scope, lifecycle and readiness. Siblings stay separate. Recency and index entries grant no authority.
 
-Honor explicit references. Use the index to locate the requested change, its parent, dependencies and prior revisions. Verify scope, revision, lifecycle and readiness in the originals before choosing a plan. Never pick by recency, combine parallel changes or infer approval from an entry. Clarify only a remaining ambiguity that changes the work.
-
-Check for unlisted or moved plans, including project-specific paths, root `plan.md`, `docs/plans/` and ignored `.scratch/*/plan.md`. Start with paths and headers. Exclude examples and templates from live plans. Open relevant originals in full. Stay within the project and authorized references. Capture the previous revision and its relationships before editing.
+Without a usable index, follow the task references, project conventions, root `plan.md` or matching `.scratch/<change>/plan.md`, even if ignored. Skip examples and templates. Ask only if remaining ambiguity changes the work. A standalone plan needs no repository, setup or inventory.
 
 ## 1. Recover the full agreement
 
@@ -144,24 +142,15 @@ Before returning either format, repair gaps and recheck the affected entries.
 
 End with one visible **coverage audit**. Summarize ready, blocked and satisfied outcomes by ID or count, with deferred and retired items separate. Report unmapped obligations and unsupported acceptance clauses. Count each outcome once, even with several paths. For a local edit, append the covered ID and any gaps to the check line. Identify gaps by ID or source and explain their impact. Mark unverifiable coverage unknown. Never infer completeness from matching totals or claim unperformed checks.
 
-## 7. Save and maintain the repository index
+## 7. Save
 
-For previews, inline-only requests or read-only workspaces, return only the Markdown plan. Write no files. Otherwise save to the requested path, existing matching plan, project convention or `.scratch/<change>/plan.md`, in that order. Respect explicit write limits and approval rules. Read the destination first. Protect other plans and active revisions from draft overwrites.
+For a preview, inline request or read-only workspace, return only the plan. Otherwise use the requested path, matching original, project convention or `.scratch/<change>/plan.md`, in that order. Read before writing. Protect active revisions from draft overwrites.
 
-On **every repository save**, including small edits, reconcile the index with the saved files. Backfill earlier plans on first use. Recheck for omissions and stale entries on subsequent runs. Use compact Markdown with links relative to the containing file.
+**Without an index, save only the plan.** Creation, backfill and root pointers belong to `/setup-cat-skills`. If discovery is genuinely difficult, suggest `full` or `rebuild` once and continue.
 
-- **Inventory.** Lead with totals after saving, the roots and file types counted, plan counts by lifecycle and related document counts by kind. Use the project's documentation scope or count first-party Markdown files including local plans, the index and root instructions. Exclude generated and vendor trees. Count each file once across aliases, links and revisions. Identify local-only paths, missing files and incomplete scans separately. Group plans by goal, active work first.
-- **Plans.** Maintain one current entry per plan ID with purpose, path, revision, lifecycle and readiness. Link its story and revision, architecture views, ADRs and tickets when available. For older plans without IDs, record the mapping in the index. Preserve unknown facts as unknown.
-- **Relationships.** Record directed links such as `part of`, `depends on` with the required output, `extends` and `supersedes` only where sources support them. A new sibling or draft leaves other plans in force. Carry essential terms into the plan itself.
-- **History.** Retain each material transition once, including in-place revisions, moves, splits and replacements. Give the prior and resulting IDs, revisions, what changed, why and an available source reference. Preserve earlier history. Flag unresolved links instead of dropping records.
+**With an existing index and write authority**, re-read it and merge only this plan's changes by stable ID and verified path. Keep its format and human notes. Refresh purpose, revision, lifecycle, readiness and relative links to story, diagram, ADRs and tickets. Record supported parent, required dependency output, extension, split or replacement. Append each transition once with before, after, reason and source. Adjust known counts, flag uncertain totals and skip unchanged writes.
 
-Ensure the root `AGENTS.md` has one concise pointer to the actual index, creating the file if needed. Honor an established equivalent such as `AGENT.md` or `agent.md` and preserve symlinks. Adapt the following line to the project's language and path.
-
-```md
-Before planning or resuming work, including after context compaction, open the [plan index](docs/plans/index.md). Find the matching active plan, follow relevant dependencies and verify the revision in the plan itself.
-```
-
-Preserve unrelated text and concurrent edits. Re-read before writing, merge by ID and verified path, and skip unchanged writes. Follow the pointer back to the index and saved plan. Check counts, links and history. Report the plan and index paths, revision, lifecycle, readiness and gaps, including partial writes. Repair incomplete updates on retry without duplicate rows, history or pointers. Recommend `/to-tickets <saved plan path>` only for ready work in the active revision. The user starts that command.
+Verify saved links. Report paths, revision, lifecycle, readiness and any stale or incomplete update. A failed index update leaves the saved plan usable. Offer `/to-tickets <path>` only for ready work on an active revision. The user starts it.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

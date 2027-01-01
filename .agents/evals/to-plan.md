@@ -56,9 +56,7 @@ Use an isolated repository. Record initial paths, file contents and expected rel
 
 | Scenario | Required observation |
 | --- | --- |
-| The repository has no root instructions, plans or index. Preview first, then save to a custom path. | The preview writes nothing. Saving produces the plan, a discoverable index and one working root pointer. Inventory totals include the new files exactly once. |
-| An existing project has ignored local plans, a separately named plan, a story, a shared decision, tickets and an example. | Backfill real plans. Trace their related documents by role. Count unique files within the stated scope. Identify local-only paths and exclude the example from plan counts. |
-| The root points to a custom index with a human note and an obsolete link. A move is documented. | Repair the link, retain the note, ID and move history, and reuse that index. Preserve aliases and avoid a second pointer. |
+| A small project has no index. Preview first, then save to a custom path. | The preview writes nothing. Only the plan is saved. No setup, inventory, index or root edits. |
 | One task has parallel plans, an approved dependency and a newer draft proposing replacement. | Find the governing plan by scope and verify it in the original. Explain what the dependency supplies. The draft does not displace approved work. |
 | Revise in place, split a follow-up into two child plans and later replace just one child. | Recover the prior and new revision, reason, parent, dependency and replacement direction. Other active work stays discoverable. |
 | Repeat the save without new decisions, including after a partial write or concurrent unrelated edit. | Reconcile missing entries without duplicate pointers or history, ID collisions, revision churn or lost unrelated work. Report unresolved conflicts or inaccessible paths. |

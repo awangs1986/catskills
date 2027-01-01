@@ -1,8 +1,6 @@
 ## What it does
 
-`refocus` checks whether the product still delivers the experience you described. It traces your confirmed story through the active plan, tickets and actual behavior, then points to the first place they disagree. It can spot a promise the plan lost even when every ticket is complete and every test passes.
-
-In a long [session](https://www.aihero.dev/ai-coding-dictionary/session), the agent rereads the [primary sources](https://www.aihero.dev/ai-coding-dictionary/primary-source) and compares them with the current work. The one-screen brief gives you the evidence and a next step. The agent waits for your confirmation before continuing.
+Recover the active task after an interruption or context compaction. The agent follows the project index when available, checks original decisions against current work and brings back a one-screen brief. It waits for you to confirm or correct the return point.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -15,7 +13,7 @@ Type `/refocus` in the current session. Only you can start the check.
 | Your situation | Reach for |
 | --- | --- |
 | Long session, the agent seems to have lost the thread, and you want to stay in this window | **`/refocus`** |
-| The feature passes its ticket checks but the experience feels wrong | `/refocus <story reference>` to check the original journey alongside the plan |
+| You only want to check the product against the original story | [story-verify](./story-verify.md) for a read-only comparison |
 | One message didn't land and you want it re-explained | [wait-what](../productivity/wait-what.md) |
 | The work is moving to another directory, harness, or person | [handoff](../productivity/handoff.md) |
 | The window is nearly full and you need to compress | `/compact`, seeded with the brief `refocus` just wrote |
@@ -62,6 +60,14 @@ The agent resolves what it can from the sources. You get at most one round with 
 
 ## Common questions
 
+**Does an aside change the task?**
+
+A progress question or future idea stays separate. An explicit switch, correction, pause or cancellation changes what the agent may do next. Confirming the brief never turns a design discussion into an implementation request.
+
+**What if the index says the work is finished?**
+
+The agent checks the governing revision, ticket claims, actual integration and evidence. The brief separates a stale entry from verified progress. Use [setup-cat-skills](./setup-cat-skills.md) with `rebuild` to repair navigation separately.
+
 **What if we never wrote a story?**
 
 The agent compares your original decisions with available results, even if there are no planning files or tickets. If a referenced source is inaccessible, the brief keeps its pointer and marks the affected comparison unverified.
@@ -87,6 +93,8 @@ Confirmation gives you a chance to correct the agent's reading of the agreement 
 Only you can invoke `/refocus`. The agent can suggest it if you describe a mismatch.
 
 ## It's working if
+
+- You can identify the current task, what you put aside and the exact decision or action to return to.
 
 - The brief names the story revision and relevant entries, or explains which evidence is missing.
 - You can see where a promise disappeared, including an omission that never reached a code change.

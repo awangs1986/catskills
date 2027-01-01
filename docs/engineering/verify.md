@@ -29,6 +29,8 @@ It checks the ticket criteria and the active plan commitments and forbidden effe
 
 The skill's word is **evidence**, and it means a file: a screenshot per step, the captured body, the stdout and exit code, saved under a `verify-<timestamp>/` directory in the temp dir and linked from the report. A description of a screenshot is not one. The third verdict, **UNVERIFIABLE**, exists so the agent has an honest thing to say when the only way to check would be to read the implementation or to use credentials it doesn't have; "probably works" is not on the list.
 
+For story-led work, verification passes existing observations to [story-verify](./story-verify.md). A technical pass can coexist with a missed product promise. No story is required for technical checks.
+
 ## Common questions
 
 **How is this different from the old `qa` skill?**

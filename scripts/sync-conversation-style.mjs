@@ -67,7 +67,7 @@ export function conversationUpdates(repo) {
   for (const { path, bucket, name } of skillFiles(repo)) {
     const original = read(path);
     let updated = upsertBlock(original, block, START, END);
-    if (name === "setup-matt-pocock-skills") {
+    if (name === "setup-cat-skills") {
       const insertion = "### Language\n";
       updated = upsertBlock(updated, projectBlock, PROJECT_START, PROJECT_END, insertion);
     }

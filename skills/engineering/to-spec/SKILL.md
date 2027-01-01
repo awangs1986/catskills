@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Capture the agreed scope so a fresh session can recover every deliverable. Synthesize the decisions already made without restarting the interview.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-cat-skills`.
 
 ## Process
 
