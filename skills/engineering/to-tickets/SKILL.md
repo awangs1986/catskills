@@ -93,6 +93,8 @@ Keep that question strictly about ticket size and publication. Never include dep
 
 ### 6. Publish the tickets to the configured tracker
 
+If a feature list already tracks this scope, keep previews read-only. Before publication resolve any overlap with the user unless they have already chosen a switch. Preserve prior IDs and evidence. Never run two active records for the same work or silently migrate in-flight items.
+
 Publish only the approved breakdown or approved corrections. Run the review in step 4 on the final bodies. Restore dropped clauses. If the reviewed breakdown materially changes, show the revision for approval first. Never treat approval as dropping an omitted requirement or as a waiver of a separate project rule. Retain existing ticket identifiers. Follow the tracker configured by `/setup-cat-skills`.
 
 For each ticket, cite the plan location, revision when supplied, change and relevant section or IDs. Include the substance of every applicable shared rule and its local check. For inline plans carry the necessary context into each ticket and identify the discussion. Include the user's exact short qualifier or a precise source anchor when easy to misread. Keep the ticket usable without the chat. Record why each direct blocker is necessary. Include the applicable design steps, trade-offs, direct prerequisites and evidence. Keep adjustable implementation details separate from acceptance.

@@ -253,6 +253,17 @@ const workflowCards = [
     file: "skills/engineering/to-plan/SKILL.md",
   },
   {
+    name: "to-list", invoke: "agent", beta: false,
+    oneLiner: "Keep a feature checklist across sessions.",
+    when: "You want verifiable outcomes in a local JSON file.",
+    see: "A source and a list of outcomes with steps and verification status.",
+    example: "/to-list",
+    tip: "Ask for a preview to see the list without saving it.",
+    working: "A revision preserves unaffected observations.",
+    broken: "The list drops a product or invents a passing result.",
+    file: "skills/engineering/to-list/SKILL.md",
+  },
+  {
     name: "to-tickets", invoke: "you", beta: false,
     oneLiner: "Draft tickets directly from the plan.",
     when: "You have a plan and want a reviewable breakdown.",
@@ -302,12 +313,14 @@ function workflowFixture() {
   const { data, inventory } = fixture();
   data.chapters[0].skills.push(...structuredClone(workflowCards));
   inventory.skills.push(...workflowCards.map(({ name, invoke, beta }) => ({ name, invoke, beta })));
-  const research = data.picker.questions[0].options.pop();
+  const checks = data.picker.questions[0].options.splice(-2);
+  data.picker.questions[0].options.push({ label: "Tests and research", next: "checks" });
   data.picker.questions[0].options.push({ label: "Prepared work and session learning", next: "q2" });
   data.picker.questions.push({
     id: "q2", text: "What is ready to do?",
-    options: [research, ...workflowCards.map((card) => ({ label: card.when, skill: card.name, prompt: card.example }))],
+    options: workflowCards.map((card) => ({ label: card.when, skill: card.name, prompt: card.example })),
   });
+  data.picker.questions.push({ id: "checks", text: "What do you need to check?", options: checks });
   return { data, inventory };
 }
 
@@ -348,17 +361,21 @@ for (let mask = 1; mask < 2 ** workflowCards.length; mask++) {
     const names = new Set(["vibe", ...available.map((card) => card.name)]);
     data.chapters[0].skills = data.chapters[0].skills.filter((card) => names.has(card.name));
     inventory.skills = inventory.skills.filter((entry) => names.has(entry.name));
-    data.picker = {
-      start: "partial", questions: [{
-        id: "partial", text: "Which installed workflow would help?",
-        options: data.chapters[0].skills.map((card) => ({ label: card.name, skill: card.name, prompt: card.example })),
-      }],
-    };
+    const options = data.chapters[0].skills.map((card) => ({ label: card.name, skill: card.name, prompt: card.example }));
+    const root = { id: "partial", text: "Which installed workflow would help?", options };
+    data.picker = { start: root.id, questions: [root] };
+    if (options.length > 6) {
+      root.options = [options[0], { label: "Workflow tools", next: "tools" }];
+      data.picker.questions.push({ id: "tools", text: "Which tool?", options: options.slice(1) });
+    }
     assert.deepEqual(validateGuide(data, inventory), []);
     const { document, window } = mount(data, inventory);
     assert.equal(document.querySelectorAll(".card").length, names.size);
-    assert.equal(document.querySelectorAll("#pk button[data-i]").length, names.size);
+    assert.equal(document.querySelectorAll("#pk button[data-i]").length, root.options.length);
     for (const card of available) {
+      if (options.length > 6) {
+        [...document.querySelectorAll("#pk button")].find((b) => b.textContent === "Workflow tools").dispatchEvent(new window.Event("click"));
+      }
       [...document.querySelectorAll("#pk button")].find((b) => b.textContent === card.name).dispatchEvent(new window.Event("click"));
       assert.equal(document.querySelector(".picker .result .ex").textContent, card.example);
       document.querySelector("#pk [data-restart]").dispatchEvent(new window.Event("click"));

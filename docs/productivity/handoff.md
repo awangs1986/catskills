@@ -37,6 +37,7 @@ Three of the five options at a phase boundary preserve different things: `/compa
 | --- | --- |
 | [Story](../engineering/tell-a-story.md) | The intended experience, path, confirmed revision and relevant original entries or corrections by ID |
 | [Plan](../engineering/to-plan.md) or existing spec | Which design and checks govern, the plan ID and revision, the index pointer for related work when available, what is ready and what is blocked |
+| [Feature list](../engineering/to-list.md) | The file path, source revision or inline agreement, tested builds, evidence links and outstanding IDs |
 | [Tickets](../engineering/to-tickets.md) | References, progress, dependencies and any stalled work |
 | Conversation | Decisions and corrections with their message references, especially anything that lives only in the chat |
 | Work so far | What was actually observed, supporting files or commits, local changes and gaps the destination needs to check |
@@ -44,6 +45,10 @@ Three of the five options at a phase boundary preserve different things: `/compa
 The note flags local-only files, omits secrets and suggests skills for the next step. A pointer alone cannot move an ignored file into another checkout.
 
 ## Common questions
+
+**How does the next session know what still needs testing?**
+
+It uses existing evidence and leaves new checks for the next session. The note gives the last integration commit and separates integrated items from verified ones. It flags missing evidence, changed entry points, stalled attempts and the reason work stopped. An action with an unknown outcome needs a receipt before a retry.
 
 **What if we never wrote a story, plan or tickets?**
 
@@ -77,7 +82,7 @@ The note preserves consequential choices and rejected approaches with their reas
 ## It's working if
 
 - The document is a small fraction of the conversation, and the specs, issues and diffs appear in it as paths and URLs rather than as copied text.
-- You can read it cold, without the original session open, and know what to do next.
+- You can read it cold, without the original session open, and know what to do next and why.
 - A fresh agent can tell what was agreed, which sources to check and what remains, even for a conversation-only task.
 - In the fork case, your original session is unchanged when you come back to it.
 - The suggested-skills section names the skill you'd have reached for yourself.

@@ -102,6 +102,8 @@ Write down every place the agent did the "broken if" thing. That list is the fir
 
 ## Upstream v1.3.1 integration
 
+For a current feature list, use `/implement-spec <list path>` directly. A ready local `/to-plan` save uses `/to-list` when installed. A request for the plan alone skips generation. The coordinator reports integration separately from verified outcomes and checks prior evidence before resuming. Use a single execution record for the change. The ticket instructions below apply when tickets are chosen, required or already active.
+
 `/implement-spec` is the recommended implementation entry point after `/to-plan` and `/to-tickets`, for a one-ticket graph as well as a large one. It runs ready tickets in parallel worktrees, integrates them on one branch, then runs the fork's quality loop: typecheck and tests → `verify` → `test-audit` → `code-review` → tracker close-out and a Checks run ledger. `/pr` shapes a requested PR body. `/retro` is a shipped user command for session reflection.
 | Already chosen work | Dispatcher behavior |
 | --- | --- |
@@ -130,7 +132,7 @@ Thirty skills. Seventeen you type, thirteen the agent reaches for on its own (an
 | `/to-tickets` | Checks the design, dependencies and test boundaries against the plan. You approve the ticket size for publication |
 | `/cattytest` | Everything is green and it still doesn't do what you asked. One scope question, then a grill from your side of the screen: what had to be true afterwards, how each gate can pass while that's missing, what a person does step by step, what evidence shows it. Ends in a test-cases sheet; `verify` walks it. Cases, not gates: `tdd` is untouched |
 | `/retro` | After a session worth learning from, propose navigation, checks, standards, or tooling improvements from its actual record |
-| `/implement-spec` | Recommended build entry: ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, tracker close-out, and a Checks run ledger |
+| `/implement-spec` | Recommended build entry: a feature list or ready tickets in parallel worktrees, one integration branch, `tdd`, integrated `verify` and `test-audit`, final `code-review`, applicable tracker close-out, and a Checks run ledger |
 | `/improve-codebase-architecture` | Surveys for shallow modules, HTML report, grills you through the one you pick |
 | `/refocus` | Recover the current goal, check relevant originals through the index and confirm the return point |
 | `/handoff` | Pass decisions, source roles and locations, progress and the next action to another person, session or directory |
@@ -162,6 +164,7 @@ Thirty skills. Seventeen you type, thirteen the agent reaches for on its own (an
 | --- | --- | --- |
 | `ask-matt` | The full map, not the smaller solo kit | The work involves a team or a situation this kit deliberately leaves out |
 | `fresh-agent` | Periodic instruction maintenance outside the daily kit | AGENTS.md has grown bloated; prune stale guidance, consolidate rules, and preserve effective constraints and approvals |
+| `to-list` | JSON feature checklist | A settled task needs a list or an existing list needs reconciliation before `/implement-spec` |
 | `to-spec` | Optional published specification | Explicit requests and projects that require this format |
 | `fresh-code` | Periodic review outside the daily kit | Check unchanged code for real failures and worthwhile improvements. Bring selected IDs to `/to-plan` |
 | `fresh-spec` | Periodic spec maintenance outside the daily kit | Refresh an existing spec from current code evidence while preserving unmet requirements |

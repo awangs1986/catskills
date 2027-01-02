@@ -1,8 +1,8 @@
 ## What it does
 
-`verify` starts the thing that was just built and walks its acceptance criteria and user stories the way a user would: a headless browser for a web UI, `curl` for an API, the command itself for a CLI, a direct trigger for a job. Each criterion comes back as PASS, FAIL or UNVERIFIABLE with a piece of **evidence** attached: a screenshot, a captured response, a transcript. It also tries one obvious wrong path per criterion (empty input, the second click, someone else's record) to catch a happy-path-only implementation.
+`verify` walks the agreed behavior through the running product. Each criterion gets PASS, FAIL or UNVERIFIABLE with an observation or an explanation of what is missing. It tries one relevant wrong path when safe.
 
-It observes and does not fix. A FAIL is handed back to whoever called it, usually `implement-spec`, which turns it into the next red test. "The tests pass" is not treated as evidence that the feature works; only something the skill saw is.
+It returns the evidence to the caller. Only the execution coordinator updates the feature list. A confirmed regression needs a fix and fresh evidence.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -23,7 +23,7 @@ Type `/verify`, or the agent reaches for it automatically when a task fits. `imp
 
 It boots the app the way `docs/agents/feedback-loops.md` says and drives a web UI with the browser that file names. Without the file it falls back to the package scripts and says so. [setup-feedback-loops](setup-feedback-loops.md) writes the file.
 
-It checks the ticket criteria and the active plan commitments and forbidden effects or existing spec and stories in scope, retaining IDs with the evidence. A shared service may need an independent caller to exercise a promise that no application demo would reveal. A standalone run can cover a smaller ticket or feature.
+Give it a [feature list](./to-list.md), a ticket or the agreed scope. It checks the source revision or standalone agreement and follows the original commitments, including any missing from the checklist. The report pairs item and requirement IDs with each tested entry point and build.
 
 ## Evidence
 
@@ -32,6 +32,10 @@ The skill's word is **evidence**, and it means a file: a screenshot per step, th
 For story-led work, verification passes existing observations to [story-verify](./story-verify.md). A technical pass can coexist with a missed product promise. No story is required for technical checks.
 
 ## Common questions
+
+**Will it trust an earlier PASS?**
+
+The agent rechecks core behavior affected by changes. It can use a valid receipt for an external effect. If the outcome is unknown, it requests evidence and leaves the result open. A missing receipt alone cannot establish a regression. Matching output cannot tell you which module made the decision. [Code review](./code-review.md) traces that path.
 
 **How is this different from the old `qa` skill?**
 
@@ -47,7 +51,7 @@ Usually one of two things. The app needs something the agent can't reach (a logi
 
 ## It's working if
 
-- Every row in the report has a path to a file, and opening the file shows what the row claims.
+- Each observed result links to evidence for that entry point. Unverified rows explain the missing observation.
 - The wrong-path column catches something at least occasionally: a 500 on empty input, a second submit creating a duplicate.
 - `implement-spec` sessions end with a screenshot you can look at rather than a sentence you have to trust.
 

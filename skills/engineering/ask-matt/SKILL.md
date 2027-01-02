@@ -21,9 +21,10 @@ The route most work travels. You have an idea and want it built.
    - **`/handoff`** out, then open a fresh session against that file,
    - **`/prototype`** to answer the question with throwaway code,
    - **`/handoff`** back what you learned, and reference it from the original idea thread.
-3. **Prepare and execute the build.** `/implement-spec` is the recommended implementation entry for planned features, including a graph with only one ticket.
+3. **Prepare and execute the build.** Use `/implement-spec` with one feature list or approved tickets for the change. A single item is enough.
    - **Agreement ready or plan out of date** → **`/to-plan`**. Follow the plan index in the root agent instructions to recover related work after compaction. Update an existing index on save. A plan works alone. Tie each outcome to its owner, binding requirements, adjustable design and proof. Prefer proven reuse. Diagram structural changes and identify delivery risks. Preserve IDs and use the coverage audit to spot missing work. Only the ready scope of the active revision can advance. No tracker or separate spec is needed.
-   - **Plan ready, tickets missing or incomplete** → **`/to-tickets <plan reference>`**. The current plan alone supports drafting in a fresh session. Keep blocked IDs visible. The agent checks for omissions, extra requirements, real dependencies and test boundaries. The user can approve publication at the proposed ticket size in one answer.
+   - **Local feature list** → When installed, `/to-list` prepares `feature_list.json` during a ready `/to-plan` save or separately for a settled task. Start `/implement-spec <list path>` directly. No tracker setup. A stale list goes back to `/to-list`. Do not open tickets for the same work.
+   - **Ticket workflow, tickets missing or incomplete** → **`/to-tickets <plan reference>`**. The current plan alone supports drafting in a fresh session. Keep blocked IDs visible. The agent checks for omissions, extra requirements, real dependencies and test boundaries. The user can approve publication at the proposed ticket size in one answer.
    - **Run all approved tickets for one change** → **`/implement-spec`**. It can discover the active plan from tickets or project files, then fall back to a current spec. Pass through an explicit source. When several changes fit, help the user select one. Skip another planning interview.
    - **A tiny concrete behavior with no planning questions** → `tdd` directly remains enough.
 
@@ -107,12 +108,13 @@ Off the main flow entirely.
 - **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain words, in your language, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/askcat`** is `/teach` pointed at this kit: it builds one HTML page where a cat guide explains every installed skill in plain words, with a "which one do I need?" picker. For the first week, or for someone you're onboarding; after that this map and `/vibe` are faster.
+- **`/to-list`** creates or revises a local `feature_list.json` from a plan, current spec or settled small task. Use it for a persistent checklist without a tracker. Keep active tickets as the sole record for their scope.
 - **`/cattytest`** is the grill for "it's all green and it still doesn't do what I asked". The gates `/tdd` writes check what the agent understood; this designs the cases that check what you wanted, from your side of the screen: what a person does, with what data, and what has to be true in the world afterwards (the apple in the basket, not a `200`). It ends in a test-cases sheet that `/verify` walks with evidence and you run by hand where only a human can judge. Not a `/tdd` replacement: gates are the agent's loop, cases are yours.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
 ## Precondition
 
-For quick local work, recommend **`/setup-cat-skills quick`** once. A single tracker file supports Markdown tickets and isolated Git worktrees. Skip label, domain and feedback setup questions. Next suggest `/to-tickets` with the agreed change, or `/implement-spec` for already approved work. A single quick ticket can carry the inline plan.
+For quick local Markdown tickets, recommend **`/setup-cat-skills quick`** once. A single tracker file supports Markdown tickets and isolated Git worktrees. Skip label, domain and feedback setup questions. Next suggest `/to-tickets` with the agreed change, or `/implement-spec` for already approved work. A single quick ticket can carry the inline plan.
 
 Use **`/setup-cat-skills`** for A FULL (default, including project navigation) or B QUICK. For an inherited project needing only index recovery, recommend **`/setup-cat-skills rebuild`**.
 

@@ -1,16 +1,18 @@
 ---
 name: to-plan
-description: "Write or revise a self-contained development plan. Update its entry when a project index exists."
+description: "Write or revise a self-contained development plan. Prepare the feature list for ready local work and maintain an existing project index."
 disable-model-invocation: true
 ---
 
 # To Plan
 
-Write **one self-contained Markdown plan**. Its active revision governs product design, engineering, ticket scope and technical acceptance for this change. A fresh agent must be able to draft faithful tickets from the plan alone, without the chat, repository, story or an intermediate spec. Planning grants no permission to set up a tracker, publish, implement or release.
+Write **one self-contained Markdown plan**. Its active revision governs product design, engineering, scope and technical acceptance for this change. A fresh agent must be able to draft a feature list or tickets from the plan alone, without the chat, repository, story or an intermediate spec. The list is derived from the plan. Planning grants no permission to set up a tracker, publish, implement or release.
+
+**A normal local save includes a companion list for ready work.** Apply step 7 after saving the plan. Naming a Markdown destination or limiting implementation files still includes the companion list.
 
 ## Find the governing plan
 
-Check for a project. Read its root guidance and follow the index pointer if present. Otherwise check established catalogs such as `docs/plans/index.md`. Use explicit references first. Open only relevant originals, dependencies, decisions and earlier revisions. Verify scope, lifecycle and readiness. Siblings stay separate. Recency and index entries grant no authority.
+Check for a project. Read its root guidance and follow the index pointer if present. Otherwise check established catalogs such as `docs/plans/index.md`. Use explicit references first. Open only relevant originals, dependencies, decisions and earlier revisions. Verify scope, lifecycle and readiness. Identify any existing list or ticket workflow for this change. Siblings stay separate. Recency and index entries grant no authority.
 
 Without a usable index, follow the task references, project conventions, root `plan.md` or matching `.scratch/<change>/plan.md`, even if ignored. Skip examples and templates. Ask only if remaining ambiguity changes the work. A standalone plan needs no repository, setup or inventory.
 
@@ -43,9 +45,9 @@ Split compound promises into linked obligations. Allow several sources per ID. K
 
 **Only commitments, forbidden effects and binding decisions bind acceptance.** For each, include a minimal check, source ID or location and decisive original words or precise rule in the file. Quote only contiguous original text. Paraphrase without quotes when combining passages. Preserve who, where, when, limits, exceptions and duration. Could a compliant alternative fail the check? Move unsupported details to adjustable design or verification.
 
-Discussion, commands in proposals and option lists alone cannot mandate a method or exclude alternatives. Code, tests and notes repeating one assumption provide no independent authority. Require a source for mandatory safeguards, tools, layouts and thresholds. Check only promised failure behavior. Omit incidental response details from checks. Omission, uncertainty, exclusion or deferral alone forbids nothing.
+Discussion, commands in proposals and option lists alone cannot mandate a method or exclude alternatives. Code, tests and notes repeating one assumption provide no independent authority. Require a source for mandatory safeguards, tools, layouts and thresholds. Preserve an existing capability without inventing bans on alternatives. Keep session restrictions in execution guidance. Check only promised failure behavior. Omit incidental response details from checks. Omission, uncertainty, exclusion or deferral alone forbids nothing.
 
-A **test boundary** is the public interface where the result and a meaningful failure can be observed. Record the execution environment separately. Default to no user-confirmed boundaries. Quote the user's exact instruction or approval to claim one. A story approval or proposed check alone is insufficient. Cite project mandates under their own IDs. Choose other checks yourself and distinguish supplied ideas from agent selections.
+A **test boundary** is the public interface where the result and a meaningful failure can be observed. Record the execution environment separately. Default to no user-confirmed boundaries unless you can quote the exact instruction or approval. A story approval or proposed check alone is insufficient. Cite project mandates under their own IDs. Choose remaining checks yourself and label their origin. Make checks repeatable after integration. For file scope, compare the integrated revision with its base. Working tree status alone cannot show committed changes.
 
 ## 3. Design for this delivery and the next change
 
@@ -83,13 +85,13 @@ Keep a stable plan ID across revisions and moves. Use the project convention or 
 Record two independent fields. A preview describes the output format. It grants no approval.
 
 - **Lifecycle** describes the revision. Use `active` for the current working agreement, `draft` for a proposal awaiting adoption, `superseded` for a replaced revision and `delivered` for a fully delivered change. A draft never displaces the active plan automatically. Preserve existing approval rules without adding a new gate.
-- **Readiness** describes the remaining agreed scope **before filtering for tickets**. Use `all` if every remaining outcome and interaction can be planned for delivery, `partial` if some stand alone and some are blocked, `none` if nothing remains actionable. List ready IDs and blocked IDs with reasons. Separate already satisfied work and its evidence. A known build dependency affects order. An unresolved decision can block readiness.
+- **Readiness** describes remaining agreed work. Use `all` if every remaining outcome and interaction can be planned for delivery, `partial` if some stand alone and some are blocked, `none` if nothing remains actionable. Put each ID in exactly one group, ready, blocked with reason or satisfied with evidence. Keep checks for preserving satisfied behavior with the affected change. A known build dependency affects order. An unresolved decision can block readiness.
 
 Omitting a promise from this ticket batch or postponing a decision leaves the promise in scope. Keep it blocked if unresolved. Only explicit scope changes move work to Deferred or retire it. Reconstruct this distinction from the original agreement even without a readiness label.
 
 Read legacy `Status: active / partial / draft` as the old readiness signals `all / partial / none` respectively. Check which revision governs separately using scope, delivery and replacement evidence. Reconcile conflicting labels against the actual obligations. Historical revisions cannot authorize new tickets.
 
-State the resulting ticket scope in the plan. Only ready outcomes of the active revision can advance. With partial readiness, identify the independent subset. Mark draft revisions for review only and delivered or superseded revisions as history, regardless of readiness. Honor existing approval rules and reuse applicable approvals.
+State the resulting scope for a list or tickets. Only ready outcomes of the active revision can advance. With partial readiness, identify the independent subset. Mark draft revisions for review only and delivered or superseded revisions as history, regardless of readiness. Honor existing approval rules and reuse applicable approvals.
 
 ## 5. Write the handoff
 
@@ -140,19 +142,25 @@ Before returning either format, repair gaps and recheck the affected entries.
 1. **Coverage.** Compare the original scope with the plan in both directions, including corrections, interactions, exceptions, exclusions and approvals. Account for each obligation and identify unsupported additions.
 2. **Authority and meaning.** Verify quotes against originals, approval scope, ID continuity and every mandatory threshold. A compliant alternative must pass and a plausible violation must fail. Check public behavior directly in the proposed verification. A code diff alone cannot prove it.
 3. **Engineering.** Revisit the original purpose, evidence for reuse and material risks. Trace a plausible correction in the owner. Which paths would keep the old rule? Address unintended duplication without scheduling hypothetical work.
-4. **Plan alone.** Set the conversation aside. Recover the design, applicable constraints, ticket coverage, dependencies and independent proof from this file. Resolve contradictions between the header, index and actual work.
+4. **Plan alone.** Set the conversation aside. Recover the design, applicable constraints, deliverables, dependencies and independent proof from this file. Resolve contradictions between the header, index and actual work.
 
 End with one visible **coverage audit**. Summarize ready, blocked and satisfied outcomes by ID or count, with deferred and retired items separate. Report unmapped obligations and unsupported acceptance clauses. Count each outcome once, even with several paths. For a local edit, append the covered ID and any gaps to the check line. Identify gaps by ID or source and explain their impact. Mark unverifiable coverage unknown. Never infer completeness from matching totals or claim unperformed checks.
 
-## 7. Save
+## 7. Save and hand off
 
-For a preview, inline request or read-only workspace, return only the plan. Otherwise use the requested path, matching original, project convention or `.scratch/<change>/plan.md`, in that order. Read before writing. Protect active revisions from draft overwrites.
+For a preview, inline output or read-only workspace, return the plan without writing. Otherwise save the plan first at the requested path, matching original, project convention or `.scratch/<change>/plan.md`, in that order. Read before writing. Protect active revisions from draft overwrites. Honor explicit file limits.
 
-**Without an index, save only the plan.** Creation, backfill and root pointers belong to `/setup-cat-skills`. If discovery is genuinely difficult, suggest `full` or `rebuild` once and continue.
+**Choose one handoff, first match wins.** Never migrate or duplicate live records.
 
-**With an existing index and write authority**, re-read it and merge only this plan's changes by stable ID and verified path. Keep its format and human notes. Refresh purpose, revision, lifecycle, readiness and relative links to story, diagram, ADRs and tickets. Record supported parent, required dependency output, extension, split or replacement. Append each transition once with before, after, reason and source. Adjust known counts, flag uncertain totals and skip unchanged writes.
+1. Skip the list and execution offer for drafts, historical revisions, no ready work or an explicit limit to the plan alone.
+2. Keep the ticket route for requested ticket workflows, mandatory ticket tracking or active tickets covering this change. A configured tracker alone does not select it.
+3. Otherwise, invoke the "to-list" skill once with the complete saved plan, revision, independent ready IDs and matching list path. Use the existing or configured path, otherwise `feature_list.json` beside the plan. Preserve valid evidence by stable ID. Planned edits alone do not invalidate proof of unchanged behavior.
 
-Verify saved links. Report paths, revision, lifecycle, readiness and any stale or incomplete update. A failed index update leaves the saved plan usable. Offer `/to-tickets <path>` only for ready work on an active revision. The user starts it.
+For the list route, verify the saved revision and ready scope against the actual JSON. If the skill is missing or the update fails, keep the plan, protect prior results and report both revisions or the missing file. Suggest `/to-list <plan path>` for recovery. Never offer execution of a stale list.
+
+**Index.** No index is required. Creation, backfill and root pointers belong to `/setup-cat-skills`. With an existing index and write authority, re-read it and merge only this plan's changes by stable ID and verified path. Keep its format and human notes. Refresh purpose, revision, lifecycle, readiness and relative links to the story, diagram, ADRs and applicable list or tickets. Flag stale references. Record supported parent, required dependency output, extension, split or replacement. Append each transition once with before, after, reason and source. Adjust known counts, flag uncertain totals and skip unchanged writes.
+
+Verify saved links. Report paths, revision, lifecycle, readiness and incomplete updates. A failed index update leaves the saved plan usable. For a verified current list, offer `/implement-spec <list path>`. For ticket work, offer `/to-tickets <plan path>` when ready tickets need preparation or correction. The user starts execution.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

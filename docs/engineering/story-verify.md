@@ -1,6 +1,6 @@
 ## What it does
 
-Compare the experience people were promised with what they can actually do. The comparison starts from the confirmed story, even when every ticket passed. Results stay in the conversation. No files, issues, or product state change.
+Compare the experience people were promised with what they can actually do. The comparison starts from the confirmed story, even when every feature or ticket passed. Results stay in the conversation. No files, issues, or product state change.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -12,21 +12,25 @@ Type `/story-verify` at any stage, or let the agent use it for a story acceptanc
 
 ## Common questions
 
-**Can every ticket pass while the story fails?**
+**Can every check pass while the story fails?**
 
 Yes. Several releases can add enough prerequisites to block a promised task or recovery path. The comparison identifies the impact on the person using it. An extra safeguard alone does not prove drift.
 
+**Can two entry points share a passing result?**
+
+Only when the evidence actually shows both. The agent opens available evidence for the relevant build and compares each promised interaction with the original story. A passing [feature list](./to-list.md) entry for one path leaves the other unverified.
+
 **Can I use it before implementation is finished?**
 
-Yes. An outstanding promise is pending. A promise dropped from a supposedly complete plan can already be identified as drift.
+Yes. Ready work can still be pending. An outcome missing from a plan that should cover it can already be identified as drift.
 
 **What if I have no running application?**
 
-The agent can inspect existing evidence. A code change or a green ticket alone cannot establish what a user experienced. Missing observations stay unverified. A confirmed inline story works without an index.
+It reads existing evidence only. It will not even run a read-only command in the product to fill a gap. Unobserved behavior stays unverified. A confirmed inline story works without an index.
 
 **Will it fix the problem?**
 
-It only reports the gap. [Refocus](./refocus.md) helps recover the current task. [To Plan](./to-plan.md) can repair a plan that lost an outcome.
+It reports the earliest gap. A promise missing from the [plan](./to-plan.md) belongs there first. A missing check belongs in the list or tickets. A product defect needs a repair and fresh evidence. [Refocus](./refocus.md) helps recover the current task.
 
 ## It's working if
 

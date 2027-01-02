@@ -1,8 +1,8 @@
 ## What it does
 
-Start `implement-spec` once to work through all approved [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) for one change. It finds the current execution plan or an existing [spec](https://www.aihero.dev/ai-coding-dictionary/spec). An orchestrating [agent](https://www.aihero.dev/ai-coding-dictionary/agent) runs ready tickets in isolated git worktrees, integrates their commits on one branch, and validates the complete result before tracker close-out.
+Start `/implement-spec` once to work through a [feature list](./to-list.md) or approved [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket). The coordinator checks the agreement, runs ready work in isolated Git worktrees and verifies what actually landed on a single integration branch.
 
-The tickets are a **task graph**. Blocking relationships decide the ready **frontier**, so independent work runs in parallel and newly integrated blockers unlock more work. A graph with one ticket is valid too; you keep one implementation entry as the feature grows.
+Each change uses **one execution record**. Independent work can run together. As each required output lands, the work that depends on it becomes available. Integration and verification are counted separately.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -14,6 +14,8 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 
 | Your situation | Next step |
 | --- | --- |
+| You have a feature list | `/implement-spec .scratch/search/feature_list.json` with your actual path |
+| The current list contains a small task's complete agreement | Pass that list directly. No tracker, separate plan or setup interview is needed. |
 | A quick local ticket contains the agreed inline plan | `/implement-spec` with that ticket’s actual Markdown path |
 | One active change has approved tickets | `/implement-spec` |
 | Several changes are in flight | `/implement-spec .scratch/search/plan.md` to select the search change |
@@ -21,30 +23,38 @@ You invoke this by typing `/implement-spec`; the agent won't reach for it on its
 | An older project uses a current spec | `/implement-spec .scratch/search/spec.md` or give the tracker reference |
 | Agreed planning is still only in the conversation | [to-plan](./to-plan.md), then [to-tickets](./to-tickets.md) as needed |
 | A tiny, concrete behavior with no planning questions | [tdd](./tdd.md) directly |
-| Work was interrupted | Resume from the active plan, ticket statuses, and recorded integration commits; preserve completed work |
+| Work was interrupted | Resume from the current source and record. The agent verifies existing commits and outstanding checks first. |
 
 ## Prerequisites
 
-- The plan (file, inline text or ticket reference) or a current spec, with approved tickets and real blocking relationships. No separate spec or parent issue is required for a plan.
-- [setup-cat-skills](./setup-cat-skills.md) has configured the tracker. For local work, `/setup-cat-skills quick` and a Git repository with a base commit suffice for setup.
-- A [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that supports Git worktrees. Local tickets can run serially when [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) are unavailable.
+- A readable current agreement and an authorized scope. Generating the list alone never starts a build.
+- For tickets, use the tracker configured by [setup-cat-skills](./setup-cat-skills.md) and the plan or current spec the approved tickets point to. Local quick setup also supports a single approved inline plan.
+- For development, a Git base commit and a [harness](https://www.aihero.dev/ai-coding-dictionary/harness) that supports worktrees. Work can run serially when [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) are unavailable.
 - Project check commands. [setup-feedback-loops](./setup-feedback-loops.md) can wire missing checks; an existing feedback-loop record supplies commands and timings.
+
+## Reading a feature list
+
+The coordinator reads the source relative to the list and checks its revision, coverage and real prerequisites before changing anything. If the plan moved on, reconcile with [to-list](./to-list.md) first. When a change already has active tickets, keep a single route.
+
+At `Integrated 3/5` and `Verified 2/5`, three changes have landed and two outcomes have current proof. If the session ended between landing and observation, the next agent checks the integrated behavior before writing more code. An uncertain external operation needs a receipt before anyone considers a retry.
+
+Only the coordinator writes the results. A missing observation stays `NOT_RUN`. A demonstrated failure is `FAIL`. A `PASS` links to what was observed and which build was tested. Earlier evidence that no longer applies becomes `STALE`. A repair or regression can change the verified count without changing the integrated count.
 
 ## One integration branch, one quality loop
 
-Before dispatch, the agent compares tickets with the active plan revision in both directions. Every promised outcome and forbidden effect needs evidence on each affected path. Extra restrictions, stale decisions and missing products go back to [to-tickets](./to-tickets.md) for targeted corrections. On a partial plan only independent approved work runs. The agent checks the revision again at acceptance. A parent or PR covering outstanding work stays open or in draft.
+Before dispatch, the agent checks every promise against the selected record and every mandatory check against the agreement. Missing work goes back to the earliest source that lost it. On a partial plan only independent authorized work runs. The agent checks the revision again at acceptance. A parent or PR covering outstanding work stays open or in draft.
 
-Workers use the reviewed boundaries recorded in each approved ticket. User confirmations and agent selections remain distinct. Routine technical decisions stay with the worker. Any explicit approval required by the project still applies.
+Workers use the agreed checks and applicable public interfaces. User confirmations and agent selections remain distinct. Routine technical decisions stay with the worker. Any explicit approval required by the project still applies.
 
-Workers claim tickets, build with [tdd](./tdd.md), run fast checks, and refresh from the integration tip before handing work back. For a change to an operation with a binding architecture decision, the coordinator checks the actual path on that base before merging. A focused check or code trace shows who controls the result. A bypass gets repaired before later tickets can inherit it.
+Workers build with [tdd](./tdd.md), run fast checks and refresh from the integration tip before handing work back. For operations governed by an architecture decision, the coordinator checks the actual path on that base before merging. A focused check or code trace shows who controls the result. A bypass gets repaired before later work can inherit it.
 
 Successfully integrated work advances the graph. Tracker closure waits for final acceptance, so PR-backed tickets do not deadlock the frontier just because they remain open until merge.
 
-After integration, the coordinator runs typecheck and the full suite, then [verify](./verify.md) against the plan, ticket criteria and any `test-cases.md`, followed by [test-audit](./test-audit.md) and [code-review](./code-review.md) with conditional security review. FAILs, mutation survivors, uncovered criteria and confirmed findings return to red-test repairs. Affected checks and review repeat on the latest integration tip before close-out.
+After integration, the coordinator runs typechecking and the full suite, then [verify](./verify.md) against the agreement, list steps or ticket criteria and any `test-cases.md`, followed by [test-audit](./test-audit.md) and [code-review](./code-review.md) with conditional security review. Failures, mutation survivors, uncovered criteria and confirmed findings return to a failing test and repair. Affected checks and review repeat on the latest integration tip before close-out.
 
 Read the audit's **Claims** list. If a business rule is wrong, clarify the requirement before repairing the implementation. Unverifiable and by-hand cases stay visible. The final **Checks run** record lists actual commands, results, evidence, the integration commit, tracker state, and worktree cleanup.
 
-**Story acceptance.** With [story-verify](./story-verify.md), the final report distinguishes the integrated count, technical checks and the confirmed experience. If the plan lost a promise, correct it before changing tickets. If no story was used, existing technical acceptance still applies.
+**Story acceptance.** With [story-verify](./story-verify.md), the final report distinguishes the integrated count, technical checks and the confirmed experience. All list entries can pass while a promise is missing from the plan. Correct the plan first and hold affected acceptance. If no story was used, existing technical acceptance still applies.
 
 After an interruption, the coordinator checks the current scope and integration evidence before continuing. A side question leaves the task intact. Explicit changes, pauses and cancellations take priority.
 
@@ -68,7 +78,7 @@ The coordinator keeps the tracker in the original checkout, gives the worker the
 
 **What happens if I just type `/implement-spec` in a new session?**
 
-The agent follows ticket references, the repository plan index when available and project conventions. For example, `.scratch/search/issues/` leads it to `.scratch/search/plan.md`, even when Git ignores that directory. It checks the actual plan, release and ticket criteria. Related plans keep their own execution scope. A current spec can supply the agreement if the plan is absent. With multiple plausible changes, it shows the candidates and asks which to use before dispatch.
+The agent looks for a single matching list or approved ticket set through the current discussion, project index and local conventions, including ignored change directories. Related plans keep their own scope. With multiple plausible changes, it asks which one to use before dispatch.
 
 **Do I have to start each newly available ticket?**
 
@@ -114,22 +124,17 @@ The orchestrator computes progress from recorded integration commits as well as 
 
 ## It's working if
 
-- You see the selected source, ticket scope and blockers before the first worker starts.
-- You can follow each product's requirements from ticket checks to evidence or a named outstanding item. Closing references cover only accepted work.
+- You see the source, scope and blockers before the first worker starts.
+- On a list, an interrupted verification resumes without repeating an integrated change. Each pass has an observation tied to a build.
+- You can follow each product's requirements from list or ticket checks to evidence or a named outstanding item. Closing references cover only accepted work.
 - Independent ready tickets use separate worktrees and run concurrently when workers are available.
 - Newly integrated blockers unlock dependent tickets without restarting the coordinator.
 - For a governed operation, you can find the checked revision, decision and path evidence on the ticket before the progress count advances.
-- Each progress update names the ticket that landed. Skips leave the total intact and blocking failures explain what needs to change before resuming.
+- Each progress update names the item that landed. Skips leave the total intact and blocking failures explain what needs to change before resuming.
 - The integrated result has verification evidence, readable Claims, and a review of its latest commits.
 - No known FAIL, audit repair, or review finding is hidden by a green test summary.
 - The checks ledger, integration commit, and tracker close-out agree, with preserved work reported honestly.
 
 ## Where it fits
 
-The recommended implementation step of the main chain:
-
-```text
-grill-with-docs → to-plan → to-tickets → implement-spec → retro
-```
-
-[to-tickets](./to-tickets.md) prepares the graph; [verify](./verify.md), [test-audit](./test-audit.md), and [code-review](./code-review.md) validate the result. [vibe](./vibe.md) recommends the next step for solo work, and [ask-matt](./ask-matt.md) maps the whole collection.
+[to-plan](./to-plan.md) can prepare the feature list for a change. [to-tickets](./to-tickets.md) prepares work for issue tracking. Both routes use the same implementation and quality checks. [vibe](./vibe.md) recommends a next step and [ask-matt](./ask-matt.md) maps the collection.

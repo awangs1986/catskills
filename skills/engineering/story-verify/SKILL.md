@@ -6,20 +6,21 @@ argument-hint: "Optional story reference, scope or build"
 
 # Story Verify
 
-Give a read-only verdict at any stage. Work from existing evidence. **Reply in chat only.** No writes, saved reports, fixes, launches, external calls or follow-up actions. Never start verification or run a check that might change state. Report the evidence gap instead.
+**Existing evidence only. Reply in chat.** Read local files and history. Never run the product, its CLI, probes or tests, even if safe, read-only or normally authorized. No writes, launches, external calls, fixes or follow-up actions. If an observation is missing, report UNVERIFIABLE and stop there for that claim.
 
 1. **Recover intent first.** Follow the requested scope and reference, or use the project index to find the confirmed original. Inline originals work. Check the revision, entry IDs, context for short answers and passage-level corrections. If no story was used, say so. Mark missing, disputed or unconfirmed scope unverifiable. Continue with the rest.
-2. **Walk the experience.** Trace each outcome and interaction from goal through actions and responses to result. Check limits, forbidden effects, omissions, unsupported additions and the user's mental model. Respect approved changes, deferrals and adjustable methods.
-3. **Compare with evidence** for the same scope and build. Do accumulated steps, approvals or safeguards undermine promised use or recovery? An unmentioned safeguard alone proves no drift. Trace the earliest supported break in plan, tickets or behavior. Documents can prove omissions. Code and green tickets alone cannot prove runtime behavior.
+2. **Walk the experience.** Trace each outcome and interaction from goal through actions and responses to result. Check limits, forbidden effects, omissions, unsupported additions and the user's mental model. Respect approved changes, deferrals and adjustable methods. Ready to build says nothing about completion. Check omissions against the scope each record covers.
+3. **Check the record.** Follow relevant index links or local files to the plan and its list or tickets. For `feature_list.json`, check `source.path` relative to the list and `source.revision` or the standalone `source.agreement`. Map feature IDs and any `requirements` back to the story. Retain promises missing from every downstream record.
+4. **Compare directly with observations.** Check the build, scope and actual contents behind each available `evidence.ref`. Check each promised entry point and interaction independently. Code, status or another entry point's evidence cannot prove runtime behavior. Do accumulated steps, approvals or safeguards undermine promised use or recovery? An unmentioned safeguard alone proves no drift.
 
 Lead with the user impact. Cite story, revision and known build. Group entry IDs, expectations, observations and consequences by outcome.
 
 - **MATCH** for demonstrated alignment.
 - **DRIFT** for a supported contradiction, lost promise or false completion.
 - **PENDING** for acknowledged unfinished work.
-- **UNVERIFIABLE** for missing proof. Name the smallest missing observation.
+- **UNVERIFIABLE** for missing or wrong-path proof. Name the smallest missing observation.
 
-Keep mixed results visible. Limit acceptance to demonstrated scope. Stop after the report.
+Keep mixed results visible. Limit acceptance to demonstrated scope. For each gap name the first supported break and smallest remedy. Restore a missed plan promise first, add omitted checks to the active list or tickets, or repair incorrect behavior and collect fresh evidence. Recommend only. Stop after the report.
 
 <!-- cat-skills:conversation:start -->
 ## Conversation style

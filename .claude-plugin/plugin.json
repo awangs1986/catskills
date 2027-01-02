@@ -39,6 +39,7 @@
     "./skills/engineering/test-audit",
     "./skills/engineering/cattytest",
     "./skills/engineering/to-plan",
+    "./skills/engineering/to-list",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
     "./skills/engineering/wayfinder",

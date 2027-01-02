@@ -1,6 +1,6 @@
 ## What it does
 
-The active `plan.md` is **the authority for developing the current change**. It explains the intended product, records how to build it and gives [to-tickets](./to-tickets.md) enough information to draft and check tickets without the original conversation or repository. A repository index helps the next session find that plan and its history.
+The active `plan.md` is **the authority for developing the current change**. It explains the intended product and how to build it. Another agent can reconstruct a feature list or draft tickets from the plan alone. A repository index helps the next session find the plan and its history.
 
 Your confirmed story remains the source of product intent. The plan preserves that meaning across the design, implementation, and acceptance checks. If the design conflicts with the story, revise the design. A changed product decision must be reflected in the plan before dependent tickets change.
 
@@ -21,16 +21,24 @@ You invoke this by typing `/to-plan`. The agent won't reach for it on its own.
 | People disagree about a result or a counterexample | [grill-with-docs](./grill-with-docs.md) to settle that question |
 | You changed one part of an existing feature | Describe the correction to `/to-plan`. It looks up the existing plan, then identifies the affected design, tickets and checks |
 | A long discussion was compacted and several plans are in flight | Start at the plan index linked from the root agent instructions. Find the work by goal and check the linked revision before resuming |
-| A current plan already covers the outcomes | [to-tickets](./to-tickets.md) with that plan |
+| A current plan already covers the outcomes | Use its existing list or tickets. [to-list](./to-list.md) can build a missing checklist directly from the plan. |
 | The project explicitly requires a published [spec](https://www.aihero.dev/ai-coding-dictionary/spec) | [to-spec](./to-spec.md) remains available |
 
 ## Prerequisites
 
 Supply the original discussion or decision sources. With repository access, the agent checks the relevant code and tests. Otherwise it marks the baseline as unknown and labels proposed files and commands. Planning needs no tracker. New plans default to `.scratch/<change>/plan.md`. Inline previews and read-only requests leave files untouched.
 
+## What gets saved
+
+For ordinary local work, an active plan with ready outcomes also gets a [feature list](./to-list.md), usually `feature_list.json` beside the plan. You only need to run `/to-plan`. The list records what to verify. The plan keeps the product decisions, engineering constraints and anything still blocked.
+
+Ask for the plan alone to skip the list. Drafts, historical plans and fully blocked changes have no new list. A requested ticket workflow, mandatory tracker or active tickets for the same work keep the ticket route. A configured tracker alone leaves the choice open.
+
+When a decision changes, the list retains stable IDs and usable evidence. Check the plan revision before continuing. If the list skill is missing or a save fails, keep the plan and use `/to-list <plan path>` to recover. The agent reports the mismatch and holds the outdated list out of execution.
+
 ## Finding a plan after context compaction
 
-Planning checks project guidance for an existing index. Without one, saving writes only the plan. [Setup](./setup-cat-skills.md) owns index creation and the root pointer.
+Planning checks project guidance for an existing index. When available, its entry links to the plan and the applicable list or tickets. Both planning and list generation work without an index. [Setup](./setup-cat-skills.md) owns index creation and the root pointer.
 
 | In the index | What you can recover |
 | --- | --- |
@@ -139,7 +147,7 @@ No. Tickets follow observable outcomes. A suggested file or module helps the nex
 
 **What should I send to an agent that has never seen the project?**
 
-Send just `plan.md` to an agent with [to-tickets](./to-tickets.md). It contains the local vocabulary, relevant current behavior, decisions, limits, shared contracts, dependencies and evidence needed for each outcome. References help check those facts later. If a material decision is missing, the agent identifies the affected work and keeps it open.
+For a fresh breakdown, send just `plan.md` to an agent with [to-list](./to-list.md) or [to-tickets](./to-tickets.md). It contains the local vocabulary, relevant current behavior, decisions, limits, shared contracts, dependencies and checks. For ongoing work, include the existing record and its evidence so progress survives.
 
 **What if the plan only covers part of the story?**
 
@@ -147,7 +155,7 @@ An omitted deliverable is a planning error. A plan with partial readiness still 
 
 **Do I have to run `/to-spec` before or after this?**
 
-No. Start with the original discussion. Give the resulting plan directly to `/to-tickets <plan reference>`. After ticket approval, use `/implement-spec <plan reference>`. The command name still works with a plan and no spec file.
+No. Start with the original discussion. When ready to build, use `/implement-spec <list path>` for a feature list or `/implement-spec <plan reference>` for approved tickets. You start execution separately.
 
 **Does one section mean one ticket?**
 
@@ -189,4 +197,4 @@ Each independently promised outcome gets its own checks. Any agreed interaction 
 
 ## Where it fits
 
-The default planning step after an agreement, with [match-story](./match-story.md) available for a story check and [grill-with-docs](./grill-with-docs.md) for broader design work. [to-tickets](./to-tickets.md) drafts from this plan and [implement-spec](./implement-spec.md) checks approved tickets against it. [ask-matt](./ask-matt.md) maps the whole collection.
+The planning step after agreement, with [match-story](./match-story.md) available for a story check and [grill-with-docs](./grill-with-docs.md) for broader design work. [implement-spec](./implement-spec.md) checks the feature list or approved tickets against this plan. [ask-matt](./ask-matt.md) maps the whole collection.

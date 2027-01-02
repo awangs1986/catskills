@@ -24,7 +24,9 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 ### 2. Identify the source for the Spec axis
 
-Use the supplied execution plan or other explicit source and its in-scope tickets. Otherwise follow the issue references in commits and their plan pointers, or find the matching active plan or spec under `.scratch/`, `docs/` or `specs/`. Check the change and version. Treat completed or superseded plans as history unless specifically reviewing that release. If nothing applies, ask for the intended reference. Skip the axis only if there is no requirements source.
+Use the supplied plan, list, ticket or other explicit source. Otherwise follow project index links, issue references in commits and matching change files under `.scratch/` (including ignored files), `docs/` or `specs/`. Check change and version. Use past plans only for their release. Ask for the intended source if unclear. Skip this axis only without a requirements source.
+
+For `feature_list.json`, resolve `source.path` relative to the list and check `source.revision`, or use the standalone `source.agreement`. Flag mismatches. Check the original for omitted commitments. Open each relevant `evidence.ref`. Trace changes since the tested build. Invalidate proof only for affected paths or obligations. Give both reviewers relevant item IDs, mapped `requirements`, steps and evidence references with their tested builds and observations. Keep the list unchanged.
 
 ### 3. Identify the standards sources
 
@@ -61,13 +63,13 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
-- The merge base, standards sources, relevant prior and proposed decisions and evidence for their scope. Paste **the architecture review brief and smell baseline from step 3** in full. Supply relevant excerpts for sources the reviewer cannot access.
+- The merge base, standards sources, relevant prior and proposed decisions and evidence for their scope, including binding decisions in the plan. Paste **the architecture review brief and smell baseline from step 3** in full. Supply relevant excerpts for sources the reviewer cannot access.
 - The brief: "Report documented breaches with file, rule and affected path. Name baseline smells and quote the hunk. Treat smells as judgement calls and honor project standards over the baseline. Reuse verified tooling results within their coverage. Keep observations separate from violations. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
-- The active plan or equivalent source, in-scope tickets and relevant decisions.
+- The active plan or equivalent source, applicable list or ticket checks and relevant decisions. Compare each promised entry point and interaction with the reviewed tip. A shared helper or another path's PASS cannot prove this path. Distinguish a missing check, stale proof and a demonstrated defect.
 - The brief: "Report missing, partial, extra or incorrect behavior. Cite the binding requirement or acceptance check for each finding, preserving its ID. Check evidence for each explicitly required technical route on every applicable path. Equivalent implementations are valid where the method is adjustable. Flag conflicts with historical tests without imposing expired restrictions. Under 400 words."
 
 If the requirements source is unavailable, explain the skipped axis in the final report.

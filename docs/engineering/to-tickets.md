@@ -28,6 +28,8 @@ Tickets that `to-tickets` produced are agent-ready by construction. Don't run [t
 
 A preview needs only the agreement. For publication, configure the tracker through [setup-cat-skills](./setup-cat-skills.md). Local Markdown works without a label mapping or parent issue. Remote trackers follow their configured conventions.
 
+If [a feature list](./to-list.md) already tracks this work, you can still preview a breakdown. Choose a single place to track execution before publishing. Existing work and evidence stay intact.
+
 ## Tracer bullets, not layers
 
 A **horizontal** slice ships one layer of the change. Nothing works until every layer has landed, and each ticket's acceptance criteria have to reach into work that another ticket owns. A **vertical** slice (the tracer bullet) ships one thin path through all the layers at once, so it is verifiable alone and owns everything it grades.

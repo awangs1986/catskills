@@ -7,7 +7,7 @@ Skills I use daily for code work.
 Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
 
 - **[retro](./retro/SKILL.md)**: Review a coding session and propose improvements to the agent environment: navigation, checks, standards, tooling, and instruction quality.
-- **[implement-spec](./implement-spec/SKILL.md)** runs approved tickets from a plan or spec, checks governed paths before integration, reports progress, handles stalls by dependency and verifies, audits and reviews the result.
+- **[implement-spec](./implement-spec/SKILL.md)** runs a feature list or approved tickets, checks governed paths before integration and verifies the result against the agreement.
 - **[ask-matt](./ask-matt/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[vibe](./vibe/SKILL.md)**: Solo developer's dispatcher: puts you on one of four lanes (build, fix, review, tidy), sizes the work, and names the exact next command. A curated subset of the map for one person working alone.
 - **[tell-a-story](./tell-a-story/SKILL.md)** saves the confirmed story verbatim and offers an optional `/match-story` check.
@@ -18,7 +18,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-cat-skills](./setup-cat-skills/SKILL.md)** offers FULL for a project index and tracker, QUICK for local tickets, or `rebuild` for navigation alone.
 - **[setup-feedback-loops](./setup-feedback-loops/SKILL.md)**: Audit and wire the feedback loops the other skills spend (typecheck, lint, tests, formatter, smoke test, dev logs, browser, pre-commit guardrail), prove each one goes red, and record the commands in `docs/agents/feedback-loops.md`. Run once per repo, again when the stack changes.
-- **[to-plan](./to-plan/SKILL.md)** writes a standalone development plan and updates its entry in an existing index.
+- **[to-plan](./to-plan/SKILL.md)** writes a standalone plan, prepares a feature list for ready local work and maintains an existing index.
 - **[to-spec](./to-spec/SKILL.md)** publishes a traditional specification when explicitly needed.
 - **[to-tickets](./to-tickets/SKILL.md)** checks the draft against the plan, resolves dependencies and selects public test boundaries before asking whether to publish at that ticket size.
 - **[implement](./implement/SKILL.md)**: Compatibility entry for existing calls; prefer `/implement-spec` for new builds.
@@ -40,6 +40,7 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[tdd](./tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model by challenging terms, stress-testing with scenarios, and updating `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface.
+- **[to-list](./to-list/SKILL.md)** turns a plan, current spec or settled small task into a local JSON feature checklist. Revisions preserve applicable evidence.
 - **[story-verify](./story-verify/SKILL.md)** checks the actual experience against the confirmed story at any stage. It reports drift and missing proof in chat without making changes.
 - **[verify](./verify/SKILL.md)** runs the product and gathers evidence per criterion. Technical results and story findings stay separate.
 - **[security-review](./security-review/SKILL.md)**: Check a diff for the five security failures solo-built apps actually ship: secrets in the bundle, routes without per-record authorisation, unvalidated input, data access that bypasses RLS, unaudited dependencies. A conditional third sub-agent of `code-review`.

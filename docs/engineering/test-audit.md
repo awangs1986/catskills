@@ -1,8 +1,8 @@
 ## What it does
 
-`test-audit` answers a question `tdd` cannot answer about itself: do these green tests protect the business logic, or do they just pass? It reads every test behind a change and does three things. It translates each test into a one-sentence **claim** in the project's own vocabulary ("a highlight reviewed today is not due again tomorrow") so the domain expert can read the suite as a list of business rules and spot the wrong one. It maps those claims to the acceptance criteria and user stories in both directions, so uncovered rules and untested wrong paths show up as rows. And it runs a **mutation probe**: it breaks the logic on purpose, one site at a time (`<=` to `<`, a removed early return, a dropped normalisation), runs the tests, and records whether anything died. A mutant that survives is a rule no test protects.
+`test-audit` answers a question `tdd` cannot answer about itself: do these green tests protect the business logic, or do they just pass? It reads every test behind a change and does three things. It translates each test into a one-sentence **claim** in the project's own vocabulary ("a highlight reviewed today is not due again tomorrow") so the domain expert can read the suite as a list of business rules and spot the wrong one. It maps those claims to the acceptance criteria and user stories in both directions, so uncovered rules and untested wrong paths show up as rows. And it runs a **mutation probe**: it breaks the logic on purpose, one site at a time (`<=` to `<`, a removed early return, a dropped normalisation), runs the tests, and records whether anything died. A changed rule that survives can reveal an unprotected promise.
 
-It audits and does not fix. Every gap becomes a named red test handed back to `tdd`. The claims list is left in the transcript for a human to read; a claim the human marks wrong is the finding that matters most, because it is the error a green suite would have carried into production.
+It audits and does not fix. Each gap in test coverage becomes a proposed red test for `tdd`. A missing list item belongs in the list. The claims list is left in the transcript for a human to read; a claim the human marks wrong is the finding that matters most, because it is the error a green suite would have carried into production.
 
 <!-- cat-skills:conversation-doc:start -->
 Conversation follows the [shared style](../../.agents/conversation-style.md): warm, gentle, and natural, with `喵！` at prose paragraph boundaries. Commands and technical artifacts stay exact.
@@ -22,7 +22,7 @@ Type `/test-audit`, or the agent reaches for it automatically when a task fits. 
 
 ## Prerequisites
 
-The probe runs the single-file test command from `docs/agents/feedback-loops.md` once per mutant, using the recorded duration to limit runtime. It maps claims to ticket criteria, current plan commitments, forbidden effects and any applicable spec or stories in the supplied scope, preserving requirement IDs. A technical promise missing from the tickets can still show up as uncovered. A standalone audit can use a smaller scope.
+The probe uses the single-file command from `docs/agents/feedback-loops.md` in a disposable copy of the target build. It maps claims to the [feature list](./to-list.md) or ticket checks, the original agreement and its forbidden effects. Missing checks remain visible alongside their requirement IDs.
 
 ## Two kinds of false green
 
@@ -36,6 +36,10 @@ The reason the skill has both a claims list and a mutation probe is that green t
 The second is the one that surfaces weeks later, and it is why the claims are written for the user rather than for the agent: if a claim needs a variable name to make sense, the skill rewrites it.
 
 ## Common questions
+
+**Why is an item marked PASS still uncovered?**
+
+A captured result shows what happened on a particular build. The audit asks which test would catch a future regression at each promised entry point. A test of a shared helper can stay green when one caller breaks. Optional ideas stay separate from required tests. The audit leaves the recorded result alone.
 
 **Isn't this what `code-review` does?**
 

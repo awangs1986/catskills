@@ -21,7 +21,7 @@ Type `/refocus` in the current session. Only you can start the check.
 
 ## Prerequisites
 
-You can supply a story, plan, spec, ticket or issue. With no argument the agent follows the current change, including the project's story location and `.scratch/<change>/story.md`. A plan index can lead it back to earlier revisions and their sources. A confirmed inline story works too. No tracker setup or new document is required.
+You can supply a story, plan, spec, [feature list](./to-list.md), ticket or issue. With no argument the agent follows the current change, including the project's story location and `.scratch/<change>/story.md`. A plan index can lead it back to earlier revisions and their sources. A confirmed inline story works too. No tracker setup or new document is required.
 
 ## Where did the change go off course?
 
@@ -30,7 +30,7 @@ Your [confirmed story](./tell-a-story.md) establishes the intended experience. T
 | First difference | What the brief should identify |
 | --- | --- |
 | Story to plan | The original entry, the affected plan section or missing outcome, and what the user would lose |
-| Plan to [tickets](./to-tickets.md) | The plan requirement and the missing or conflicting acceptance check |
+| Plan to list or [tickets](./to-tickets.md) | The plan requirement and the missing or conflicting acceptance check |
 | Agreement to actual behavior | The promised result, the result supported by evidence and where they diverge |
 | Evidence is incomplete | Which comparison remains unverified and what observation would settle it |
 
@@ -40,7 +40,7 @@ The brief groups findings into three kinds of **drift**.
 
 | Kind | Meaning |
 | --- | --- |
-| **Dropped** | A promised outcome disappeared from the plan, tickets or work still scheduled |
+| **Dropped** | A promised outcome disappeared from the plan, list, tickets or work still scheduled |
 | **Added without support** | A new behavior or constraint appeared without a supporting decision |
 | **Contradicted** | The design, acceptance check or implementation conflicts with a confirmed result or binding rule |
 
@@ -53,7 +53,7 @@ The agent resolves what it can from the sources. You get at most one round with 
 | What comes back | What happens to it |
 | --- | --- |
 | An answer that clarifies an existing criterion | The agent shows the proposed ticket comment and records it within the permissions you gave |
-| A change to a promised result | Identify the affected IDs and revise the plan before reconciling the tickets |
+| A change to a promised result | Identify the affected IDs and revise the plan before reconciling the affected list items or tickets |
 | An answer that sharpens a term | Update the existing glossary when appropriate and authorized |
 | A hard-to-reverse choice | Offered as an ADR |
 | An unresolved product decision | Use [match-story](./match-story.md) for a gap in the intended experience or [grill-with-docs](./grill-with-docs.md) for a broader design decision |
@@ -66,7 +66,7 @@ A progress question or future idea stays separate. An explicit switch, correctio
 
 **What if the index says the work is finished?**
 
-The agent checks the governing revision, ticket claims, actual integration and evidence. The brief separates a stale entry from verified progress. Use [setup-cat-skills](./setup-cat-skills.md) with `rebuild` to repair navigation separately.
+The agent checks the original source, latest integration commit and evidence for each relevant entry point. The brief separates integration, recorded passes with evidence and new spot checks. A different plan revision needs reconciliation first. A standalone list can be checked directly against its inline agreement. A missing observation calls for a check. A demonstrated regression calls for repair. Use [setup-cat-skills](./setup-cat-skills.md) with `rebuild` to repair navigation separately.
 
 **What if we never wrote a story?**
 
@@ -82,7 +82,7 @@ Run `/refocus` first to compare the original agreement with the work. If you nee
 
 **Why does it make me confirm before continuing?**
 
-Confirmation gives you a chance to correct the agent's reading of the agreement before it resumes. A preference stays adjustable. If a correction changes the product, the brief identifies the plan and tickets that need updating.
+Confirmation gives you a chance to correct the agent's reading of the agreement before it resumes. A preference stays adjustable. If a correction changes the product, the brief identifies the plan and execution record that need updating.
 
 **How is the question round different from `grill-with-docs`?**
 
@@ -96,6 +96,7 @@ Only you can invoke `/refocus`. The agent can suggest it if you describe a misma
 
 - You can identify the current task, what you put aside and the exact decision or action to return to.
 
+- You know which item to check next and why, even when the code landed before its verification.
 - The brief names the story revision and relevant entries, or explains which evidence is missing.
 - You can see where a promise disappeared, including an omission that never reached a code change.
 - The next step targets the earliest problem. If the implementation alone drifted, the original agreement stands.

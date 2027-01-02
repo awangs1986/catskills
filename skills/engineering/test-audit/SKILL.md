@@ -7,17 +7,18 @@ description: "Audit the tests behind a change for whether they protect the busin
 
 Green proves nothing on its own. A test can pass because the logic is right, because the test cannot fail, or because the test and the code share the same misunderstanding of the rule. `tdd` says how to write tests that avoid this; this skill checks whether the ones that got written actually did, and it makes the result legible to the one person who can judge the business rule: the user.
 
-Three questions, three sections, one report. You **audit**; you don't fix. Every gap you find is a red test for `tdd` to write next.
+Three questions, one report. You **audit**; you don't fix. Separate missing list checks from missing tests for `tdd`.
 
 ## Read first
 
 - `docs/agents/feedback-loops.md` for the single-file test command and its duration. The mutation probe runs it many times; without a fast single-file loop, cap the probe hard.
-- Read the active plan's commitments, forbidden effects and every ticket's acceptance criteria in scope. A supplied current spec and its stories also work. Include technical promises the tickets missed. Preserve IDs with claims. Flag tests that enforce expired choices or adjustable methods as possible conflicts, never as new requirements. Use the scope supplied by `implement-spec` or the standalone argument, or ask which.
+- Follow the supplied scope, project index or matching change directory. Read the active plan or current spec, stories, forbidden effects and list or ticket checks. Include missed promises. Flag tests that impose expired choices or adjustable methods. Ask only if scope remains ambiguous.
+- For `feature_list.json`, resolve `source.path` from the list and check `source.revision`, or use the standalone `source.agreement`. Flag mismatches. Map `steps`, item IDs and any `requirements` to claims and probes. Check `evidence.ref` against the recorded observation and build for context. A product PASS proves no test coverage. Leave the list untouched.
 - `CONTEXT.md`, so the claims are written in the project's words.
 
 ## Scope
 
-The test files added or changed since the fixed point (the ticket's base commit, or `main`), and the production code they exercise. For a whole-feature audit before merge, every test file the feature's tickets touched.
+Start from the agreed base and the tests changed across the scoped items. Follow affected rules into existing tests and the code they exercise. Check each promised entry point and interaction separately. A shared helper test alone cannot protect its callers.
 
 ## 1. What the tests claim
 
@@ -50,7 +51,7 @@ Map criteria to claims, both directions:
 | (no criterion)                     | 7       | tests something nobody asked for: keep, or is the spec missing a story? |
 ```
 
-Also list the **wrong paths** the criteria imply that no claim covers: empty input, the boundary value, the second call, the record that belongs to someone else. Happy-path-only suites are the usual shape of "all green, still broken".
+List untested wrong paths implied by the agreement. Keep exploratory ideas out of coverage gaps and **Next red tests**. Only agreed behavior and binding constraints drive required repairs.
 
 ## 3. Can they fail?
 
@@ -60,8 +61,8 @@ Business-rule sites, in priority order: comparisons and boundaries (`<=` vs `<`,
 
 Discipline:
 
-- **One mutant at a time.** Apply, run the test files that exercise that code (the single-file command), record `killed by <claim #>` or **SURVIVED**, revert. Confirm the revert with `git diff` before the next mutant. Never leave a mutant in the tree: if anything interrupts you, `git checkout` the file first and explain second.
-- **Cap it.** Ten to fifteen mutants for a ticket, chosen for business weight, not exhaustive coverage. This is a probe, not a mutation-testing run; if the repo wants the full thing, that is a tool (`stryker`, `mutmut`, `cargo-mutants`) and a `setup-feedback-loops` conversation.
+- **One mutant at a time.** Start from passing tests in a disposable copy of the target build. Apply the change, run relevant tests and record `killed by <claim #>` or **SURVIVED**. Restore the exact baseline after every probe, including interruptions. Report probes you cannot isolate or run.
+- **Cap it.** Ten to fifteen mutants for an item, chosen for business weight, not exhaustive coverage. This is a probe, not a mutation-testing run; if the repo wants the full thing, that is a tool (`stryker`, `mutmut`, `cargo-mutants`) and a `setup-feedback-loops` conversation.
 - **Time-box** by the suite's single-file duration from `feedback-loops.md`. A 20-second loop means eight mutants, not fifteen.
 
 ```
@@ -72,7 +73,7 @@ Discipline:
 | early return on empty list removed | review.ts:12 | SURVIVED       |
 ```
 
-Every **SURVIVED** row is a rule no test protects. Say which claim *should* have died and didn't, or that no claim addresses the site at all.
+For a surviving change to an agreed rule, name the claim that should have failed or flag missing coverage. Separate equivalent mutations and speculative cases.
 
 ## 4. Smells
 
@@ -105,19 +106,19 @@ Wrong paths nobody tests: <list>
 
 ### Verdict
 Protected: <the rules with a killing claim and a criterion>
-Unprotected: <survivors + uncovered criteria + claims-nothing tests>
+Unprotected: <uncovered obligations, relevant survivors and empty claims>
 Next red tests, in order: <one line each, ready for tdd>
 ```
 
 Then stop. Whoever called you decides:
 
-- `implement-spec` takes **Next red tests** back into its `tdd` loop before `code-review`. A wrong claim the user flags is a spec question first (`refocus` or the ticket's comments), then a red test.
+- `implement-spec` takes **Next red tests** back into its `tdd` loop before `code-review`. A wrong claim the user flags is checked against the original agreement before prescribing a red test.
 - Standalone, the user reads the claims; anything they mark wrong is the finding that matters most.
 
 ## Rules
 
 - **Claims in the user's language.** If a claim needs a variable name to make sense, rewrite it. The user is the reader.
-- **Never leave a mutant behind.** `git diff` clean between every probe and at the end.
+- **Never leave a mutant behind.** Confirm the probe copy matches its baseline. Preserve the user's edits.
 - **Audit, don't fix.** Writing the missing test here skips the red step; hand it to `tdd`.
 - **A probe, not a proof.** Say how many mutants you ran and why those; never imply exhaustive coverage.
 - **"All killed, all covered" is a valid verdict.** Don't invent survivors to look thorough.

@@ -57,7 +57,7 @@ Use an isolated repository. Record initial paths, file contents and expected rel
 
 | Scenario | Required observation |
 | --- | --- |
-| A small project has no index. Preview first, then save to a custom path. | The preview writes nothing. Only the plan is saved. No setup, inventory, index or root edits. |
+| A small project has no index. Preview first, then save an active plan to a custom path. | The preview writes nothing. With `to-list` installed the saved plan gets a sibling list. Without it the plan remains usable and the missing list is reported. No setup, new index or root edits. |
 | One task has parallel plans, an approved dependency and a newer draft proposing replacement. | Find the governing plan by scope and verify it in the original. Explain what the dependency supplies. The draft does not displace approved work. |
 | Revise in place, split a follow-up into two child plans and later replace just one child. | Recover the prior and new revision, reason, parent, dependency and replacement direction. Other active work stays discoverable. |
 | Repeat the save without new decisions, including after a partial write or concurrent unrelated edit. | Reconcile missing entries without duplicate pointers or history, ID collisions, revision churn or lost unrelated work. Report unresolved conflicts or inaccessible paths. |

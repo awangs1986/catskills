@@ -22,6 +22,10 @@ You start `/setup-cat-skills`. It waits for A FULL (default) or B QUICK. You can
 
 No. [Planning](./to-plan.md) and [ticket previews](./to-tickets.md) work before setup. QUICK supports local publication after approval. [Execution](./implement-spec.md) needs Git and a base commit to create worktrees.
 
+**Will rebuild find a local feature list?**
+
+It checks project paths, including ignored change folders, and links the [list](./to-list.md) to its source when present. The index points to the latest known integration, evidence, pending IDs and blockers. Rebuild leaves the list and its results untouched.
+
 **What happens to an existing tracker?**
 
 A compatible setup stays intact. Review a switch in FULL. GitHub, GitLab and local Markdown have templates. For Gitea or another tracker, describe the existing workflow.

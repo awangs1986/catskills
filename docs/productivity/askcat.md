@@ -40,6 +40,8 @@ When available, the [setup](../engineering/setup-cat-skills.md) card shows `/set
 
 With the current planning skills installed, the guide shows how the active [to-plan](../engineering/to-plan.md) document governs the product and technical design. You can follow a promise to a [to-tickets](../engineering/to-tickets.md) check or see why it is blocked in the coverage audit. The plan card explains how to find related plans and history through the repository index, then locate owners, architecture decisions, diagrams, risks and regression checks. A complete plan works in a fresh session without tracker setup. The agent reviews dependencies and test boundaries before asking whether to publish at the proposed size.
 
+A separate [to-list](../engineering/to-list.md) result leads to a persistent JSON checklist when installed. This works without setting up a tracker or starting a build. The guide distinguishes preparing a list from running it with [implement-spec](../engineering/implement-spec.md) when the installed versions support that route.
+
 When [refocus](../engineering/refocus.md) is installed, the picker can help you find where a live session went off course. The card explains how to trace a confirmed story through the plan, tickets and actual behavior, even when all the tickets pass.
 
 For a move between sessions, [handoff](./handoff.md) preserves decisions and references while [takeover](./takeover.md) checks them before proceeding. Either can work from the conversation alone when installed.

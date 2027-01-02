@@ -20,7 +20,7 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `grill-with-docs` | kit | Explicit broader design or architecture interview in a workspace; story readiness uses match-story |
 | `grilling` | kit | The interview primitive; normally used within an interview wrapper |
 | `handoff` | kit | The live session is handing work to another place or person |
-| `implement-spec` | kit | Run approved tickets, check governed paths before integration, report progress, handle stalls by dependency, then verify, audit and review the branch |
+| `implement-spec` | kit | Run one feature list or approved tickets, check architecture, report integrations and evidence, then verify and review |
 | `pr` | kit | Write a PR body with a visual summary, before/after evidence, and merge impact; standalone before setup, with publication governed by existing authorization |
 | `retro` | kit | Reflect on a session to propose environment improvements; standalone before setup, with the user choosing candidates. Repair requests stay in Fix |
 | `implement` | full-map | Compatibility entry for an explicit old command or existing workflow; recommend implement-spec for new planned builds |
@@ -38,7 +38,8 @@ Every promoted skill has a place here. Read this alongside `WORKFLOW.md` when ch
 | `match-story` | kit | Check story readiness and offer one optional technical discussion, from overall design to details, consistent with the confirmed story |
 | `test-audit` | kit | Inspect what the existing tests claim and whether they detect broken logic |
 | `to-questionnaire` | full-map | A decision needs answers from somebody outside the current conversation |
-| `to-plan` | kit | Plan agreed outcomes, ownership, architecture changes and acceptance checks for ticket drafting before tracker setup |
+| `to-list` | bring-back | Create or revise a standalone JSON feature checklist when requested, before tracker setup |
+| `to-plan` | kit | Plan the agreed change and prepare a list for ready local work. Ticket projects keep their route |
 | `to-spec` | full-map | The user specifically wants a published spec or an existing project requires that format |
 | `to-tickets` | kit | Check slices, dependencies and test boundaries against the plan. Ask about ticket size and publish only after approval |
 | `triage` | full-map | Process raw issues filed by other people |

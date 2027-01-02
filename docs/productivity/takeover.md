@@ -28,6 +28,7 @@ The agent follows paths and message references for the same change. It distingui
 | --- | --- |
 | [Confirmed story](../engineering/tell-a-story.md) | The experience you approved, including the effective revision and any corrections |
 | [Current plan](../engineering/to-plan.md) | The product and technical design, acceptance criteria and which work can proceed. The repository index helps locate moved plans and their successors |
+| [Feature list](../engineering/to-list.md) | Which checks came from the active revision or inline agreement, which builds were observed and which IDs still need evidence |
 | Tickets | What was approved, integrated, blocked or left unfinished |
 | Conversation | Original goals, decisions and corrections, including agreements never written elsewhere |
 | Files and observations | Which results the new session can verify and which remain uncertain |
@@ -35,6 +36,10 @@ The agent follows paths and message references for the same change. It distingui
 The summary gives each relevant source's role and location. It flags outdated references and explains which work a conflict affects.
 
 ## Common questions
+
+**What happens if the code landed just before the session ended?**
+
+The agent checks the integration commit, local edits and evidence per entry point. Once the source matches, it can make a permitted read-only spot check of affected behavior. An integrated item still awaiting proof needs verification first. The summary preserves blockers and outstanding receipts so a new session can avoid repeating work.
 
 **Do I need a story, plan or tracker?**
 
@@ -55,7 +60,7 @@ Large records are read incrementally with bounded excerpts and explicit coverage
 Ten questions is a ceiling across the entire takeover, not a target, and one overall "is this right?" is the common case. The skill treats a long list of questions as a symptom of not having read the record properly, and sends the agent back to the index before it asks you. You are there to catch a wrong picture, not to rebuild the project from memory for it.
 
 **I corrected one point. Does it start an interview?**
-The agent checks the record first. A misunderstanding changes the summary. A real product change needs confirmation of the affected story revision if the project uses one. A change to the development agreement goes into the plan before affected tickets change. Projects using an accepted spec retain explicit review of revisions. Conversation-only corrections stay in the summary.
+The agent checks the record first. A misunderstanding changes the summary. A real product change needs confirmation of the affected story revision if the project uses one. A change to the development agreement goes into the plan before affected list items or tickets change. Projects using an accepted spec retain explicit review of revisions. Conversation-only corrections stay in the summary.
 
 **Can it read another tool's session storage?**
 Only if that storage is readable from where it runs, and it will verify a candidate location rather than assume one product's home directory. An ID alone is not a record: if there is no reader and no export, it tells you exactly what file it needs instead of guessing the task from the ID.
@@ -82,4 +87,4 @@ For a short record, the working summary in the conversation is enough. For a lon
 
 ## Where it fits
 
-Use [handoff](./handoff.md) to prepare a move, `takeover` to resume from a record and [refocus](../engineering/refocus.md) to check drift in a live session. Approved ticket runs can resume through [implement-spec](../engineering/implement-spec.md) with their current plan or spec. [ask-matt](../engineering/ask-matt.md) maps the wider workflow.
+Use [handoff](./handoff.md) to prepare a move, `takeover` to resume from a record and [refocus](../engineering/refocus.md) to check drift in a live session. Authorized list or ticket runs can resume through [implement-spec](../engineering/implement-spec.md) with the applicable agreement. [ask-matt](../engineering/ask-matt.md) maps the wider workflow.

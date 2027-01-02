@@ -1,5 +1,5 @@
 interface:
   display_name: "To Plan"
-  short_description: "Plan a change and update its existing index entry"
+  short_description: "Plan a change and prepare its feature list when ready"
 policy:
   allow_implicit_invocation: false

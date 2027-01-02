@@ -29,19 +29,19 @@ The Standards axis needs nothing. It reads whatever the repo documents (`CODING_
 
 The Spec axis compares the diff against agreed behavior. Sources are considered in this order.
 
-1. The supplied plan, ticket or other explicit source and its associated checks.
+1. The supplied plan, [feature list](./to-list.md), ticket or other explicit source and its associated checks.
 2. Issue references in commits and their linked plans.
-3. A matching active plan or spec under `.scratch/`, `docs/` or `specs/`.
+3. A matching index entry or the original files under `.scratch/`, `docs/` or `specs/`.
 4. Your clarification when no source matches.
 
-A plan path works without tracker setup. Completed plans count as history unless you are reviewing that release. The report discloses a skipped axis when no requirements source exists.
+A plan or feature list works without tracker setup. Completed plans count as history unless you are reviewing that release. The report discloses a skipped axis when no requirements source exists.
 
 ## The two axes
 
 | | Standards | Spec |
 | --- | --- | --- |
 | Question | Is it built right? | Is it the right thing? |
-| Reads | Standards and decisions at the merge base, authorized changes and the smell baseline | Active commitments and ticket checks |
+| Reads | Standards and decisions at the merge base, authorized changes and the smell baseline | Active commitments and list or ticket checks |
 | Reports | Documented breaches (can be hard), and smells (always judgement calls) | Missing or partial requirements, scope creep, requirements implemented wrongly |
 | Every finding cites | The standards file and the rule, or the named smell plus the hunk | The binding source and criterion |
 
@@ -50,6 +50,10 @@ This design exists to avoid a generic review skill that does not know your stand
 The **smell baseline** sits under the repo's standards. It is twelve code smells from chapter 3 of Fowler's _Refactoring_: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest. Each is a labelled heuristic ("possible Feature Envy"), never a hard violation. Each states what the smell is and how to fix it, so a finding comes with a fix attached rather than only a complaint. The reviewer reuses verified tool results and checks what falls outside their coverage.
 
 ## Common questions
+
+**Can a passing list hide a bug in the diff?**
+
+Yes. The reviewers follow the list to the original agreement and compare the evidence with the reviewed build. Earlier proof still counts where the behavior and relevant paths are unchanged. A second entry point can bypass the agreed owner even if it returns the same value. The report distinguishes a demonstrated defect from a path that still needs evidence.
 
 **How does the review find a shortcut if the original module never changed?**
 
@@ -74,7 +78,7 @@ This is a known open bug. Several people have reproduced it, in more than one ha
 
 **Should I run it in the same [session](https://www.aihero.dev/ai-coding-dictionary/session) that wrote the code?**
 
-Prefer a fresh one. As one reader put it: "Same context reviewing itself isn't review, it's confirmation bias with a slash command." An agent that reviews in the authoring session has every assumption that shaped the code in its context. An independent reviewer would not have that context. The recommended [implement-spec](./implement-spec.md) workflow calls this review after all tickets are integrated, with reviewer subagents separate from the workers. The independent version is to invoke `/code-review` yourself from a clean session.
+Prefer a fresh one. As one reader put it: "Same context reviewing itself isn't review, it's confirmation bias with a slash command." An agent that reviews in the authoring session has every assumption that shaped the code in its context. An independent reviewer would not have that context. The recommended [implement-spec](./implement-spec.md) workflow calls this review after integration, with reviewer subagents separate from the workers. The independent version is to invoke `/code-review` yourself from a clean session.
 
 **After every ticket, or once at the end?**
 

@@ -44,6 +44,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 | The plan omits a deliverable or conflicts with the confirmed story | [to-plan](./to-plan.md) with the original decisions. Restore the affected IDs and reconcile their design, checks and ticket guidance |
 | The project needs a separate specification | [to-spec](./to-spec.md) |
 | A commitment has no ticket acceptance check | [to-tickets](./to-tickets.md) with the plan and existing tickets to review the gap |
+| You want to execute a local feature list | [to-plan](./to-plan.md) can prepare the list with [to-list](./to-list.md). Give [implement-spec](./implement-spec.md) the current list path without setting up a tracker |
 | A plan is ready to split | [to-tickets](./to-tickets.md) reviews the design, blockers and test boundaries. You decide whether to publish at the proposed size |
 | Reassess old code or suspected redundant safeguards | [fresh-code](./fresh-code.md) ranks evidence of defects or avoidable costs without editing the product |
 | Check product drift, including new barriers to normal use | [story-verify](./story-verify.md) compares existing observations with the confirmed story without changing state |
